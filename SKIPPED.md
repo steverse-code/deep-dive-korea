@@ -4,7 +4,7 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-11-26 that is **fifty-three
+verified, stop without adding a queue item"). As of 2026-11-29 that is **fifty-four
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
 separately dead on the token below. Re-measured 2026-11-19: **no file in `content/`
@@ -13,6 +13,36 @@ are policy-v2 and all 14 are `licensed_stock`), so the gate has never once been
 cleared, and **all 14** photos added since the policy rewrite are pipeline-fetched
 Carousel stock. New on 2026-11-19: the repo contains **no video or audio file at
 all** — see the 2026-11-19 entry.
+
+**NEW 2026-11-29 — the public-sector route re-run on a venue whose premises *are*
+current: it clears the 11-26 failure mode and dies on a new one — no channel will say
+in writing that the photo is covered.** Sunday's cafe/dessert pillar allows the same
+test 11-26 ran on a bar: 한국의집 (Korea House), Seoul, whose operator 국가유산진흥원 is a
+public institution under 국가유산청. It reopened **2026-03-11** after the first full
+remodel in 45 years, so the agency's 2026-03-04 reopening release carries photographs
+of the *present* building — exactly what 전통주갤러리 could not supply. The release page
+carries a **typed** 공공누리 제1유형 badge (it links `licenseType1.do`, and is a different
+element from the site's generic footer badge, which sits next to "© 2026 Korea Heritage
+Service. All rights reserved."). It still fails, on two counts that are new to this
+ledger: the **same photo set is published by three government channels under three
+different rights postures**, and the largest copy anywhere is **996 × 747** — smaller
+than all 26 photos this repo has ever used (the smallest is 1600 × 1065). See the
+2026-11-29 entry; it proposes tightening the 11-26 "sixth option" with a work-scope
+test, and adds **resolution** to the acceptance criteria 11-23 started.
+
+**NEW 2026-11-29 — Fri 11-27 and Sat 11-28 both died at `--max-turns 60`, and 11-28
+was the token test two entries were waiting on.** Both runs are `conclusion: failure`,
+both at step `콘텐츠 작성` with `error_max_turns` / "Reached maximum number of turns (60)".
+So **four of the last five Carousel days — 11-14, 11-21, 11-25, 11-28 — have now been
+killed by the turn cap**, and the one that survived (11-18) was held on the dead token.
+The token count is therefore **still eight** code-190 holds, still last tested
+**2026-11-18** (11 days), and the next possible test is Wed **2026-12-02**. Correction
+to the 11-22 and 11-26 entries: 11-21 and 11-25 were called "silent misses ... no
+commit, no queue item, no skip note". The no-trace-in-repo part is right, but they are
+**not** silent in the sense 11-16 was — both show `conclusion: failure` in the Actions
+log, like 11-14, 11-27 and 11-28. Only 11-16 went green while committing nothing.
+Raising `--max-turns` is now, by a wide margin, the highest-value human fix: it is
+killing the format that can still ship four times out of five.
 
 **NEW 2026-11-26 — the first test of a *public-sector* venue, and it produces the best
 media candidate this ledger has ever recorded — but of the wrong building.** Previous
@@ -304,6 +334,134 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-11-29 (Sun), reel / cafe — SKIPPED
+
+Fifty-fourth consecutive Reel-day skip. No content JSON, no rendered output, no change
+to `queue.json`. Stopped under PIPELINE.md §0, "If rights ... cannot be verified, stop
+without adding a queue item."
+
+§0/§1 checks: `TZ=Asia/Seoul date` → 2026-11-29, Sunday, `%u`=7 → **reel / cafe /
+Collab optional**. No same-day `pending` or `published` item in `queue.json` (54 items,
+newest `2026-11-18-korea-coffee-price-en`, `held`). No ramp flag exists anywhere in the
+queue or repo notes, so §1's "respect the manual ramp flag" has nothing to respect —
+unchanged since 09-15.
+
+### What was tested: a public-sector venue with *current* premises
+
+The 11-26 entry proposed a sixth unblocking option after finding a venue-operator-
+published, KOGL-Type-1, 7360 × 4912 photograph of 전통주갤러리 that was unusable only
+because it showed premises the gallery had left. Sunday's cafe/dessert pillar allows the
+same test with that specific defect designed out.
+
+**한국의집 (Korea House)** — 서울 중구 퇴계로36길 10 (필동2가), reservations 02-3011-9200 /
+Catch Table. Operated by **국가유산진흥원**, a public institution under **국가유산청**.
+Founded 1957 as a state guesthouse; its court-dessert sub-brand **고호재 (古好齋)** serves a
+seasonal one-person 다과상 with traditional tea, by reservation only, which is the cafe/
+dessert pillar rather than the restaurant pillar. Reported price ₩30,000 for the 1인
+다과상 (2026 secondary source; **not** verified against an official listing this run —
+see "not verified" below).
+
+Decisive for the 11-26 defect: the venue **closed for roughly eight months** (2025-07 to
+2026-02) for the first full remodel in 45 years — 한옥 본관, 별채 and the garden — and
+**reopened 2026-03-11**, with an opening ceremony on 03-09. So pre-2025 photography is
+categorically stale, and the reopening release's photography is categorically current.
+This is the cleanest "premises" situation the ledger has found.
+
+### Failure 1 — three government channels, three rights postures, no work-scoped grant
+
+| Channel | What it publishes | Rights posture |
+|---|---|---|
+| 국가유산청 press board (`khs.go.kr`, newsItemId 155705927, 2026-03-04) | the release + one captioned interior photo (`새 단장한 한국의집(본관 로비)`) + a 3-page PDF 붙임 with five more photos | **typed 공공누리 제1유형 badge** linking `kogl.or.kr/info/licenseType1.do` |
+| 정책브리핑 `korea.kr` (pressReleaseView 156747095; policyPhotoView bbsKey 69836) | the same release, plus five ceremony photos credited `사진출처 : 국가유산청` | Type 1 **"텍스트에 한하여"**, and the photo page carries **no KOGL mark at all** plus "공공누리가 부착되지 않은 자료는 담당자와 협의한 후에 사용하여 주시기 바랍니다" |
+| the operator's own site (`kh.or.kr`, 한국의집) | the venue's own pages | **"CopyrightⓒKorea House Co, Ltd. All Rights Reserved."** — no KOGL anywhere |
+
+The press-board badge is genuinely a per-content-area mark, not site furniture: the
+`khs.go.kr` homepage footer carries a *different*, generic `OPEN(공공누리)` badge pointing
+at the KOGL root, immediately beside an all-rights-reserved line. So the typed Type 1
+badge on the release means something. What it does **not** do is name the work: there is
+no "국가유산청이 창작한 [제목] 저작물은 ..." sentence, no type number in prose, and nothing
+in or beside the box that mentions 사진/이미지 or 제3자 저작권 one way or the other. The type
+is inferable only from the link target.
+
+That ambiguity would be survivable on its own. It is not survivable next to the other two
+rows: the government's **own** republication of the same photographs strips the mark and
+asks for prior consultation, and the **venue operator itself** reserves all rights. §0
+asks whether rights *can be verified*, and the answer across three first-party channels is
+that they disagree. `rights_confirmed: true` would be an inference about badge scope, not
+a verified grant — and that is precisely the judgement call 09-15 reserved for a human.
+
+### Failure 2 — resolution, and it is not close
+
+The usable copies, measured this run:
+
+- page photo, `getImageFile.do?seId=0c25…`: PNG **857 × 643**
+- the PDF 붙임's embedded images: **996 × 747**, 953 × 714, 728 × 546, 557 × 418 (DCTDecode),
+  plus two 3914 × 1053 FlateDecode graphics that are the new BI strip, not photographs
+
+The best of them, 996 × 747, is a genuine, well-lit interior photograph of the renovated
+main dining room (long communal oak table, hanok lattice doors) — it passes the
+"photograph, not a logo" criterion 11-23 added. It fails on size. `cardnews.py` uses the
+photo as a **full-bleed cover-cropped 1080 × 1350 background** (`photo_bases`, lines
+92-117): `r = max(1080/996, 1350/747) = 1.807`, so every slide would be an **1.81×
+upscale**. Every one of the 26 photos in `assets/photos/` is at least 1600 × 1065, and the
+policy-v2 set is 1512-5652 px wide. A sub-1000 px source is a visible step down even under
+the duotone wash, and on a 1080 × 1920 Reel it is worse than on a Carousel.
+
+**So the acceptance criteria now stand at four**, three of them derived after 11-20:
+a free licence that permits commercial use and derivatives; a photograph rather than a
+logo (11-23); a description that actually names the venue (11-24); and — new today — a
+**minimum of about 1600 px on the long edge**, matching what the repo has always used.
+
+### Narrowing the 11-26 "sixth option"
+
+11-26 proposed admitting venue-operator-published public-licence media as §3 option 2.
+Today refines it. The option is worth having — this is the second time in four runs that
+it came close — but as written it would have accepted this photo, and this photo should
+not be accepted. If a human adopts it, require all of:
+
+1. the KOGL (or equivalent) mark is **work-scoped** — a sentence naming the work, not a
+   bare badge on a board template;
+2. **no first-party channel contradicts it.** Cheap to check and decisive here: compare
+   the agency press board, the `korea.kr` republication, and the operator's own footer;
+3. the media meets the four acceptance criteria above, resolution included;
+4. the photograph post-dates the venue's most recent renovation or relocation (11-26).
+
+Rule 2 is the new one and it is the one that bites. A badge on a CMS template is a claim
+about a *board*; what is needed is a claim about a *file*.
+
+### Also measured this run
+
+- **Fri 11-27 and Sat 11-28 both failed at `--max-turns 60`** (runs 45947467445 and
+  46111832419, step `콘텐츠 작성`, `error_max_turns`). 11-28 was the Carousel named as the
+  next token test, so the token is **still eight** code-190 holds, last tested
+  **2026-11-18**; next possible test Wed **2026-12-02**. Four of the last five Carousel
+  days died this way. Correction to 11-22/11-26: 11-21 and 11-25 leave no trace *in the
+  repo* but are `conclusion: failure` in the Actions log, not green like 11-16.
+- **Renderer still healthy.** `python3 scripts/cardnews.py content/2026-11-18-korea-coffee-price-en.json`
+  → 7 slides, 1080 × 1350, exit 0, no errors.
+- **ffmpeg is still absent on a stock runner** (`which ffmpeg` → nothing);
+  `daily-content.yml:50` is still only `pillow 설치`. The 11-15 correction stands, so
+  `reel.py` could not have run today even with compliant media.
+- **No owner-supplied media has appeared.** Every file added to `assets/photos/` since the
+  09-14 policy rewrite (8128750) was fetched by a pipeline run for a Carousel; still zero
+  files with `asset_source: original` or `partner_licensed`, still no video or audio file
+  in the repo.
+- WebSearch works. WebFetch works on `khs.go.kr`, `korea.kr`, `kogl.or.kr`;
+  `koreahouse.or.kr` returns `Socket is closed`, and both `kh.or.kr` board endpoints
+  return "서비스에 일시적인 장애가 발생했습니다", which is why the §2 operation check below is
+  incomplete.
+
+### Not verified — do not reuse these as sourced facts
+
+The run stopped at §3, so §2 was not completed to the standard PIPELINE.md requires.
+Confirmed from official sources: the operator, the 2026-03-11 reopening, the renovation
+scope, the reservation channel and phone number, the 고호재 brand. **Not** confirmed from
+an official listing: that 한국의집/고호재 is operating **today**, current hours, closed days,
+and the ₩30,000 1인 다과상 price — the only prices and hours found came from secondary
+blogs and listings that disagree with each other, and both official endpoints were down.
+Any future run that picks this venue up must redo §2 from scratch.
 
 ---
 ## 2026-11-26 (Thu), reel / bar — SKIPPED
