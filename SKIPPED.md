@@ -4,7 +4,7 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-11-29 that is **fifty-four
+verified, stop without adding a queue item"). As of 2026-11-30 that is **fifty-five
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
 separately dead on the token below. Re-measured 2026-11-19: **no file in `content/`
@@ -13,6 +13,45 @@ are policy-v2 and all 14 are `licensed_stock`), so the gate has never once been
 cleared, and **all 14** photos added since the policy rewrite are pipeline-fetched
 Carousel stock. New on 2026-11-19: the repo contains **no video or audio file at
 all** — see the 2026-11-19 entry.
+
+**NEW 2026-11-30 — the best-licensed candidate this ledger will ever see (CC0, 4032 × 3024,
+a named venue's exterior/hall/kitchen) and it fails on a criterion none of the four
+acceptance tests so far contains: nobody can confirm the restaurant exists.** Monday's
+restaurant pillar produced `File:행복한집밥 외부 전경 Happy Home Meal exterior view IMG 0237.jpg`
+and three siblings on Commons — **CC0 / "Creative Commons Zero, Public Domain Dedication"**,
+so commercial use and derivatives are permitted with *no attribution at all*, at
+**4032 × 3024**, the largest photograph this ledger has recorded and 2.5× the smallest file
+this repo has ever used. It beats 11-26's KOGL Type 1 find on licence and 11-24's CC BY 3.0
+find on both licence and resolution, and unlike 11-26 it is not of abandoned premises. It is
+still unusable twice over: the uploader is an unaffiliated prolific Commons contributor, not
+the operator (so the only honest `asset_source` is `licensed_stock` → §3 option 3 → Carousel),
+and **§0 venue verification fails outright** — two searches, one extended, find no listing
+anywhere for a 행복한집밥 in Wonju, and the photo is dated 2020-01-30. So this does **not**
+unblock the Wed 12-02 Carousel either. See the 2026-11-30 entry: the four criteria 11-23,
+11-24 and 11-29 built (licence permits commercial + derivative, ≥1600 px, a photograph not a
+logo, current premises) are now demonstrably **insufficient**, and it proposes a fifth.
+
+**NEW 2026-11-30 — the 지자체 route is worse than the central-government route, and now
+measured: Seoul publishes its press photos under 공공누리 제4유형.** 11-26 and 11-29 tested
+venues whose operator is a *central*-government body and found **Type 1** both times. The
+restaurant-pillar analogue is a **city-owned** venue, 삼청각 (Seoul bought it in 2001). Two
+findings kill it. First, since the 2022 remodel 삼청각 is on **민간위탁 to ㈜파라다이스**, so its
+한식당 일화당 has a *private* operator and the public-operator argument does not apply at all.
+Second, and generalisable: Seoul's own press channel `mediahub.seoul.go.kr` carries
+**공공누리 제4유형 — 출처표시 + 상업적 이용금지 + 변경금지**. Type 4 forbids commercial use *and*
+modification, and a card-news render crops the photo and overlays text, which is a 변경. So a
+지자체 press photo fails for **every** format this pipeline makes, not only Reels — the first
+licence type measured on a local-government channel, and it is the one type that is useless
+here. Do not spend another run on 지자체 press releases.
+
+**NEW 2026-11-30 — the whole §4 render path, ffmpeg included, verified end to end on a stock
+runner in a single session. Nothing on the render side blocks the first Reel.** ffmpeg was
+absent at start (confirming the 11-15 correction: `daily-content.yml` line 50 is still only
+`pillow 설치`); `sudo apt-get update && sudo apt-get install -y ffmpeg` installed **8.0.1-3ubuntu2**
+with no interaction; `cardnews.py` rendered **7** slides; `reel.py` then produced
+**1080 × 1920 / h264 / 30 fps / 666 frames / 22.20 s**, 8.07 MB, with synthesized audio
+(`cafe.mp3` missing as documented). The §3 media gate is now the *sole* remaining obstacle to a
+Reel, and the ffmpeg fix is a committed one-liner away.
 
 **NEW 2026-11-29 — the public-sector route re-run on a venue whose premises *are*
 current: it clears the 11-26 failure mode and dies on a new one — no channel will say
@@ -336,6 +375,170 @@ would still save the install on every run — see the 2026-09-15 entry for why a
 agent cannot push that change. **Only the media blocker stops Reel days.**
 
 ---
+## 2026-11-30 (Mon), reel / restaurant — SKIPPED
+
+Fifty-fifth consecutive Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped under PIPELINE.md §0 — and this run is the first where §0's *venue*
+clause, not its rights clause, is the thing that lands the final blow.
+
+`TZ=Asia/Seoul date` → Mon 2026-11-30 → §1 row 1 → **reel / restaurant / Collab optional**.
+No same-day `pending` or `published` item in `queue.json` (§0 clear). The repo is unchanged
+since 11-29: 55 files in `assets/photos/`, 54 in `content/`, **no video or audio file of any
+kind**, and no human-added asset — the newest commit touching `assets/` is still ddd3ca6
+(2026-11-18), by the pipeline.
+
+### The candidate: CC0, 4032 × 3024, and a named venue
+
+Three pillar-specific media tests are now on record (11-26 bar → public operator;
+11-24 local → non-venue-specific dish; 11-20/11-23 restaurant → unaffiliated photographer).
+Monday's restaurant pillar allows a fourth: re-measure the Commons free pool **Korea-wide**
+rather than Seoul-only, which 11-23 did.
+
+- `incategory:"Restaurants in South Korea" haslicense:unrestricted` → **24** files
+  (11-23 measured **8** for `Restaurants in Seoul`).
+- 20 of the 24 are one uploader's 2015 세븐스프링스 series, unrelated 소방 training photos
+  miscategorised into the category, or unnamed storefronts — exactly the shape 11-23 found.
+- The remaining **4** are a single named venue, and they are the best media this ledger has
+  ever recorded:
+
+| field | value |
+|---|---|
+| files | `행복한집밥 외부 전경 … IMG 0237.jpg`, `… IMG 0238.jpg`, `행복한집밥 홀 … IMG-0241.jpg`, `행복한집밥 주방 … IMG-0240.jpg` |
+| licence | **CC0** — `UsageTerms: "Creative Commons Zero, Public Domain Dedication"` |
+| size | **4032 × 3024** |
+| author / source | `Choikwangmo9` / `Own work`, hidden category `Self-published work` |
+| taken | **2020-01-30** 20:08–20:11 |
+| description | `행복한집밥 외부 전경` / `Happy Home Meal exterior view` (and hall, kitchen) |
+| location | camera GPS 37.331933 N, 127.945717 E; category `Businesses located in Wonju` |
+
+Score it against the acceptance criteria this ledger has accumulated: licence permits
+commercial use **and** derivatives (11-20's CC BY-SA failed this; CC0 doesn't even require
+attribution, so it beats 11-26's KOGL Type 1); **4032 × 3024** (11-29 added resolution after
+a 996 × 747 find, and 11-23 after a 142 × 72 one — this is the largest file in the ledger and
+2.5× the smallest the repo has shipped); a **real photograph**, not a logo (11-23); the
+venue is **named in the description itself**, in Korean and English, for exterior, hall and
+kitchen (11-24's fourth failure mode was a description that named only the city); and the
+premises are not abandoned the way 11-26's 2015 Insa-dong interior was. It clears all four.
+
+### Why it still fails — twice, and the second one is new
+
+**1. `asset_source` (the familiar wall).** `Choikwangmo9` is an unaffiliated prolific Commons
+contributor — the same account behind the `20150912최광모…` series and the 소방 photos in the
+very same result set. He is not the venue, not its operator, and not a partner of this
+account. CC0 is written permission from the *photographer*, which makes the only honest
+`asset_source` **`licensed_stock`**, and §3 option 3 confines that to a non-venue-specific
+editorial **Carousel**. This is a venue-specific photo on a Reel day: barred twice over. The
+11-26 "sixth option" (treat a venue-operator-published free licence as `partner_licensed`)
+would **not** reach this file either, because the publisher is not the operator.
+
+**2. §0 venue verification — the new failure mode.** For the first time the deciding fault is
+not the licence at all. Nothing anywhere confirms that a restaurant called **행복한집밥**
+exists in Wonju or operates today:
+
+- a standard search for `원주 "행복한집밥" 식당 주소` and an **extended** search both return only
+  *similarly* named, clearly different Wonju businesses — **행복한밥상** (쌈밥/보쌈,
+  원주시 판부면 용수골길 22-8, 033-735-6379), **행복한식당** (원주시 신림면 신림황둔로 1248),
+  **행복한푸드** (원주시 단구로 364, 033-766-7767);
+- no portal listing, no booking page, no address, no hours, no menu, no price;
+- the photographs are nearly **seven years old** (2020-01-30), i.e. taken before the venue
+  would have had to survive the pandemic;
+- the Commons page gives no street address, only a GPS point and a city category.
+
+PIPELINE.md §0: "If rights, **venue existence**, or current operation cannot be verified, stop
+without adding a queue item." §2 requires the official venue name and address and current
+operation from an official listing, booking service, or recent source. None of that exists
+here. **So this file is unusable even on a Carousel day** — this entry does not hand Wed
+12-02 a subject, and a future run should not mistake it for one.
+
+### Consequence for the recommendation: the criteria list is incomplete
+
+The ledger has been refining acceptance criteria for a hypothetical §3 amendment since 11-20,
+and today shows the list is insufficient. A file can satisfy every one of
+**(a)** licence permits commercial use and derivatives, **(b)** ≥ 1600 px,
+**(c)** a photograph and not a logo, **(d)** depicts current premises — and still be
+unpublishable. Add a fifth, and it is the cheapest of the five to check:
+
+> **(e) the venue must be independently verifiable as currently operating** — an official
+> listing, booking platform, or recent credible source giving name, address and status —
+> **and the media's publisher must be identifiable**, so that `asset_source` can be chosen
+> honestly rather than inferred.
+
+Checking (e) *first* would have ended this run in two searches instead of a full media hunt,
+and it is the criterion that disposes of most of the Commons pool: a freely-licensed photo of
+a Korean restaurant is, in practice, usually a photo of a place nobody can look up.
+
+### Second test this run: the 지자체 route, and a licence type that is useless here
+
+11-26 and 11-29 both tested venues run by a **central**-government body and found
+**공공누리 제1유형** both times. The restaurant-pillar analogue is a **city-owned** venue, so this
+run tested **삼청각** (Seoul bought it in 2001; its 본채 **일화당** has a 120-seat 한식당 on the
+first floor and the 카페 '다원' on the second). Two findings, the second generalisable:
+
+- **The operator is private.** 세종문화회관 (a Seoul-city foundation) ran 삼청각 until the city
+  moved it to **민간위탁**; two 2016 공모 rounds failed (유찰) before **㈜파라다이스** was selected,
+  and the venue reopened 2022-06-27 after its first remodel in 50 years under that private
+  operator. The public-operator argument of 11-26/11-29 therefore does not apply to it at all.
+  Current 2026 hours, prices and reservation channel could not be verified either — the only
+  sources found are 2022 reopening coverage and a 2022-era phone number (02-765-3700).
+- **Seoul's press channel is 공공누리 제4유형.** `mediahub.seoul.go.kr/archives/2004921`
+  (2022-06-27, "삼청각 50년 만에 새단장") states: *"본 저작물은 '공공누리' 제4유형:출처표시 +
+  상업적 이용금지 + 변경금지 조건에 따라 이용 할 수 있습니다."* It carries four captioned
+  photographs (일화당 전경, 취한당, 유하정, 청천당) with **no 제공 credit** and **no third-party
+  copyright exclusion** — so the Type 4 badge does appear to cover them, and Type 4 is the one
+  type that is worthless to this pipeline: it forbids commercial use **and** 변경, and every
+  render here crops the photo and overlays text. That fails **every** format, not just Reels.
+
+Recorded so a future run does not repeat it: **지자체 press releases are a dead end.** Where
+11-29 found three *central*-government channels disagreeing about rights on one photo set,
+the local-government channel is uniform and uniformly unusable.
+
+### Third test: the venue's own site, and a new WebFetch gotcha
+
+The narrowest version of the 11-26 "sixth option" needs a venue operator's *own* rights
+posture, so this run tried to read one. **한국의집** is the restaurant-pillar fit (operated by
+**국가유산진흥원**, a public institution; reopened **2026-03-09/03-11** after 45 years, Seoul
+중구 퇴계로36길 10, 02-3011-9200, seasonal 궁중음식 다이닝 — a third-party info site lists
+10:00–22:00, closed Sun–Mon, as of 2026-08-29). 11-29 tested the *agency's* press release and
+killed it on resolution; the venue's own site was never tested. It cannot be:
+
+- `https://www.koreahouse.or.kr/` → WebFetch **"Socket is closed"**
+- `https://www.koreahouse.or.kr/front/index.do` → WebFetch **"Socket is closed"**
+
+That joins the ledger's other fetch gotchas (namu.wiki → 403, `guide.michelin.com` → empty
+body). The consequence matters for the sixth option: even where an operator-published rights
+posture exists, **this environment may be unable to read it**, so any adopted amendment needs
+a fallback channel reachable from the runner, or the option will fail on transport rather than
+on rights.
+
+### Verified working this run
+
+- `TZ=Asia/Seoul date` → 2026-11-30 Monday → reel / restaurant (§1); §0 same-day check clear.
+- **WebSearch works** (standard and extended). **WebFetch works** on
+  `commons.wikimedia.org/w/api.php` and `mediahub.seoul.go.kr`; **fails** on
+  `www.koreahouse.or.kr` ("Socket is closed", twice).
+- **ffmpeg installs on a stock runner**: absent at session start, then
+  `sudo apt-get update && sudo apt-get install -y ffmpeg` → **8.0.1-3ubuntu2**, no interaction.
+  The 11-15 correction stands — `daily-content.yml` line 50 is still only `pillow 설치` — but
+  the fix is a committed one-liner.
+- **The full §4 two-step works.** `python3 scripts/cardnews.py content/2026-11-18-korea-coffee-price-en.json <out>`
+  → **7** slides, no errors; `python3 scripts/reel.py …` → **1080 × 1920 / h264 / 30 fps /
+  666 frames / 22.20 s**, 8.07 MB, synthesized audio (`! cafe: tracks.json 에 등록됐지만 파일이
+  없습니다` as documented). Probed after exit, per the 11-13 gotcha. Rendered to a temp
+  directory and **not** committed, since §0 forbids queuing anything today.
+- So §3 media is the **only** thing left between this pipeline and a Reel.
+
+### Publish side, unchanged
+
+No item was authored, so the token was not exercised again. Still **eight** code-190 holds,
+still last tested **2026-11-18** (12 days). The next possible test is the Wed **2026-12-02**
+Carousel — which is also the fourth scheduled test in a row to depend on that Carousel
+surviving `--max-turns 60`, a cap that has killed four of the last five Carousel days
+(11-14, 11-21, 11-25, 11-28). Raising `--max-turns` and re-authorizing `IG_ACCESS_TOKEN`
+(CONNECT-GUIDE.md) remain the two highest-value human actions; the §3 editorial decision
+(2026-09-15 entry, options added 11-20, 11-24, 11-26, and criterion (e) above) is the third.
+
+---
+
 ## 2026-11-29 (Sun), reel / cafe — SKIPPED
 
 Fifty-fourth consecutive Reel-day skip. No content JSON, no rendered output, no change
