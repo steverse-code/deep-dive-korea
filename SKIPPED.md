@@ -4,15 +4,39 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-11-30 that is **fifty-five
+verified, stop without adding a queue item"). As of 2026-12-01 that is **fifty-six
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-11-19: **no file in `content/`
+separately dead on the token below. Re-measured 2026-12-01: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (14 of 54 files
 are policy-v2 and all 14 are `licensed_stock`), so the gate has never once been
 cleared, and **all 14** photos added since the policy rewrite are pipeline-fetched
 Carousel stock. New on 2026-11-19: the repo contains **no video or audio file at
 all** — see the 2026-11-19 entry.
+
+**NEW 2026-12-01 — the Korea Tourism Organization's own photo bank is KOGL Type 1,
+100,000+ photos, high resolution — and the runner cannot reach the files.** Tuesday's
+local-food pillar tested the one media channel no earlier entry touched: the state body whose
+job is photographing Korean venues and food. `data.go.kr` dataset **15101914** states the
+포토코리아 holdings are *"공공누리 1유형의 콘텐츠들로서, 자유롭게 다운로드 및 활용이 가능합니다"*
+(이용허락범위 **제한 없음**, 무료, **100,000+** photos, indexed by photographer and keyword,
+수정일 2026-02-25); dataset **15149473** is an XLSX of depot URLs to the **high-resolution**
+originals; and `kogl.or.kr` carries KTO sets under a typed **제1유형:출처표시** badge with
+full-res files **20–30 MB each**. On paper that clears every criterion 11-20 → 11-30 built.
+It fails on **access**, which is new: `phoko.visitkorea.or.kr` 301s to a JS-only SPA, both
+data.go.kr downloads need a login or service key, KOGL originals need an application form, and
+the one freely-fetchable tier — `tong.visitkorea.or.kr`, reachable at HTTP 200 — serves
+**940 × 627** display derivatives, the same failure mode as 11-29's 996 × 747. It would have
+been a skip anyway: KTO is not the venues' operator, so `asset_source` is `licensed_stock` →
+§3 option 3 → Carousel. The 12-01 entry proposes **criterion (f)** (media must be retrievable
+at full resolution without credentials an agent lacks) and — importantly — the **first §3 ask
+that is clerical rather than editorial**: a data.go.kr service key in repo secrets, or a
+one-off commit of the depot-URL index, would hand the Wed/Sat Carousels a properly licensed
+state photo pool and retire the per-run Commons hunt that has supplied all 14 policy-v2
+photos. Also recorded: a **fourth** rights-posture conflict on one photo set — VisitKorea's
+public pages say "All Rights Reserved" with no KOGL badge while the same body's photos are
+Type 1 on the data portal, so **read a Korean public body's licence from `kogl.or.kr` or
+`data.go.kr`, never from its consumer-facing site**.
 
 **NEW 2026-11-30 — the best-licensed candidate this ledger will ever see (CC0, 4032 × 3024,
 a named venue's exterior/hall/kitchen) and it fails on a criterion none of the four
@@ -375,6 +399,259 @@ would still save the install on every run — see the 2026-09-15 entry for why a
 agent cannot push that change. **Only the media blocker stops Reel days.**
 
 ---
+## 2026-12-01 (Tue), reel / local — SKIPPED
+
+Fifty-sixth consecutive Reel-day skip. No content JSON, no rendered output committed,
+no change to `queue.json`. §0 checked first: `queue.json` holds **54** items (41
+`held`, 13 `published`) and none is dated 2026-12-01, so no same-day
+`pending`/`published` item existed; no ramp flag is set anywhere (`grep -rn ramp`
+outside this file still hits only PIPELINE.md:29 and CONTENT.md:20, i.e. the rules
+themselves). §1: `TZ=Asia/Seoul date` → Tue **2026-12-01 21:50 KST**, `%u` = 2 →
+**reel / local food**, Collab candidate, which agrees with the prompt's format.
+Stopped at §3 under §0 ("If rights ... cannot be verified, stop without adding a
+queue item").
+
+### NEW — the state's own tourism photo bank: KOGL Type 1, 100,000+ photos, correctly licensed, and the first channel in this ledger that fails on *access* rather than on rights
+
+Every media route tested so far has been a photo *somebody else happened to take*:
+unaffiliated Commons photographers (11-20, 11-23, 11-30), a non-venue-specific dish
+photo (11-24), central-government press releases (11-26, 11-29) and a 지자체 press
+release (11-30). This run tested the one channel none of them touched — the Korea
+Tourism Organization's **own photo bank**, i.e. the one Korean public body whose job
+is photographing venues and food. It is the best-licensed pool this ledger has
+recorded, and it is still unusable today, for a reason that is new.
+
+**What exists, measured from authoritative sources rather than inferred:**
+
+- **`data.go.kr` dataset 15101914, 한국관광공사_관광사진 정보 (open API).** The page states
+  the holdings are *"공공누리 1유형의 콘텐츠들로서, 자유롭게 다운로드 및 활용이 가능합니다"*,
+  with **이용허락범위 제한 없음** and **비용 무료**. Provider 한국관광공사, 담당부서
+  **AI인프라센터**, 수정일 **2026-02-25** (등록일 2022-06-30). It covers the **포토코리아**
+  (PhotoKorea) service, which the page puts at **over 100,000 tourism photos**, and
+  exposes four functions — gallery list, detail-by-title, sync list and **keyword
+  search** — returning title, shooting date, location, **photographer**, keywords and
+  a web image URL.
+- **`data.go.kr` dataset 15149473, 한국관광공사_지역별 한국관광사진.** An **XLSX** index of
+  `CID, 사진 콘텐츠명, 촬영작가, depot URL`, where following the depot URL *"lets you
+  download high-resolution photos"*. **이용허락범위 제한 없음**, **무료**, 제공기관
+  한국관광공사, 수정일 **2026-09-29**.
+- **`kogl.or.kr` hosts KTO photo sets directly, with a typed per-item badge.**
+  `kogl.or.kr/recommend/recommendView.do?recommendIdx=3120` (게시물명 **청계광장**, nine
+  photos shot 2015) gives 촬영기관 and 소장기관 **한국관광공사** and
+  **제1유형:출처표시** — attribution only, commercial use *and* derivatives permitted.
+  The page warns the full-resolution files are **about 20–30 MB each**.
+
+That clears, on paper, every acceptance criterion this ledger has built: licence
+permits commercial use and derivatives (11-20), far over the ≥1600 px minimum
+(11-23), photographs rather than logos (11-23), and a living, state-maintained
+collection rather than a stranger's 2015 upload (11-26 currency).
+
+**Why it still fails — and the first failure is one no earlier entry has hit.**
+
+**1. Access (new).** The licence is open; the files are not reachable by an
+unattended run.
+
+- `phoko.visitkorea.or.kr` **301-redirects** to `conlab.visitkorea.or.kr/TAP/`
+  (**한국관광콘텐츠랩**), which WebFetch reads as nothing but a page title — a JS
+  single-page app, so there is no readable gallery, no terms text and no download
+  path from this runner. The older `kto.visitkorea.or.kr/kor/ktom/photo/photoList.kto`
+  is a hard **404**.
+- The 15149473 XLSX download is **session/JS-driven**: the 168 KB page carries
+  `atchFileId:` as an *empty* JavaScript placeholder, so the attachment id is injected
+  after login. data.go.kr file downloads need an account this agent does not have.
+- The 15101914 API needs a **service key**, likewise unavailable — API keys and
+  repository secrets are both outside an agent's reach.
+- On KOGL, the originals are *"available through a separate application process"*
+  (별도 신청) and the download button is a JavaScript call with no direct URL.
+- **The one freely-fetchable channel is the wrong resolution.** `tong.visitkorea.or.kr`,
+  the KTO image CDN, *is* reachable — `curl` → **HTTP 200**, `image/jpg`, **478,409
+  bytes** — but the `cms/resource` derivative it serves measured **940 × 627** (pillow
+  13.0.0). Short edge **627**: below the ≥1600 px criterion, and below even 1080. This
+  is the **same failure mode as 11-29's 996 × 747**, now on a second government
+  channel — the public web tier of a Korean state photo collection serves display
+  derivatives, and the archival file is always behind a form.
+
+**2. `asset_source` (the familiar wall, and it is decisive regardless).** Even with
+full-resolution access, KTO is **not the operator** of any venue on Uijeongbu's budae
+jjigae street — they are private family businesses. So the only honest `asset_source`
+is **`licensed_stock`**, which §3 option 3 confines to a non-venue-specific editorial
+**Carousel**; today is a Reel. The 11-26 "sixth option" does not reach it either,
+because the publisher is not the operator — the same test that killed 11-30's CC0
+file. **So this would have been a skip today even if every access problem above were
+solved**, and the access finding is worth recording precisely because it is *not*
+what decided the day.
+
+**3. A fourth rights-posture conflict on one photo set.** VisitKorea's own public page
+for today's subject (`english.visitkorea.or.kr/enu/ATR/SI_EN_3_1_1_1.jsp?cid=822969`)
+carries only *"Copyright© Korea Tourism Organization. All Rights Reserved."* and **no
+KOGL badge at all**, while the same organization's photo holdings are 제1유형 /
+제한 없음 on the data portal and on KOGL. 11-29 found three central-government
+channels disagreeing about one photo set; this is the same pattern on a fourth, and it
+yields a rule worth keeping: **read a Korean public body's licence from `kogl.or.kr`
+or `data.go.kr`, never from its consumer-facing site**, whose blanket footer
+understates the grant.
+
+### Consequence: criterion (f), and a cheap human fix that is not an editorial decision
+
+The criteria list reached five on 11-30. Today adds a sixth, and it is the only one
+that is about this pipeline rather than about the photo:
+
+> **(f) the media must be retrievable at full resolution by an unattended run** —
+> a direct HTTPS URL fetchable without a login, a service key, a JavaScript click or
+> an application form. A licence the runner cannot act on is not usable media.
+
+More importantly, today's finding is the first §3 item on this ledger where **the
+human fix is clerical rather than editorial.** Every previous recommendation asked a
+human to *change the rules* (extend option 2, extend option 3, drop the stock ban,
+move venue days to Carousel) and an unattended run therefore could not act. This one
+asks only for a credential or a file:
+
+> **(i)** register a `data.go.kr` account, generate a service key for dataset
+> **15101914**, and add it to repository secrets as e.g. `DATA_GO_KR_KEY`; **or**
+> **(ii)** download the **15149473** XLSX once by hand and commit the
+> `CID / 사진 콘텐츠명 / 촬영작가 / depot URL` index to the repo.
+
+Either turns a 100,000-photo, KOGL Type 1, attribution-only, high-resolution,
+state-published pool into a one-fetch lookup — and it would replace the per-run
+Wikimedia Commons hunt that has supplied **all 14** policy-v2 photos and that 11-23
+measured at about **twenty** usable files for the whole "Restaurants in Seoul"
+category. **This does not unblock Reels** (see point 2) — it upgrades the media base
+for the Wed/Sat Carousels, the format that can still ship, and it is the first §3
+improvement an operator can deliver without touching PIPELINE.md.
+
+### §2 research recorded — and criterion (e) passes for the first time
+
+Subject **Uijeongbu budae jjigae (의정부 부대찌개)** — new for this pillar.
+`grep -ril "budae\|uijeongbu\|부대찌개\|의정부" content/ queue.json` returns nothing;
+prior local subjects are cheongildip, yonggeumok, naeho naengmyeon, gugil
+ttarogukbap, geuyetnal chodang sundubu, samdae gwangyang, imun seolnongtang, hankook
+jib, dongnae halmae pajeon and chungmu gimbap, plus the nationwide editorial
+Carousels, so there is no dedup conflict. As-of date **2026-12-01**.
+
+11-30 proposed checking venue existence **first**, to end a doomed run in two searches
+instead of a full media hunt. That ordering was followed this run, and the subject is
+the first since the criterion was proposed to **pass** it:
+
+- **Official listing.** VisitKorea (English), *"Uijeongbu Budaejjigae Street
+  (의정부 부대찌개거리)"*, `enu/ATR/SI_EN_3_1_1_1.jsp?cid=822969`: address **7,
+  Hoguk-ro 1309beon-gil, Uijeongbu-si, Gyeonggi-do** (경기도 의정부시 호국로1309번길 7
+  (의정부동) 일대); hours and holidays both *"varies by shop"*; and it names the
+  originating venue — *"Starting with Odeng Sikdang, the origin of the street,
+  restaurants specializing in sausage jjigae entered the area."*
+- **Recent credible source for current operation.** The Korea Times, **2024-11-14**
+  (Lee Hae-rin), "Uijeongbu carries on culinary legacy as birthplace to Korea's
+  comfort food, 'budae jjigae'": founder **Heo Gi-suk** began Odeng Sikdang as a
+  street stand selling odeng in **1960**; she **died in 2014** but the restaurant
+  *"continues to draw large crowds"*, with dozens queuing at noon on a weekday;
+  **about two dozen** budae jjigae eateries line the street; the **city government
+  certifies an orange budae jjigae flag** for them; the dish runs **about 10,000 won
+  per person**; the city holds an annual budae jjigae festival whose **17th edition
+  drew over 15,000 visitors**; and Uijeongbu is roughly **40 minutes by subway from
+  Seoul Station**.
+- Odeng Sikdang's phone **031-842-0423** and the same Hoguk-ro address appear on a
+  Gyeonggi Cultural Foundation listing (`ggc.ggcf.kr`).
+
+**Not verified, so it would not have appeared in copy.** The founding year is
+**contested** — 1955, 1960 and 1968 all appear across sources, and the Korea Times is
+explicit that "Korea's first budae jjigae restaurant" is **Heo's own claim**, accepted
+by other owners on the street rather than independently established. Hours
+**conflict** (08:30–20:30 vs 08:30–21:30) and no 2026 source was found for either.
+Useful English search phrase: *"Uijeongbu budae jjigae street army stew Odeng
+Sikdang"*. Nothing above is written as if the account visited.
+
+So §2 would have cleared for a street-level or dish-level post, and — as on 11-24 —
+the binding constraint was **§3 alone**.
+
+### §3, re-derived for this subject
+
+- Option 1 **original — none.** `git log -3 --name-status -- assets/` shows the newest
+  media is still `assets/photos/2026-11-18-korea-coffee-price-en.jpg`, added by the
+  11-18 pipeline run itself (**ddd3ca6**); no human has added media since the policy
+  rewrite. A fresh `find` for `*.mp4 *.mov *.webm *.mp3 *.wav *.m4a` across the tree
+  returns **0 hits** — still **no video or audio file anywhere in this repo**, which is
+  what a Reel ultimately wants.
+- Option 2 **written permission — unobtainable** by an unattended run, and the venues
+  on this street are private family businesses with no operator-published licence of
+  any kind. The KOGL Type 1 grant above is a public licence from a *tourism agency*,
+  not from the venue, so labelling it `partner_licensed` would misstate the rights
+  basis (11-20).
+- Option 3 **licensed stock — the best pool ever found here, and still format-barred**
+  (Carousel-only), now additionally access-barred at full resolution.
+- Of **54** files in `content/`, **14** are `policy_version: 2`, **all 14** are
+  `licensed_stock`, **all 14** are Carousels, and **zero** have ever carried `original`
+  or `partner_licensed`. Re-measured this run.
+- Tuesday is also a **Collab-candidate** day and that path is closed too: §3 says a
+  Collab item must keep `collab_status: requested` and must not be queued `pending`
+  until the partner accepts, while §5 requires `status: pending`. An unattended run
+  cannot obtain an acceptance, and CONTENT.md requires original or partner-authorized
+  media for Collabs regardless.
+
+### Verified working this run
+
+- `TZ=Asia/Seoul date` → Tue 2026-12-01 21:50 KST, `%u` = 2 (§1); §0 same-day check
+  clear.
+- **WebSearch works**, standard **and** extended, in Korean and English.
+- **WebFetch works** on `koreatimes.co.kr`, `english.visitkorea.or.kr`, `data.go.kr`
+  and `kogl.or.kr`. **New gotchas:** `conlab.visitkorea.or.kr/TAP/` returns a bare
+  page title (JS SPA); `kto.visitkorea.or.kr/kor/ktom/photo/photoList.kto` is **404**;
+  and `kogl.or.kr/search/searchList.do?searchQuery=…` answers **"해당 페이지가 없습니다"**
+  instead of results, so KOGL is **not searchable** from here — only known
+  `recommendView.do` ids are readable. These join namu.wiki → 403,
+  `guide.michelin.com` → empty body, and `www.koreahouse.or.kr` → "Socket is closed".
+- **`curl` egress works**: `tong.visitkorea.or.kr` (**200**, `image/jpg`, 478,409
+  bytes), `data.go.kr`, `www.kogl.or.kr` and `conlab.visitkorea.or.kr` all **200**.
+- **ffmpeg is absent on a stock runner and installs cleanly**:
+  `sudo apt-get update && sudo apt-get install -y ffmpeg` → **8.0.1-3ubuntu2**, no
+  interaction. The 11-15 correction still stands — `daily-content.yml` line 50 is only
+  `pillow` — so the fix remains a committed one-liner.
+- **The full §4 two-step works, end to end.** pillow **13.0.0**;
+  `python3 scripts/cardnews.py content/2026-11-18-korea-coffee-price-en.json /tmp/rendertest`
+  → **7** slides, **exit 0**, every one **1080 × 1350**; `python3 scripts/reel.py …`
+  → **1080 × 1920 / h264 / 30 fps / 666 frames / 22.20 s**, **8,062,680 bytes**, AAC
+  audio, **exit 0**, with the documented `! cafe: tracks.json 에 등록됐지만 파일이
+  없습니다`. Probed with `ffprobe` *after* the process exited, per the 11-13 gotcha, and
+  rendered to `/tmp/rendertest` outside the repo, since §0 forbids queuing anything
+  today. **§3 media is still the sole obstacle to a Reel.**
+- No silent miss to report: `git log --since=2026-11-29` shows **e9de474**, the 11-30
+  skip note, and Mon 11-30 is accounted for in the ledger.
+
+### Publish side, unchanged
+
+No item was authored, so the token was not exercised again. Still **eight** code-190
+holds (10-10, 10-17, 10-21, 10-31, 11-04, 11-07, 11-11, 11-18), still last tested
+**2026-11-18** — **13 days**. Last successful publish remains **2026-10-07, 55 days
+ago**. The next possible test is the Wed **2026-12-02** Carousel, which is also the
+fifth scheduled token test in a row to depend on a Carousel surviving
+`--max-turns 60`, a cap that has killed four of the last five Carousel days (11-14,
+11-21, 11-25, 11-28).
+
+### Asks for a human
+
+1. **Re-authorize `IG_ACCESS_TOKEN`** (CONNECT-GUIDE.md). Eight consecutive code-190
+   holds; not checkable or fixable by an agent. Highest value — it is the only thing
+   between a finished Carousel and an actual post.
+2. **Raise `--max-turns`** above 60 (`daily-content.yml:80`), and **state the
+   2200-character caption cap** in PIPELINE.md §4 / CONTENT.md.
+3. **NEW and cheap — give the runner access to the KTO photo pool**: a `data.go.kr`
+   service key for dataset 15101914 in repository secrets, **or** a one-off commit of
+   the 15149473 depot-URL XLSX index (above). Clerical, not editorial; upgrades media
+   for the format that can still ship.
+4. **Unblock Reel days** — still editorial, so an unattended run will not choose.
+   The menu is: drop original footage/photos into `assets/`; obtain written venue
+   permission; extend §3 option 3 to non-venue-specific editorial **Reels** (11-24);
+   extend §3 option 2 to an operator-published public licence of **current premises**
+   (11-26, narrowed 11-29); adopt the 11-20 CC0/CC-BY amendment with the 11-23
+   resolution and photograph-not-logo criteria, 11-24's description/filename widening,
+   11-30's criterion (e), and **criterion (f)** above; restore a blanket stock
+   allowance for Reels; or move venue-specific days to Carousel. If any is adopted, add
+   the matching format check to `publish.py:validate_rights()`, which still accepts any
+   `asset_source` for any format.
+5. **Add an ffmpeg install step** to `daily-content.yml` (needs `workflows: write`).
+6. **Add a one-line "record a skip note" requirement to §0**, so a no-op day is
+   visible from the repo rather than only from the Actions log (11-16, 11-21).
+
+---
+
 ## 2026-11-30 (Mon), reel / restaurant — SKIPPED
 
 Fifty-fifth consecutive Reel-day skip. No content JSON, no rendered output, no change to
