@@ -4,7 +4,7 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-01 that is **fifty-six
+verified, stop without adding a queue item"). As of 2026-12-03 that is **fifty-seven
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
 separately dead on the token below. Re-measured 2026-12-01: **no file in `content/`
@@ -13,6 +13,43 @@ are policy-v2 and all 14 are `licensed_stock`), so the gate has never once been
 cleared, and **all 14** photos added since the policy rewrite are pipeline-fetched
 Carousel stock. New on 2026-11-19: the repo contains **no video or audio file at
 all** — see the 2026-11-19 entry.
+
+**NEW 2026-12-03 — the first test of a *private* venue operator's own press room, and
+the first finding that is provable from inside this repo: the old stock allowance put
+**one byte-identical photo on two different named bars**, one of which went live.**
+Thursday's bar pillar probed §3 **option 2** on a channel no earlier entry touched. Every
+previous option-2 test used a *public-sector* operator (11-26 전통주갤러리, 11-29 한국의집) and
+read the licence off a government press release. A luxury hotel group runs the private-sector
+equivalent: a corporate press room with per-release downloadable photo sets. `press.fourseasons.com`
+(a **different host** from the main site, and reachable at HTTP 200 while `www.fourseasons.com`
+is behind an edge WAF that returns `Access Denied` to WebFetch *and* to curl) carries
+`/seoul/hotel-news/2025/new-cocktail-menu-at-charles-h`, a 2025-01-31 release about **Charles H.**,
+the hotel's basement speakeasy, offering **seven** press images with "Download this image /
+Download all images". It fails on a count that is new for option 2: **the operator publishes the
+photos and publishes no grant with them.** The release page carries *no* licence, no copyright
+line, no credit and no "editorial use" wording — the only applicable written terms are Four
+Seasons' site-wide Website Terms of Use, which grant a licence "solely for your personal and for
+non-commercial purposes." An @-handle posting to its own audience is commercial use, and a
+card-news render crops and overlays text, which those terms separately bar. So a press room is
+**not** "written permission" in the §3 sense: a download button is an invitation to use, not a
+licence. Contrast 11-26/11-29, where the public operator at least *typed* a 공공누리 badge. New
+practical rule: **a "press"/"media" download button with no stated licence is weaker evidence than
+a government page's licence badge, not stronger** — and the 12-01 criterion (f) fails here too,
+on a private CDN rather than a state one (all seven image URLs 403).
+
+**NEW 2026-12-03 — in-repo proof of the harm §3 was written to stop, on this very pillar.**
+`md5sum assets/photos/*.jpg` over all **55** photos finds exactly one duplicate pair, and it is a
+bar pair: `bar-cham-en.jpg` and `le-chamber-en.jpg` are the **same file**
+(`f3fcbf5ce461f60e82063450a8b86a58`, 221,273 bytes). The same stock frame was shipped as the cover
+for **two different named bars** — `2026-08-29-bar-cham-en` (Bar Cham) and `2026-09-10-le-chamber-en`
+(Le Chamber) — and the two posts even *describe* it differently: Bar Cham's sources slide says
+"a licensed stock image of a cocktail bar, not a photo of this bar", while Le Chamber's credits
+"Unsplash License (Adam Jaime) — a representative classic cocktail, not Le Chamber itself", naming a
+photographer the other post omits. **Bar Cham is `published`** (media_id 18003042212997540), so the
+duplicate reached the audience; Le Chamber is `held`. Every prior entry argued the pre-rewrite stock
+allowance was *risky in principle*; this is the receipt, it needed no network access, and any run can
+re-measure it in one command. It is also the strongest single argument against the "restore a stock
+allowance for Reels" unblocking option: that allowance already produced interchangeable venue covers.
 
 **NEW 2026-12-01 — the Korea Tourism Organization's own photo bank is KOGL Type 1,
 100,000+ photos, high resolution — and the runner cannot reach the files.** Tuesday's
@@ -397,6 +434,151 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-03 (Thu), reel / bar — SKIPPED
+
+Fifty-seventh consecutive Reel-day skip. No content JSON, no rendered output committed,
+no change to `queue.json`. Stopped at §3 under §0 ("If rights ... cannot be verified, stop
+without adding a queue item").
+
+### §0 / §1 checks
+
+- `TZ=Asia/Seoul date` → **Thu 2026-12-03 04:00 KST**; `%u` = **4** → **reel / bar**, Collab
+  optional. Agrees with the prompt's format. (Runner clock is UTC: 2026-12-02 19:00 UTC.)
+- `queue.json` holds **54** items (**41 held, 13 published**). **No item is dated 2026-12-02 or
+  2026-12-03**, so no same-day `pending`/`published` item exists. Note Wed **2026-12-02** was a
+  Carousel day and produced **nothing** — no commit, no content JSON, no queue item, no skip
+  note. That is the format that can still author, and it is the **seventh** Carousel day since
+  2026-10-08 to produce nothing at all — 10-14, 10-28, 11-14, 11-21, 11-25, 11-28, 12-02
+  (the 11-26 entry counted five of these; 11-28 and 12-02 are new). It
+  also **cancels the token test** the 11-29 entry was waiting on: the credential is still
+  last-tested **2026-11-18** (15 days), still **eight** straight code-190 holds, and the next
+  possible test is Sat **2026-12-05**.
+- No ramp flag anywhere: `grep -rn ramp` outside this ledger still hits only `PIPELINE.md:29`
+  and `CONTENT.md:20`, i.e. the rules themselves.
+
+### §2 — the venue verifies cleanly, for once with no caveats
+
+**Charles H.**, the basement speakeasy at **Four Seasons Hotel Seoul**.
+
+- **Address, from the operator's own press room:** 97 Saemunan-ro, Jongno-gu, Seoul, 03183, Korea
+  (`press.fourseasons.com/seoul/`, which also lists Director of PR & Communications Inyoung Moon).
+- **Location in building:** "Discreetly hidden behind an unmarked door in the basement of Four
+  Seasons Hotel Seoul" (operator release, 2025-01-31).
+- **Current operation, independently:** ranked **#87 on Asia's 50 Best Bars 2026**
+  (`theworlds50best.com`; the 51–100 list published **2026-07-14**, the main list **2026-07-28**),
+  and live on **TableCheck** for reservations, which records an hours change **effective
+  2026-01-06** (open from 5:00 pm rather than 6:00 pm). Hotel page lists daily 5:00 pm – 1:30 am,
+  last order 1:00 am, **19+**. Phone +82 2 6388 5500.
+- **Caveat recorded, not used:** `www.fourseasons.com/seoul/dining/lounges/charles_h/` — the
+  authoritative hours page — is **unfetchable** (WAF 403, see below), so the hours above come from
+  the search index and TableCheck, not from a page this run read. Three sources disagree on
+  weekly closures (TableCheck ES says Tue–Sat closed Sun/Mon; FR/DE say daily). **Hours were
+  therefore not usable in copy** under §2 ("any menu, price, and hours used in copy" must be
+  confirmed) — a second reason this could not have shipped as written even if media had cleared.
+- As-of date for all of the above: **2026-12-03**.
+
+### §3 — NEW: the private-operator press room, and why a download button is not a licence
+
+Tested the one option-2 channel this ledger has never probed. 11-26 and 11-29 both asked whether a
+*public* operator's press release covers its own premises; both found a typed 공공누리 badge and
+died on other grounds (wrong building; resolution + conflicting postures). The private-sector
+analogue is a corporate press room. Findings:
+
+1. **It is reachable, which is itself notable.** `press.fourseasons.com` returns HTTP 200 to
+   WebFetch. The main site does **not**: `www.fourseasons.com/seoul/dining/lounges/charles_h/`,
+   `/preferredpartner/...`, `/legal/` and `/kr/legal/` all return **403** to WebFetch, and curl to
+   the same host returns a literal `<TITLE>Access Denied</TITLE>` page. So the two hosts behave
+   oppositely — worth remembering for any future hotel-group test.
+2. **The photos are real press photos, and there are seven of them.** The release
+   `/seoul/hotel-news/2025/new-cocktail-menu-at-charles-h` (2025-01-31) offers "Download this image /
+   Download all images" over seven files, URLs extracted from the HTML:
+   `www.fourseasons.com/content/dam/fourseasons/images/web/SKO/SKO_{2449,2450,2451,2453,2454}_aspect4x5.jpg`
+   and `SKO_{715,716}_aspect16x9.jpg`.
+3. **They cannot be retrieved.** All seven return **403 Access Denied** — they live on the WAF'd
+   `www.fourseasons.com` host, not on the press host. So the 12-01 **criterion (f)** ("retrievable
+   at full resolution without credentials an agent lacks") fails again, this time on a *private*
+   CDN. Resolution could not be measured; alt text is empty and filenames do not identify the
+   subject, so even the 11-24 *description* criterion is untestable here.
+4. **And the decisive one: the operator publishes the files and publishes no grant with them.**
+   The release page carries **no licence, no copyright line, no credit, no "editorial use only"**
+   wording — nothing but a cookie notice. The `Image Library` link in the nav 301s to
+   `assets.fourseasons.com`, which is an **SSO login wall** ("Login with Four Seasons SSO",
+   "Register a new account" for *Travel Advisors* / *Marketing Agency*, and a download dialog
+   asking you to "specify the reason for this download") and likewise states no terms. The only
+   applicable written terms are therefore the site-wide **Website Terms of Use** (effective
+   06/24/15), which grant "a limited, non-exclusive, non-transferable, non-sublicensable license to
+   access and use the Content ... solely for your personal and for non-commercial purposes" and
+   separately restrict reproduction and distribution. *(Quoted from the search index; the page
+   itself is 403 to this runner, so treat the wording as corroborated-twice but not directly read.)*
+
+**Conclusion, and a rule worth carrying forward.** A posting account's use is **commercial**, and a
+card-news render **crops and overlays text**, so both limbs of the only written terms are breached.
+A press room's download button is an *invitation to use*, not a licence — and since the gated Image
+Library asks registrants to declare an account type and a reason, the group plainly treats these
+files as permissioned per-requester. That makes a private press room **weaker** evidence than a
+government page, which at least types a licence badge. For option 2 the honest route stays what §3
+says it is: a human emailing `inyoung.moon@fourseasons.com` and keeping the reply. An unattended run
+cannot manufacture that, and should not infer it.
+
+Options 1 and 3 are closed as before: **no** original or partner media exists (re-measured this run —
+of 54 `content/` files, **14** are policy-v2 and **all 14** are `licensed_stock`; `asset_source:
+original`/`partner_licensed` has still never appeared once), and option 3's stock allowance ends in
+the word "Carousel" while Thursday is a Reel. The repo still contains **no video or audio file at
+all** (`git ls-files` over `mp4|mov|mp3|m4a|wav|webm` → empty).
+
+### NEW — the receipt for §3, measurable without the network
+
+One command settles an argument eleven entries have been making in the abstract:
+
+```bash
+md5sum assets/photos/*.jpg | sort | awk '{print $1}' | uniq -d
+```
+
+Across all **55** photos there is exactly **one** duplicate pair, and it is a **bar** pair:
+
+| file | md5 | bytes | post | status |
+|---|---|---|---|---|
+| `bar-cham-en.jpg` | `f3fcbf5c…` | 221,273 | `2026-08-29-bar-cham-en` (Bar Cham) | **published**, media_id 18003042212997540 |
+| `le-chamber-en.jpg` | `f3fcbf5c…` | 221,273 | `2026-09-10-le-chamber-en` (Le Chamber) | `held` |
+
+The **same frame** was shipped as the cover of **two different named bars**, and the two posts
+describe it inconsistently: Bar Cham's sources slide reads "a licensed stock image of a cocktail bar,
+not a photo of this bar"; Le Chamber's reads "Photo: Unsplash License (Adam Jaime) — a representative
+classic cocktail, not Le Chamber itself", naming a photographer the other post omits. One of the two
+went **live**. Neither file carries policy-v2 metadata (both predate the rewrite; `policy_version`,
+`asset_source`, `rights_confirmed` all absent, as the 2026-09-15 correction records for all
+pre-rewrite content).
+
+This matters for the open decision list. The second unblocking option — "restore a stock allowance
+for Reels" — is the cheapest on paper and is now the best-evidenced *mistake*: that allowance, while
+it was in force, produced interchangeable venue covers and an inconsistent credit for the identical
+file. If a human restores it, it needs at minimum a **no-reuse-across-venues** check (this md5 test,
+run at authoring time) and a single mandatory credit string. The remaining options — commit original
+photos, or move the venue-specific days to Carousel and keep Reels for editorial topics (11-24's
+narrower variant: extend §3 option 3 to non-venue-specific editorial **Reels**) — are unaffected.
+
+### Verified working this run
+
+- `WebSearch` works (standard mode, 4 queries). `WebFetch` works on `press.fourseasons.com`,
+  `theworlds50best.com` (via search), `assets.fourseasons.com`; **403 on every
+  `www.fourseasons.com` path** (WAF, not auth — curl sees `Access Denied`).
+- `scripts/cardnews.py` renders **7** slides at 1080×1350 with no errors (smoke-tested on
+  `content/2026-11-18-korea-coffee-price-en.json` → `/tmp/rendertest`, 183–413 KB per slide).
+- **`ffmpeg` is still ABSENT on the stock runner**, re-confirming the 11-15 correction:
+  `.github/workflows/daily-content.yml:50` is still only `pillow 설치`. `reel.py` would fail today
+  without an ad-hoc install. The 11-30 entry verified the full two-step once ffmpeg is present
+  (1080×1920 / h264 / 30 fps / 666 frames / 22.20 s), so this remains a one-line provisioning fix.
+- `--max-turns 60` is still the configured cap (`daily-content.yml:80`), unchanged after killing
+  four of the last six Carousel days.
+
+### Human actions, unchanged and still in this order
+
+1. **Raise `--max-turns`** — it is destroying the only format that can ship (12-02 is the sixth loss).
+2. **Re-authorize `IG_ACCESS_TOKEN`** (CONNECT-GUIDE.md) — eight finished posts lost to code 190.
+3. **Decide §3** for Reels (the four options above), or commit original media to `assets/photos/`.
+4. **Commit the ffmpeg install step** and, per 12-01, a `data.go.kr` service key or depot-URL index.
 
 ---
 ## 2026-12-01 (Tue), reel / local — SKIPPED
