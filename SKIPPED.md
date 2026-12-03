@@ -4,7 +4,7 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-03 that is **fifty-seven
+verified, stop without adding a queue item"). As of 2026-12-04 that is **fifty-eight
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
 separately dead on the token below. Re-measured 2026-12-01: **no file in `content/`
@@ -13,6 +13,40 @@ are policy-v2 and all 14 are `licensed_stock`), so the gate has never once been
 cleared, and **all 14** photos added since the policy rewrite are pipeline-fetched
 Carousel stock. New on 2026-11-19: the repo contains **no video or audio file at
 all** — see the 2026-11-19 entry.
+
+**NEW 2026-12-04 — the first channel whose *Commons* licence tag is more permissive than the
+rights holder's own live terms: `korea.net` files are tagged CC BY-SA 2.0 on Commons and are
+**CC BY-NC-SA 2.0, "news organizations" only, "may not be manipulated"** at the source.**
+Friday's restaurant pillar tested the one media shape no earlier entry touched: a
+**central-government photo service whose output is already on Wikimedia Commons under a blanket,
+VRT-confirmed free licence** — KOCIS (under MCST), publishing as `korea.net`.
+`File:Dongmu Bapsang 02.jpg` is a photograph of a **named restaurant's** signature dish
+(Pyeongyang naengmyeon at 동무밥상), **6512 × 4341**, 17.78 MB, and it is the **first candidate in
+this ledger to pass 12-01's criterion (f)** — HTTP 200 straight off `upload.wikimedia.org`, no
+credentials, no SPA, no application form. The Commons API reports `CC BY-SA 2.0`, `AttributionRequired
+true`, **no `Restrictions` field**. The Flickr page that Commons itself cites as the `Credit` field
+reports **CC BY-NC-SA 2.0** plus three sentences, any one of which is fatal: *"only for publication
+by news organizations"*, *"The photograph may not be manipulated in any way."*, *"it may not be used
+in any type of commercial, advertisement, product or promotion"*. The BY-SA claim rests on a
+**source-wide template** (`{{Korea.net}}`, which auto-populates its category) and a VRT ticket dated
+**2014-07-01** — four years *before* this 2018 photograph — and the file carries **no `FlickreviewR`
+and no `LicenseReview` record** at all. Every earlier rights conflict in this ledger was between a
+rights holder's own channels; this one is between **Commons and the rights holder**, with Commons the
+more permissive party, which inverts the assumption behind all 14 of this repo's policy-v2 photos
+(every one licence-checked against the Commons API). Hence new criterion **(g)**: for a Commons file
+transferred from a third-party site, confirm the licence at the **live source URL** — a *per-file*
+`{{FlickreviewR 2}}` / `{{LicenseReview}}` record with reviewer and date is acceptable evidence, a
+source-wide template plus an older VRT ticket is not. **Audited against (g), this repo is clean**:
+of the 14 policy-v2 photos, the 4 Flickr transfers all carry a per-file review record (10-17, 10-31
+FlickreviewR 2; 11-07 LicenseReview, INeverCry, 2016-12-19) and the other 10 are self-published
+own-work uploads where the uploader is the licensor. So unlike 12-03's `md5sum` receipt, (g) finds no
+past post compromised — it closes a door a *future* run could have walked through, and this run
+nearly did. **korea.net is now retired for every format**, not just Reels (NC bars the account, and
+the no-manipulation clause bars `cardnews.py` output even on an editorial Carousel) — the **second**
+such channel after 11-30's 지자체 공공누리 제4유형 finding. It would have been a skip twice over
+anyway: KOCIS is not the operator, so `asset_source` is `licensed_stock` → §3 option 3 → Carousel;
+and **§0 fails on its own** — 동무밥상 has moved Hapjeong → Goyang → Paju and no official listing,
+booking service or operator channel confirms where it trades now.
 
 **NEW 2026-12-03 — the first test of a *private* venue operator's own press room, and
 the first finding that is provable from inside this repo: the old stock allowance put
@@ -434,6 +468,196 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-04 (Fri), reel / restaurant — SKIPPED
+
+Fifty-eighth consecutive Reel-day skip. No content JSON, no rendered output committed,
+no change to `queue.json`. Stopped at §3 under §0 ("If rights ... cannot be verified, stop
+without adding a queue item"). Today failed at §0 **as well** — see §2.
+
+### §0 / §1 checks
+
+- `TZ=Asia/Seoul date` → **Fri 2026-12-04 07:41 KST**; `%u` = **5** → **reel / restaurant**,
+  Collab **candidate**. Agrees with the prompt's format. (Runner clock is UTC: 2026-12-03 22:41.)
+- `queue.json` holds **54** items (**41 held, 13 published**). **No item is dated 2026-12-03 or
+  2026-12-04** and **no item is `pending`**, so §0's same-day gate is clear.
+- Thu 2026-12-03 was itself a Reel day and it **did** leave a trace (`00a963a`), so it is a
+  recorded skip, not one of the silent misses. The credential is therefore still last-tested
+  **2026-11-18** (16 days), still **eight** straight code-190 holds; the next possible test is
+  Sat **2026-12-05**, a Carousel day.
+- No ramp flag anywhere: `grep -rn -i ramp` outside this ledger still hits only `PIPELINE.md:29`
+  and `CONTENT.md:20`, i.e. the rules themselves.
+
+### §2 — the venue fails on its own, before the licence question
+
+**동무밥상 (Dongmu Bapsang)**, a Pyongyang-style North Korean restaurant run by chef
+**윤종철 (Yun Jong-chol)**, formerly of Pyongyang's Okryugwan. It was chosen because it is the
+named venue attached to the media candidate below, not the other way round.
+
+- **Existence and operator: verified.** Hankook Ilbo profiled the chef and the restaurant on
+  **2018-04-26** (`hankookilbo.com/News/Read/201804261582516350`), at that time in
+  **Hapjeong-dong, Mapo-gu, Seoul** — which is also the location the Commons file records for the
+  2018 photograph.
+- **Current premises: not verifiable, and the venue has moved at least twice.** Aggregators place
+  it in **Goyang (Ilsan, 식사동)** after Hapjeong and then in **Paju (동패동 / 운정,
+  서래메디컬프라자 2F)**; DiningCode's page calls the current shop Ilsan while quoting a blog that
+  puts it in Paju, and Polle's page says Hapjeong → Goyang → Paju Unjeong. No official listing,
+  booking service or operator channel confirms any of it.
+- **Hours found but not usable.** DiningCode lists Tue–Sun 11:00–21:00, break 15:00–16:30, closed
+  Mondays, 0507-1370-9199 — **undated**, so under §2 ("any menu, price, and hours used in copy"
+  must be verified) it could not have gone into copy.
+- So **§0's venue clause fails independently of §3**: current operation cannot be verified. This
+  is the 11-26 failure mode (a photograph of premises the venue has left) arriving by a different
+  route — there, the operator had moved; here, nobody can say where the venue is now.
+
+### §3 — a new channel: KOCIS / Korea.net's Flickr stream, via Commons' blanket VRT permission
+
+Every previous option-2 test read a licence off a **venue operator's** channel: public-sector
+(11-26 전통주갤러리, 11-29 한국의집), 지자체 (11-30 삼청각 / mediahub), private corporate press
+room (12-03 Four Seasons). 12-01 tested a **state photo bank** (KTO 포토코리아). This run tested
+the one remaining shape: a **central-government photo service whose output is already on Wikimedia
+Commons under a blanket, VRT-confirmed free licence** — the Korean Culture and Information Service
+(KOCIS, under MCST), publishing as `korea.net`.
+
+The candidate, `File:Dongmu Bapsang 02.jpg`, looks on Commons like the best venue-specific find in
+this ledger:
+
+- **Commons API** (`action=query&prop=imageinfo&iiprop=extmetadata`, read 2026-12-04 KST):
+  `LicenseShortName` **CC BY-SA 2.0**, `License` `cc-by-sa-2.0`, `UsageTerms` "Creative Commons
+  Attribution-Share Alike 2.0", `LicenseUrl` creativecommons.org/licenses/by-sa/2.0,
+  `AttributionRequired` **true**, **no `Restrictions` field**, `Artist` **korea.net**,
+  `Copyrighted` True, `DateTimeOriginal` **2018-09-07 14:34:23**.
+- **6512 × 4341**, 17,779,751 bytes, sha1 `88792388537ce3679b19648c64e4936fef32e50b`.
+- Subject: **"Pyeongyang naengmyeon in Dongmu Bapsang"**, photographer **Kim Sunjoo**, shot for
+  MCST/KOCIS. A named, operating-at-the-time restaurant's signature dish.
+- `Template:Korea.net` states: *"This file is verified as being licenced on Flickr under the
+  Creative Commons Attribution-ShareAlike 2.0 Generic Licence"*, requires the credit
+  *"Korea.net / Korean Culture and Information Service (Photographer name)"*, and cites VRT ticket
+  **#2014070110000717** — *"The correspondence is available to trusted volunteers"*.
+- **It is the first candidate in this ledger to pass 12-01's criterion (f).**
+  `curl -sI https://upload.wikimedia.org/wikipedia/commons/9/92/Dongmu_Bapsang_02.jpg` → **HTTP
+  200**, `content-length: 17779751`, no credentials, no application form, no SPA. Every earlier
+  find died here (11-29's 996 × 747 derivative, 12-01's 940 × 627 and its 403s). This file is
+  larger than any photo this repo has ever used and second in this ledger only to 11-26's
+  7360 × 4912.
+
+#### Why it still fails: the Commons tag is more permissive than the rights holder's live terms
+
+Fetching the source URL that Commons itself cites as the `Credit` field —
+`flickr.com/photos/koreanet/44533791572/` — returns, verbatim:
+
+- licence **"CC BY-NC-SA 2.0"**, linked to `creativecommons.org/licenses/by-nc-sa/2.0/deed.en`,
+  labelled "Some rights reserved";
+- *"This official Republic of Korea photograph is being made available only for publication by
+  news organizations"*;
+- *"The photograph may not be manipulated in any way."*;
+- *"it may not be used in any type of commercial, advertisement, product or promotion"*.
+
+Three of those four independently bar this pipeline. **NC**: an @-handle posting to its own
+audience to grow that audience is commercial use, and the third clause spells out "promotion".
+**No manipulation**: `scripts/cardnews.py` cover-crops, applies a 66% duotone wash and overlays
+English text — the same clause that killed 11-30's 공공누리 제4유형 and 12-03's Four Seasons terms.
+**News organizations only**: this account is not one.
+
+So the decisive finding is not about one file. **The Commons side of this channel asserts a
+licence the rights holder does not grant**, via a source-wide template rather than a per-file
+check:
+
+- the file page carries `Template:Korea.net`, `Template:PermissionTicket` and
+  `Template:Cc-by-sa-2.0`, and its categories are `CC-BY-SA-2.0`, `Files from Korea.net Flickr
+  stream`, `Items with VRTS permission confirmed`, plus three dish categories. **There is no
+  `FlickreviewR` and no `LicenseReview` template or category on it** — nothing records that this
+  photo's Flickr page was ever read;
+- the VRT ticket is dated **2014-07-01** (ticket id `2014070110000717`); the photograph is
+  **2018-09-07**. The correspondence predates the work by **four years**, and `Category:Files from
+  Korea.net Flickr stream` is populated **automatically** by the template ("Files are added
+  automatically to this category by placing the template `{{Korea.net}}`"), so the BY-SA claim is
+  inherited, not verified, for an unbounded and still-growing set of files.
+
+Every earlier rights-posture conflict in this ledger (11-29's three government channels with three
+postures, 12-01's VisitKorea "All Rights Reserved" vs. KOGL Type 1) was a conflict **between a
+rights holder's own channels**, resolved by 12-01's rule "read the licence from `kogl.or.kr` or
+`data.go.kr`, never from the consumer-facing site." This one is different in kind: the conflict is
+**between Wikimedia Commons and the rights holder**, and Commons is the *more* permissive party.
+That inverts the working assumption behind all 14 of this repo's policy-v2 photos, every one of
+which was licence-checked against the **Commons API**.
+
+#### New acceptance criterion (g), and the one piece of good news
+
+**(g) If a Commons file is a transfer from a third-party site, the licence must be confirmed at the
+live source URL.** A **per-file** review record — `{{FlickreviewR 2}}` or `{{LicenseReview}}` with
+a named reviewer and a date — is acceptable evidence that someone did read the source. A
+**source-wide template plus an older VRT ticket is not**, and is weaker evidence than the Commons
+tag appears to be, in exactly the way 12-03 found a press-room download button to be weaker than a
+typed KOGL badge.
+
+**Audited against (g), this repo comes back clean.** Of the 14 policy-v2 photos:
+
+- **4 are Flickr transfers and all 4 carry a per-file review record** — 2026-10-17 and 2026-10-31
+  (both "Flickr images reviewed by FlickreviewR 2", sources `flickr.com/photos/199350666@N08/...`),
+  2026-11-07 (`{{LicenseReview}}`, reviewer **INeverCry**, **2016-12-19**, source
+  `flickr.com/photos/62725081@N08/30923756622`), and their own `rights_note` fields already say so
+  in those words;
+- the other **10 are self-published own-work uploads**, where the uploader *is* the licensor, so no
+  external review step exists to fail. The 2026-11-04 and 2026-11-11 notes already draw exactly
+  this distinction ("this is NOT a Flickr transfer but the uploader's own work, so no external
+  licence-review step applies and none is claimed").
+
+Unlike 12-03's `md5sum` finding, which produced a receipt for real past harm, criterion (g) finds
+**no past post compromised**. The Carousel runs' practice is already strong enough; (g) only closes
+a door a *future* run could have walked through, and this run nearly did.
+
+#### korea.net is retired as a channel for this pipeline
+
+Its terms fail **every** format this repo produces, not only Reels: NC bars the account, and
+"may not be manipulated" bars `cardnews.py` output even for a Wed/Sat editorial Carousel. That
+makes korea.net the **second** channel measured to be useless for all formats, after 11-30's
+finding on 지자체 press photos (공공누리 제4유형). Do not spend another run on `korea.net`,
+`Category:Files from Korea.net Flickr stream`, or the Flickr `koreanet` / `Republic of Korea`
+streams.
+
+#### And the structural bar, unchanged
+
+Even a clean licence here would not have produced a Reel. KOCIS is a photo service, not the
+venue's operator, so the only honest `asset_source` is `licensed_stock` → §3 **option 3** →
+non-venue-specific editorial **Carousel**. Friday is a Reel, and the photo *is* venue-specific. The
+58-day pattern holds: the media that exists is third-party-licensed, and §3 reserves Reels for
+`original` or `partner_licensed`.
+
+### §4 — render path re-verified, ffmpeg still absent
+
+- `pillow` **13.0.0** present.
+- `python3 scripts/cardnews.py content/2026-11-18-korea-coffee-price-en.json /tmp/rendercheck`
+  → **7 slides**, 1080×1350, exit 0, no errors. Rendered to a temp directory and **not** committed:
+  nothing is being published, and §0 forbids adding output for a skipped day.
+- `which ffmpeg` → **absent**, again. `.github/workflows/daily-content.yml:50-51` is still only
+  `pillow 설치` / `pip install --quiet pillow`, confirming the 11-15 and 11-30 findings. The
+  committed-one-liner fix is still unapplied. `reel.py` was not run: there is no compliant media to
+  render, so installing ffmpeg would have proved nothing 11-30 did not already prove end to end.
+- `--max-turns` is still **60** (`daily-content.yml:80`).
+
+### Network behaviour this run
+
+- **WebSearch works**, both `standard` and `extended`.
+- **WebFetch works** on `commons.wikimedia.org` and on `flickr.com` — the Flickr photo page
+  rendered its licence and all three restriction sentences.
+- **New WebFetch gotcha:** `https://www.korea.net/AboutUs/Copyright-Policy` fails with
+  **"Too many redirects (exceeded 10)"**. KOCIS's own copyright page is therefore unreadable to an
+  agent, which is why the authoritative terms above were read off the Flickr page the Commons
+  `Credit` field points to. Add it to the unfetchable list with `namu.wiki` (403),
+  `guide.michelin.com` (empty body) and `www.fourseasons.com` (WAF 403).
+- The Commons **API** via `curl` is the right tool for licence facts, but — per (g) — it is now
+  known to be insufficient on its own for transferred files.
+
+### Unblocking options
+
+Unchanged from 12-01, which remains the cheapest ask and the only **clerical** one: commit a
+data.go.kr service key or the KOGL depot-URL index so Wed/Sat Carousels draw on a properly licensed
+state photo pool. The Reel blocker is still an editorial decision for a human — drop original
+photos into `assets/photos/`, or extend §3 option 3 to non-venue-specific editorial **Reels**
+(11-24), or move venue-specific days to Carousel. Note that "restore a stock allowance for Reels"
+remains the worst option, for the reason 12-03 proved with `md5sum`.
 
 ---
 ## 2026-12-03 (Thu), reel / bar — SKIPPED
