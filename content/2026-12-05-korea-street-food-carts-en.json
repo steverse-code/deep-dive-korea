@@ -1,0 +1,111 @@
+{
+  "slug": "2026-12-05-korea-street-food-carts-en",
+  "policy_version": 2,
+  "format": "carousel",
+  "pillar": "local",
+  "handle": "@deep_dive_korea",
+  "publish_at": "2026-12-05T18:30:00+09:00",
+  "asset_source": "licensed_stock",
+  "rights_confirmed": true,
+  "rights_note": "Photo: '시장 2.jpg' by Chae Ji-young (채지형), Creative Commons Attribution 4.0 International (CC BY 4.0). TWO-STEP LICENCE CHECK, both done on 2026-12-05 KST. (1) Wikimedia Commons API for this exact file (sha1 5286fabbf176d70115560a8dfeab9451766498f7): License 'cc-by-4.0', LicenseShortName 'CC BY 4.0', UsageTerms 'Creative Commons Attribution 4.0', LicenseUrl creativecommons.org/licenses/by/4.0, AttributionRequired 'true', Restrictions field empty, Artist 'Chae Ji-young', ImageDescription 'Bungeoppang', DateTimeOriginal 2015-01-29 12:54:33, categories Bungeoppang / CC-BY-4.0. No licence-review template on the file page, so the Commons tag alone was NOT treated as sufficient. (2) The upstream source named in the Commons Credit field was fetched and read: gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13245847, the Korea Copyright Commission's 공유마당 archive, which states '채지형 의 \"시장 2\" 은 CC BY 라이선스로 제공됩니다', 저작(권)자 채지형, 창작년도 2015-01-29, 저작물 속성 1차 저작물, 출처 한국저작권위원회, and the summary '강원도 속초의 시장을 배경으로 Canon EOS 5D Mark III로 촬영한 사진입니다'. Upstream and Commons AGREE on plain CC BY, which is the check that failed on 2026-12-04 (Commons said CC BY-SA, korea.net said NC/no-derivs) and that caused that day's skip. CC BY 4.0 permits commercial use and derivative works with attribution and an indication of changes; the photographer is credited on the sources slide and the duotone/crop is disclosed in this note. A share-alike licence was again deliberately avoided, as on 2026-10-10 through 2026-11-18, because scripts/cardnews.py renders a duotoned derivative that CC BY-SA would oblige us to relicense; CC BY carries no such obligation. 공유마당 shows its standard '인물 저작물 주의사항' notice (people in a work may not be used to promote cosmetic surgery, beauty or men's/women's medical procedures); this post is food and travel editorial, so the restricted use does not arise, and in any case the frame contains no person - see PEOPLE below. Used under PIPELINE.md section 3 option 3 - licensed stock on a non-venue-specific editorial Carousel: the post is about a nationwide street-cart price and count trend, it recommends no stall and names no business as its subject. SUBJECT HONESTY: the frame is bungeoppang cooling on a wire rack at a market stall, which is exactly what the post is about, not a mood shot standing in for a named place. The uploader's description is simply 'Bungeoppang'; 공유마당 places it at a market in Sokcho, Gangwon-do, and the sources slide says that and the capture date, nothing more. BRAND: none. The rack, the cable tie and the blurred background carry no text, logo or signage; the background is rendered unreadable by an f/4.5 73mm defocus and was inspected at full resolution in two strips before use. No business pictured is named, none is said to have raised or held any price, and no verification of any pictured business's current operation was required or performed - the stall is not identified and is not the subject. TIMING: the EXIF capture date is 2015-01-29, which PREDATES every price and count in the post (the earliest is the 2020 Seoul street-shop figure). The copy nowhere suggests these pastries were sold at any price quoted, and the sources slide states the capture date so the reader can place it. PEOPLE: none. Both the 5760x3840 original and the crop were rendered and inspected at full size, including a dedicated high-resolution pass over the top strip of the crop where the out-of-focus market interior sits; there is no person, no limb and no face anywhere in either frame. No personality-rights template on the file and an empty Restrictions field. ORIENTATION: checked for the EXIF rotation problem found on 2026-10-24 - getexif()[274] is 1 and ImageOps.exif_transpose is a no-op, so cardnews.py, which opens images without exif_transpose, renders it upright. CROP: yes. The 5760x3840 original (3:2) was cropped to the box (2000, 0, 5072, 3840), i.e. a 3072x3840 window at full height taken right of centre, giving exactly a 0.8000 ratio, so cardnews.py's cover-crop to 1080x1350 is a straight resize and composes the slides as inspected. The window was chosen to centre the single sharp pastry in the upper two thirds and leave the wire rack in the lower third, where the cover slide's scrim falls. Re-encoded at quality 92 through a fresh RGB canvas with all EXIF dropped - the original carried a Canon body serial number (228020005496), lens serial and a GPSInfo block (version tag only, no coordinates), and reopening the saved file returns an empty EXIF table. No other modification: no retouching, no object removed or added.",
+  "location": "Seoul, South Korea",
+  "venue_handle": null,
+  "search_keyword": "bungeoppang near me Seoul street food cart winter price 2026",
+  "partner_handle": null,
+  "collab_required": false,
+  "collab_status": "not_requested",
+  "photo": "2026-12-05-korea-street-food-carts-en.jpg",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "STREET STALLS",
+      "headline": "Seoul lost 1,300\nstreet stalls\nin four years.",
+      "subline": "The winter bungeoppang is still out there. It costs more than it did, and the district you are standing in sets the price",
+      "bg_image": "assets/photos/2026-12-05-korea-street-food-carts-en.jpg"
+    },
+    {
+      "type": "stat",
+      "eyebrow": "SEOUL STREET SHOPS",
+      "value": "4,741",
+      "label": "street shops left in Seoul's 2024 city count, down from 6,079 in 2020 — a 22% fall in four years, and it fell every single year",
+      "note": "Seoul Metropolitan Government annual street-shop data, reported by Herald Business, 11 November 2026 · 5,762 in 2021 · 5,443 in 2022 · 5,050 in 2023 · Checked 5 December 2026"
+    },
+    {
+      "type": "point",
+      "index": "01",
+      "title": "The three-for-1,000\nera is over.",
+      "body": "Last winter a cart near Seoul Station sold two bungeoppang for 1,000 won. This winter the same stretch asks 2,000 won for three, and in the busiest districts the sign reads 1,000 won for one.\n\nThe filling is most of the reason. Wholesale domestic red bean averaged about 678,000 won per 40kg in early November — 43.6% above the normal level and nearly double the 364,873 won of two years ago. Cooking LPG, which every cart burns, was up 15.2% year on year in October, and plastic packaging was up 39.2%.\n\nA cart is one person, one griddle and a gas bottle. There is nowhere for that to go except the price sign — or out of business."
+    },
+    {
+      "type": "list",
+      "title": "What a cart\ncharges now",
+      "items": [
+        {
+          "t": "Bungeoppang — 3 for 2,000 won",
+          "d": "About 667 won each, the rate reported across Seoul this November. Near Seoul Station and Sindang it was 2 for 1,000 last winter — a 33% rise"
+        },
+        {
+          "t": "Busy strips — 1,000 won each",
+          "d": "A Jongno stall was posting 2 for 2,000 in November. In February the major commercial districts averaged about 1,000, with 1,500 at Gangnam Station and Hongdae"
+        },
+        {
+          "t": "Filled versions — 1,500 to 1,800",
+          "d": "Sweet potato, chocolate or cheese at newer stalls. Franchise shops selling a premium version reach 2,500 won a piece"
+        },
+        {
+          "t": "Hotteok, egg bread — 2,000 won",
+          "d": "A Gwanghwamun hotteok stall doubled from 1,000 won, citing imported flour, sugar and butter. Egg bread nearby is 2,000 each"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Where to look,\nwhat it costs",
+      "items": [
+        {
+          "t": "500 won — the cheap five",
+          "d": "Dobong, Jungnang, Dongdaemun, Gangseo and Dongjak, in app-reported district averages from January 2026"
+        },
+        {
+          "t": "700 won — most of the city",
+          "d": "Fourteen of Seoul's 25 districts, including Mapo, Gangnam and Seongdong. Jung-gu sat at 800 and Songpa at 900"
+        },
+        {
+          "t": "1,000 won — where you stand",
+          "d": "Jongno, Seodaemun, Yeongdeungpo and Seocho: twice the cheapest districts, and where most visitors spend the day"
+        },
+        {
+          "t": "Find one: 가슴속3천원",
+          "d": "A free app whose users pin live cart locations for bungeoppang, hotteok, egg bread and roasted sweet potato. English and Korean interface; version 4.56.0 shipped in late November 2026"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A cart that stood here\nlast winter may not be\nstanding this one.\nCheck before you walk.",
+      "by": "District figures are user-reported averages collected in January 2026 and the city has got dearer since; they are also district-wide, so a stall at Gangnam Station can ask double its district's average. Every price here is what a named source reported on the date given — carts set their own and most have no fixed address. Research, not a visit; no stall recommended."
+    },
+    {
+      "type": "source",
+      "title": "Sources",
+      "sources": [
+        "Herald Business, 11 Nov 2026 — Seoul city street-shop count: 6,079 in 2020 falling every year to 4,741 in 2024; Jongno stall prices",
+        "Segye Ilbo, 15 Nov 2026 and Asia Economy, 6 Nov 2026 — aT KAMIS red bean 678,000 won/40kg in early November, 43.6% over the 472,316 normal; cooking LPG +15.2% y/y in October; plastic packaging +39.2%; Seoul Station and Sindang prices; Gwanghwamun hotteok",
+        "Seoul Economic Daily, 6 Feb 2026 — about 1,000 won a piece in Seoul's main commercial districts, 1,500 at Gangnam Station and Hongdae, 2,500 at premium franchises",
+        "Cook&Chef, 3 Nov 2026 — district price map from 가슴속3천원 app averages as of January 2026, all 25 districts; App Store listing checked 5 Dec 2026: free, English and Korean, v4.56.0",
+        "Photo: bungeoppang at a market in Sokcho, Gangwon-do, 29 Jan 2015, by Chae Ji-young, CC BY 4.0 via 공유마당 / Wikimedia Commons. Cropped and duotoned; it predates every figure here"
+      ],
+      "cta": "Find the cart first.\nSave this for the price"
+    }
+  ],
+  "caption": "Korea's winter street cart is not gone. There are just fewer of them, and the cheap ones are not where you are standing.\n\nSeoul counts its street shops every year. In 2020 there were 6,079. By 2024 there were 4,741 — down every single year, a 22% fall in four.\n\nThe survivors have repriced. Last winter a cart near Seoul Station sold two bungeoppang for 1,000 won; this winter the same stretch asks 2,000 for three, and plenty of stalls now charge 1,000 won for a single fish. The red bean is most of the reason: wholesale domestic red bean averaged about 678,000 won per 40kg in early November, 43.6% above the normal level and nearly double what it cost two years ago. The gas bottle under the griddle is up too — cooking LPG rose 15.2% year on year in October — and even the plastic bag it goes in rose 39.2%.\n\nWhere you buy matters more than you would think. In district averages reported by users of the 가슴속3천원 street-food app in January, Dobong, Jungnang, Dongdaemun, Gangseo and Dongjak came in at 500 won a piece, fourteen districts sat at 700, and Jongno, Seodaemun, Yeongdeungpo and Seocho were at 1,000 — exactly double the cheapest, and exactly where most visitors spend their day. Walk one subway stop out of the tourist district and the same pastry halves in price.\n\nFinding a cart at all is the real problem, because most have no address. That app is the fix: free, English or Korean, users pin live locations for bungeoppang, hotteok, egg bread and roasted sweet potato. If you strike out, the demand has already moved indoors — GS25's bungeoppang delivery orders ran about 4.8 times the previous week in late October, and Seven-Eleven's roasted sweet potato delivery was roughly nine times last year's.\n\nPrices are what each source reported on the date given, and carts set their own. Sources on the last slide. Research, not a visit, and no stall recommended.",
+  "hashtags": [
+    "#bungeoppang",
+    "#koreanstreetfood",
+    "#seoulwinter",
+    "#seoulfood",
+    "#streetfoodkorea",
+    "#koreatravel",
+    "#deepdivekorea"
+  ]
+}
