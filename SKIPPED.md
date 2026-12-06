@@ -4,15 +4,68 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-04 that is **fifty-eight
+verified, stop without adding a queue item"). As of 2026-12-06 that is **fifty-nine
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-12-01: **no file in `content/`
-has ever carried `asset_source: original` or `partner_licensed`** (14 of 54 files
-are policy-v2 and all 14 are `licensed_stock`), so the gate has never once been
-cleared, and **all 14** photos added since the policy rewrite are pipeline-fetched
-Carousel stock. New on 2026-11-19: the repo contains **no video or audio file at
-all** — see the 2026-11-19 entry.
+separately dead on the token below. Re-measured 2026-12-06: **no file in `content/`
+has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
+are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
+has never once been cleared, and **all 15** photos added since the policy rewrite are
+pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
+audio file at all** — re-checked 2026-12-06, still zero.
+
+**NEW 2026-12-06 — the Commons hunt that every Reel-day run re-runs *cannot succeed*, and it is
+now measured: Commons' permission apparatus is photographer-facing, so it can never produce
+`partner_licensed`.** Sunday's cafe/dessert pillar stopped asking whether a *particular* Commons
+file is well licensed — 12-04's criterion (g) — and asked who the **licensor** is. A
+`{{PermissionTicket}}` records that the *photographer* confirmed their own licence to VRT; it
+never records that the *venue* authorised anything. Measured against the Commons search API:
+`Cafés in South Korea` **30 files, 0** with a VRT/OTRS ticket; `Bakeries in South Korea` **18, 0**;
+`Restaurants in South Korea` **43, 2** — and both hits, opened, are Flickr photographs by
+unaffiliated individuals (`File:Korea-Tongyeong-Lighthouse Hoe Restaurant-01.jpg`, ticket
+2009092210040338, "by Junho Jung at Flickr"; and a Sokcho sibling), uploaded by `Caspian blue`.
+`Coffeehouses`, `Bars` and `Tea houses in South Korea` hold **0** files at all. Broadening past
+the categories, `insource:"PermissionTicket" Seoul cafe` returns **exactly one** file in all of
+Commons — a **2007**, **1024 × 768** bingsu photo "at a cafe in Insadong, Seoul" with the cafe
+unnamed, the ticket again the photographer's. Hence criterion **(h)**: *audit the licensor's
+identity, not only the licence.* The best a Commons file can ever be for a Korean F&B venue is
+`licensed_stock` → §3 option 3 → **Carousel-only**. All 15 of this repo's policy-v2 photos came
+from Commons, which is exactly why the gate has never been cleared. **Practical consequence: stop
+running the Commons hunt on Reel days** — it is not that it keeps failing, it is that it cannot
+succeed. Commons stays fine for Wed/Sat Carousel stock.
+
+**NEW 2026-12-06 — the first channel whose terms bar the *fetch itself*, not just the use.**
+Option 2 was then tested on the cleanest possible target: **NUDAKE**, which is its own operator
+and publishes its own photography on its own site — no agency, no intermediary. It has **no press
+room** (unlike 12-03's Four Seasons) and **no licence badge** (unlike 11-26/11-29's government
+pages); what it has is an explicit prohibition. `www.nudake.com/kr/en/legal/terms-and-conditions`
+**Art. 22 ¶2** bars 복제·송신·출판·배포 of company IP 영리목적으로 without prior consent;
+**Art. 20 ③** bars "몰에 게시된 정보의 **변경**", which is what `cardnews.py`'s crop + duotone +
+text overlay does; and **Art. 20 ⑫** bars bots, crawlers and scrapers from accessing the site at
+all. That last clause is new here and it generalises: the file would return **HTTP 200** to the
+runner, so 12-01's criterion (f) is *satisfied* while the fetch is contractually forbidden. Hence
+criterion **(i)**: *retrievability must be permitted, not merely possible* — (f) is a capability
+test, (i) is a permission test, and this is the first candidate where they disagree. The three
+private-sector option-2 tests now span the full range and neither end is written permission:
+photos + **silence** (12-03) and photos + **explicit prohibition** (12-06).
+
+**NEW 2026-12-06 — the credential was finally re-tested after 17 days, and it is still dead.**
+Correction to the 12-04 entry, which named Sat 12-05 as "the next possible test": the test
+**happened**. 12-05 queued `2026-12-05-korea-street-food-carts-en`, the publisher attempted it at
+**2026-12-06T03:42:58 KST**, and it was held on **code 190** — session invalidated. That is the
+**ninth** consecutive code-190 hold (10-10, 10-17, 10-21, 10-31, 11-04, 11-07, 11-11, 11-18,
+12-05) and the last successful publish is still **2026-10-07**, **59 days** ago. This reorders the
+human fix list: **re-authorising `IG_ACCESS_TOKEN` is now worth more than any §3 unblock**, because
+even a perfect Reel would be `held` on arrival.
+
+**NEW 2026-12-06 — §2 passed cleanly, so the stop is purely §3.** NUDAKE's trading details were
+verified from the **operator's own** store listing: **NUDAKE TEAHOUSE**, 5F 433 Ttukseom-ro,
+Seongdong-gu (Tea Lounge 12:00–21:00, Gift Shop 11:00–21:00, Mon–Sun) and **HAUS NOWHERE DOSAN**,
+50 Apgujeong-ro 46-gil, Gangnam-gu (11:00–21:00, Mon–Sun), neither marked closed. Two notes for the
+run that finally writes this: the Apgujeong venue's **own operator calls it HAUS NOWHERE DOSAN**
+while every English listing from 2021–2024 still says "Haus Dosan" / "House Dosan"; and no price
+could have gone into copy — the PEAK cake is quoted at ₩23,000 and ₩25,000 by undated, mutually
+inconsistent English guides.
 
 **NEW 2026-12-04 — the first channel whose *Commons* licence tag is more permissive than the
 rights holder's own live terms: `korea.net` files are tagged CC BY-SA 2.0 on Commons and are
@@ -468,6 +521,232 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-06 (Sun), reel / cafe — SKIPPED
+
+Fifty-ninth consecutive Reel-day skip. No content JSON, no rendered output committed,
+no change to `queue.json`. Stopped at §3 under §0 ("If rights ... cannot be verified,
+stop without adding a queue item"). §2 **passed** this run, so the stop is purely §3 —
+the same isolation the 2026-09-20 entry recorded, on a different venue.
+
+### §0 / §1 checks
+
+- `TZ=Asia/Seoul date` → **Sun 2026-12-06 13:49 KST**; `%u` = **7** → **reel / cafe**,
+  Collab *optional*. Agrees with the prompt's format. (Runner clock is UTC:
+  2026-12-06 04:49.)
+- `queue.json` holds **55** items — **42 `held`, 13 `published`, 0 `pending`**. The only
+  `2026-12-06` string anywhere in the queue is the `held_at` of *yesterday's* Carousel;
+  no slug and no `publish_at` claims today, and `content/` has no `2026-12-06-*` file.
+  §0's same-day gate is clear.
+- No ramp flag: `grep -rn -i ramp` over `*.json`/`*.yml`/`*.yaml` returns nothing, and
+  the only repo-wide hits are the rules themselves (`PIPELINE.md:29`, `CONTENT.md:20`).
+- Working tree clean at start (`git status --porcelain --untracked-files=all` → 0 lines).
+
+### The credential was finally re-tested — and it is still dead
+
+Correction to the 12-04 entry, which named Sat **2026-12-05** as "the next possible
+test". The test **happened**. 12-05 was a Carousel day, it ran, it queued
+`2026-12-05-korea-street-food-carts-en`, and the publisher attempted it at
+**2026-12-06T03:42:58 KST**. It was held with **code 190** — *"Error validating access
+token: The session has been invalidated because the user changed their password or
+Facebook has changed the session for security reasons."*
+
+So after **17 days** without a test the answer is unchanged. That is the **ninth**
+consecutive code-190 hold (10-10, 10-17, 10-21, 10-31, 11-04, 11-07, 11-11, 11-18,
+12-05), and the last successful publish is still **2026-10-07** — **59 days** ago.
+
+Worth stating plainly, because it reorders the human fix list: re-authorising
+`IG_ACCESS_TOKEN` is now worth more than any §3 unblock. Even a perfect Reel, cleared
+on rights and rendered, would be `held` on arrival.
+
+### §2 — passed, on the operator's own listing
+
+Candidate: **NUDAKE**, the dessert house operated by IICOMBINED (the Gentle Monster
+group) — a Sunday cafe/dessert pick with a strong English-search profile.
+
+Verified from the **operator's own official store listing**
+(`www.nudake.com/kr/en/store`, read 2026-12-06 KST), which is §2's "official listing"
+in the strictest available sense — the operator publishing its own trading details:
+
+- **NUDAKE TEAHOUSE** — "5F 433, Ttukseom-ro, Seongdong-gu, Seoul, Republic of Korea";
+  Mon–Sun, Tea Lounge **12:00 — 21:00**, Gift Shop **11:00 — 21:00**; +82-70-5147-0772.
+- **HAUS NOWHERE DOSAN** — "50, Apgujeong-ro 46-gil, Gangnam-gu, Seoul, Republic of
+  Korea"; Mon–Sun, **11:00 — 21:00**; +82-70-4128-2122.
+
+Neither is marked closed or temporarily closed. Two notes for whichever run finally
+gets to write this post:
+
+- **The venue's own name has moved and the English web has not noticed.** The
+  Apgujeong site is listed by its operator as **HAUS NOWHERE DOSAN**. Every English
+  listing surfaced by search — Hypebae (2021), Creatrip, Trip.com, Visit Gangnam —
+  still calls it "Haus Dosan" / "House Dosan". Under §2 the operator's spelling wins.
+- **No price could have gone into copy.** English guides give the signature PEAK cake
+  at ₩23,000 (a 2024 guide) and ₩25,000 (elsewhere), undated and mutually
+  inconsistent. §2 requires any price used in copy to be verified, so it would have
+  been left out rather than guessed.
+
+### §3 — finding 1: Commons can *never* produce `partner_licensed`, and now it is measured
+
+This is the structural one, and it retires a whole channel rather than one file.
+
+Every policy-v2 photo this repo has ever shipped came from Wikimedia Commons, and
+every Reel-day run in this ledger has re-run some version of the Commons hunt. The
+hunt cannot succeed, for a reason that has nothing to do with any individual file's
+licence: **Commons' permission apparatus is photographer-facing.** A `{{PermissionTicket}}`
+records that the *photographer* confirmed their own licence to VRT. It never records
+that the *venue* authorised anything. §3 option 2 needs the opposite — a grant from
+the operator — so the best a Commons file can ever be is `licensed_stock`, which
+§3 option 3 confines to a non-venue-specific editorial **Carousel**.
+
+Measured this run against the Commons search API (`list=search`, `srnamespace=6`,
+paced ~1.5 s/request with a User-Agent; unpaced querying returns HTTP 429):
+
+| category | direct files | with a VRT/OTRS permission ticket |
+|---|---|---|
+| `Cafés in South Korea` | 30 | **0** |
+| `Restaurants in South Korea` | 43 | **2** |
+| `Bakeries in South Korea` | 18 | **0** |
+| `Coffeehouses in South Korea` | 0 | 0 |
+| `Bars in South Korea` | 0 | 0 |
+| `Tea houses in South Korea` | 0 | 0 |
+
+The two hits were then opened, and both confirm the rule rather than break it — both
+are **Flickr photographs by unaffiliated individuals**, uploaded by Commons user
+`Caspian blue`:
+
+- `File:Korea-Tongyeong-Lighthouse Hoe Restaurant-01.jpg` — `{{PermissionTicket|id=2009092210040338}}`,
+  CC BY-SA 3.0, author "by Junho Jung at Flickr", source
+  `flickr.com/photos/phploveme/3506613202`. The ticket is the photographer's.
+- `File:Korea-Sokcho-Daepo Port-Hoe restaurants-01.jpg` — same shape.
+
+Broadening past the categories changes nothing. `insource:"PermissionTicket" Seoul cafe`
+returns **exactly one** file across all of Commons:
+`File:Korean shaved ice-Green tea bingsu-09.jpg` — `{{PermissionTicket|id=2008082510026576}}`,
+CC BY-SA 2.0, author "by ericdrakee at Flickr", dated **2007-02-19**, described as
+"a Korean shaved ice dessert made with green tea **at a cafe in Insadong, Seoul**"
+with the cafe left unnamed, at **1024 × 768** — below the ≥1600 px criterion on its
+own, and unattributable to a venue in any case.
+
+Hence criterion **(h)**: *audit the licensor's identity, not only the licence.* A
+permission ticket, a VRT reference and a clean Commons API record are all evidence
+about the **photographer**. None of them is evidence that the venue granted anything.
+
+12-04's criterion (g) asked whether the licence on a Commons file is really what
+Commons says. (h) asks the prior question — whether the person who granted it had any
+relationship to the venue — and for Korean F&B venues the measured answer is that
+essentially nobody does. **Practical consequence: stop running the Commons hunt on
+Reel days.** It is not that it keeps failing; it is that it cannot succeed. Commons
+remains perfectly good for what it has always supplied here — Wed/Sat Carousel stock.
+
+### §3 — finding 2: the first channel whose terms bar the *fetch itself*
+
+Option 2 was then tested against the venue's own channel. NUDAKE is its own operator
+and publishes its own photography on its own site, so this is the cleanest possible
+option-2 target: no intermediary, no agency, the rights holder speaking for itself.
+
+It has **no press room at all** (unlike 12-03's Four Seasons) and no licence badge
+(unlike 11-26/11-29's government pages). What it has is an explicit prohibition.
+`www.nudake.com/kr/en/legal/terms-and-conditions`, read 2026-12-06 KST:
+
+- **Art. 22 ¶1** — "회사가 작성한 저작물에 대한 저작권 기타 지적재산권은 회사에 귀속합니다."
+- **Art. 22 ¶2** — users may not "복제, 송신, 출판, 배포, 방송 기타 방법에 의하여 **영리목적으로**
+  이용하거나 제3자에게 이용하게" company IP without prior consent. An @-handle posting to
+  grow its own audience is commercial use, on this ledger's settled reading.
+- **Art. 20 ③** — "몰에 게시된 정보의 **변경**" is prohibited. `cardnews.py` cover-crops,
+  applies a duotone wash and overlays English text; that is a 변경. Same clause family
+  that killed 11-30's 공공누리 제4유형 and 12-04's korea.net no-manipulation term.
+- **Art. 20 ⑫** — bots, crawlers and scrapers are barred from accessing the site.
+
+That last one is new to this ledger, and it generalises. Every prior entry asked *may
+we use this image?* This is the first channel where **retrieving** it is separately
+prohibited. The file sits behind CloudFront and would return HTTP 200 to the runner —
+12-01's criterion (f) ("retrievable at full resolution without credentials") is
+*satisfied* — while the fetch is contractually forbidden.
+
+Hence criterion **(i)**: *retrievability must be permitted, not merely possible.*
+(f) is a capability test; (i) is a permission test; this is the first candidate where
+they disagree, and (f) alone would have waved it through.
+
+Across the three private-sector option-2 tests the ledger now holds a clean spectrum,
+and neither end is "written permission":
+
+| run | channel | what the operator published | verdict |
+|---|---|---|---|
+| 12-03 | Four Seasons press room | photos + **silence** on rights | a download button is an invitation, not a licence |
+| 12-06 | NUDAKE brand site | photos + an **explicit prohibition** | bars use *and* bars the fetch |
+
+For completeness: Commons holds **zero** files for `Nudake`, `누데이크`,
+`Gentle Monster Haus Dosan` or `Haus Nowhere Dosan` (4 searches, 0 hits), so even the
+Carousel-only stock route has nothing venue-specific for this one.
+
+### §3 option 1 — re-measured, still nothing
+
+- **No human commit exists in this repository's history.** Every commit is
+  `claude[bot]` or `github-actions[bot]`.
+- The newest asset additions are all pipeline-fetched Carousel stock — most recently
+  `assets/photos/2026-12-05-korea-street-food-carts-en.jpg` (aab52d5, 12-05).
+- `git ls-files | grep -iE '\.(mp4|mov|mp3|wav|m4a|webm)$'` → **zero** tracked video or
+  audio files. The 2026-11-19 finding still holds on 2026-12-06.
+
+### Repo census, re-measured this run
+
+`content/` now holds **55** files. **15** are policy-v2, and the `asset_source` census
+over those 15 is `{licensed_stock: 15}` — **zero** `original`, **zero**
+`partner_licensed`, ever. All 15 are `format: carousel`.
+
+That is up from 14 of 54 on 12-01, and the 15th (12-05's Carousel) is stock too. The
+§3 Reel gate has now been open for 59 Reel days and has never once been cleared, by
+any file, in either direction.
+
+### §4 — render path verified end to end, again
+
+Exercised this run so the report could state it rather than inherit it:
+
+- `python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json <out>`
+  → **7** slides, **1080 × 1350**, exit 0.
+- The cover was **looked at**, not just exit-code checked — the 2026-09-16 rule. English
+  copy, no overflow at minimum font size, no collision between the source list and the
+  CTA box.
+- ffmpeg was absent at start (so `daily-content.yml` still installs only pillow);
+  `sudo apt-get update && sudo apt-get install -y ffmpeg` installed **8.0.1-3ubuntu2**
+  with no interaction.
+- `scripts/reel.py` on `2026-08-26-anthracite-en` → **1080 × 1920 / h264 / 30 fps /
+  666 frames / 22.20 s**, 6,106,696 bytes, with synthesized audio (`cafe.mp3` is
+  registered in `tracks.json` but gitignored, as documented).
+- **Gotcha worth recording:** `reel.py` does not render slides. It expects them to
+  already exist in the out directory and dies at the first ffmpeg input
+  (`Error opening input file ... _01.jpg`) if they do not. Run `cardnews.py` first.
+
+Nothing on the render side blocks a Reel. §3 is still the sole obstacle.
+
+### Environment notes
+
+- **WebSearch works**; **WebFetch works** (`nudake.com`, `/kr/en/store`,
+  `/kr/en/legal/terms-and-conditions`).
+- `nudake.com` 301s to `www.nudake.com` (CloudFront). The site is a JS SPA: the footer
+  links are not in the served HTML, so `curl | grep href` for a terms page finds
+  nothing and guessed paths 404. The legal paths *are* present in the raw JS payload —
+  grep the bundle rather than the markup.
+- The **Commons API returns HTTP 429** under rapid unpaced querying. Pace requests
+  (~1.5 s) and send a User-Agent; an unpaced loop silently truncates a licence audit,
+  which on this pipeline is a correctness problem, not a performance one.
+
+### Unblocking options, in the order a human should take them
+
+1. **Re-authorise `IG_ACCESS_TOKEN`.** Nine straight code-190 holds, nothing published
+   in 59 days. Until this is done, nothing this pipeline authors can reach the account.
+2. **Drop original photos into `assets/photos/`** for the venues to be covered — the
+   only route that makes `asset_source: original` possible and the only one that
+   unblocks Reels outright.
+3. **Decide the §3 question editorially**: either restore a stock allowance for Reels
+   (but see 12-03's in-repo receipt — the old allowance shipped one byte-identical
+   photo as the cover for two different named bars), or move the venue-specific days to
+   Carousel and keep Reels for editorial topics.
+4. **Raise `--max-turns`** in `daily-content.yml` — four of five Carousel days were
+   killed by the cap in November, and Carousel is the only format that can still ship.
+5. **Add the ffmpeg install step** to `daily-content.yml` (a committed one-liner; an
+   agent cannot push it — see the 2026-09-15 entry).
 
 ---
 ## 2026-12-04 (Fri), reel / restaurant — SKIPPED
