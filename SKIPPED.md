@@ -4,15 +4,77 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-06 that is **fifty-nine
+verified, stop without adding a queue item"). As of 2026-12-07 that is **sixty
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-12-06: **no file in `content/`
+separately dead on the token below. Re-measured 2026-12-07: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-06, still zero.
+audio file at all** — re-checked 2026-12-07, still zero.
+
+**NEW 2026-12-07 — the §3 Reel media rule is enforced *nowhere in code*. The publisher would
+publish a `reel` + `licensed_stock` item without complaint.** Every entry in this ledger argues
+about what §3 *permits*; none has asked what the pipeline actually *checks*. It checks less than
+PIPELINE.md implies. `scripts/publish.py:76-89` `validate_rights()` tests three things — policy
+version, that `asset_source` is one of the three allowed strings, and that `rights_confirmed is
+True` — then enforces the **Collab** gate and stops. It never reads `format`. Measured this run by
+calling the real function on three synthetic specs:
+
+| spec | result |
+|---|---|
+| `format: reel`, `asset_source: licensed_stock`, `collab_required: false` | **PASSES** |
+| `format: reel`, `asset_source: licensed_stock`, `collab_required: true`, `collab_status: requested` | rejected — *"Collab 게시물은 파트너 수락 확인 후에만…"* |
+| `format: carousel`, `asset_source: licensed_stock` | passes (correct) |
+
+So PIPELINE.md §3's "the publisher enforces this" is true of the **Collab** clause and false of the
+**media** clause. The rule that has produced sixty consecutive skips lives only in prose, re-read by
+one agent once a day; a single run that reads §3 loosely ships a stock photo on a named venue's Reel
+and nothing downstream objects. That is the 12-03 receipt — one byte-identical stock frame shipped as
+the cover of two different named bars — waiting to happen again, with the difference that the old
+allowance was *policy* and this would be *drift*. **Recommended human fix (an agent should not
+rewrite the gate on its own judgment): add the format×source check to `validate_rights()`** — if
+`format == "reel"` and `asset_source == "licensed_stock"`, raise — **and mirror it as an
+authoring-time preflight**, so it fails the run that can still fix it rather than the publish run
+that cannot (the same shape as the 10-25 caption-cap recommendation, still unimplemented). Note the
+corollary: this also means that if a human chooses unblocking option 3 below (allow stock on Reels),
+**no code change is needed to permit it** — the only change needed is to the prose. The code is
+already permissive; it is the ledger that has been strict.
+
+**NEW 2026-12-07 — `scripts/reel.py` cannot use supplied footage at all, so half of §3 option 1 is
+not implementable and unblocking option 2 must say *photos*.** PIPELINE.md §3 option 1 reads
+"original footage/photo supplied by the account owner", and the standing human ask below says "drop
+original photos into `assets/photos/`". Read against the renderer, only the *photo* half of either
+sentence is real. `reel.py` touches exactly three fields of the spec — `slides`, `slug`, `pillar`
+(`scripts/reel.py:236,241,259,266,282`) — and there is no key, no CLI flag and no code path for a
+video input. Every segment is built by `ffmpeg -loop 1 -i <slug>_NN.jpg` with a `zoompan` Ken Burns
+move (`scripts/reel.py:60-70`); the MP4 is a concat of those stills plus audio synthesized at run
+time. A Reel here is a slideshow of `cardnews.py` output, always. **Consequence for the human ask:**
+an owner who drops a `.mov` or `.mp4` into the repo will find it silently unused — it needs new code
+in `reel.py` *and* a new spec field. An owner who drops **stills** into `assets/photos/` and names
+them in `bg_image` unblocks a Reel the same day, with no code change. The ask below is reworded
+accordingly. (Also worth saying plainly, because the ledger has never said it: §3's preference order
+puts *footage* first, and this pipeline has never been able to use footage at all.)
+
+**NEW 2026-12-07 — the option-2 range is now complete, and its third point is the restaurant
+pillar's normal case: the operator publishes *nothing*.** Three runs have now probed §3 option 2 on
+a private operator and the results line up on one axis. 12-03, Four Seasons: a real press room,
+seven downloadable photos, **and no grant** — silence. 12-06, NUDAKE: its own photography on its own
+site, **and an explicit prohibition** — Art. 22 ¶2 / Art. 20 ③ / Art. 20 ⑫. Today, 우래옥: **no
+channel of any kind.** A 1946 Euljiro institution carried by the Michelin Guide, Visit Seoul and
+the city's own media hub has no official website, no official Instagram, no press page and no media
+contact page; two searches found none, and every photo of it on the open web belongs to a diner, a
+blogger or a publisher. There is no document to read, so there is no licence to find, so option 2
+cannot fail *better* — it has nothing to act on. Hence criterion **(j)**: *before spending a run on
+option 2, establish that the operator has any publishing channel at all; if it has none, option 2 is
+unreachable no matter how good a licence would have been.* The sting is which pillar this lands on.
+The venues this account exists for — old, family-run, pre-1970, the ones with the English search
+demand — are precisely the ones with no corporate communications function. So on the **restaurant
+pillar specifically, option 2 should be assumed unavailable** unless the venue is a hotel, a chain,
+or a public body, and those three were tested on 12-03, 11-30 and 11-26/11-29 and failed on other
+grounds. The remaining honest route for a restaurant Reel is option 1, and option 1 needs a human
+with a camera.
 
 **NEW 2026-12-06 — the Commons hunt that every Reel-day run re-runs *cannot succeed*, and it is
 now measured: Commons' permission apparatus is photographer-facing, so it can never produce
@@ -521,6 +583,160 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-07 (Mon), reel / restaurant — SKIPPED
+
+Sixtieth consecutive Reel-day skip. No content JSON, no rendered output committed, no
+change to `queue.json`. Stopped at §3 under §0 ("If rights ... cannot be verified, stop
+without adding a queue item"). §2 **passed**, so the stop is purely §3 — the same
+isolation recorded on 2026-09-20 and 2026-12-06, now on the restaurant pillar.
+
+### §0 / §1 checks
+
+- `TZ=Asia/Seoul date` → **Mon 2026-12-07 14:00 KST**; `%u` = **1** → **reel /
+  restaurant**, Collab *optional*. Agrees with the prompt's format. (Runner clock is
+  UTC: 2026-12-07 05:00.)
+- `queue.json` holds **55** items — **42 `held`, 13 `published`, 0 `pending`**. No
+  `2026-12-07` string appears anywhere in it, and `content/` has no `2026-12-07-*`
+  file. §0's same-day gate is clear.
+- No ramp flag: `grep -rn -i ramp` over `*.json`/`*.yml`/`*.yaml` returns nothing; the
+  only repo-wide hits are the rules themselves (`PIPELINE.md:29`, `CONTENT.md:20`).
+- Working tree clean at start (`git status --porcelain --untracked-files=all` → 0 lines).
+- Not caught up: §0 forbids catching up missed days, and the 42 `held` items stay held.
+
+### §2 — passed, on the city tourism board's official listing
+
+Candidate: **우래옥 / Woo Lae Oak**, Jung-gu, Seoul — Pyongyang naengmyeon and bulgogi,
+open since 1946. A Monday restaurant pick with unusually strong English search demand
+("Woo Lae Oak Seoul", "Pyongyang naengmyeon Seoul").
+
+Verified from **Visit Seoul**, the official tourism portal of the **Seoul Tourism
+Organization** (`korean.visitseoul.net/restaurants/우래옥-Wooraeok/KOP003207`, fetched
+2026-12-07 KST) — §2's "official listing":
+
+- **Address** — "04546 서울 중구 창경궁로 62-29 (우래옥)", i.e. 62-29 Changgyeonggung-ro,
+  Jung-gu, Seoul 04546, Jugyo-dong. ~99 m from Euljiro 4-ga station exit 4.
+- **Phone** — 02-2265-0151.
+- **Hours** — "11:30 ~ 21:00 (20:20 라스트오더)".
+- **Closed** — "월요일, 명절 휴무" — **Mondays** and Korean holidays.
+- **Signature** — 평양냉면, 순면, 불고기. Price band given only as "1만원대".
+- Not marked closed, temporarily closed or relocated.
+
+**Price, verified separately and dated**, because §2 requires any price used in copy to
+be verified: 우래옥 raised 평양냉면 from **₩16,000 to ₩18,000 in April 2026**, +12.5%
+(Asia Economy, 2026-04-17; Maeil Business, 2026-05-18). Peers at the same date:
+남포면옥 ₩16,000 (up from ₩15,000), 을밀대 ₩16,000, 필동면옥 / 을지면옥 / 평양면옥
+₩15,000. For context the Korea Consumer Agency 참가격 Seoul average for one naengmyeon
+was **₩12,615 in May 2026**, +4.8% year on year. Trade reporting attributes the rises to
+한우 양지 for the broth, labour and rent.
+
+Three notes for whichever run finally writes this post:
+
+- **An address discrepancy exists and is resolved.** Listings split between 창경궁로
+  **62-29** and **62-39**; Visit Seoul, the Seoul city media hub and the postcode (04546)
+  all give **62-29**. Use 62-29.
+- **Do not put a founding year in copy without re-checking.** The Michelin Guide says
+  **1946**; the Korea Tourism Organization's English listing says **1949**. Two official
+  channels, two years. The 1946 reading is the common one and matches the "originally
+  서북관, renamed 우래옥 after the war" account, but §2 has not settled it.
+- **Closed Mondays.** A Monday-published Reel about a Monday-closed restaurant needs the
+  closure in the first card, not the caption's last line.
+
+**Recency caveat, stated rather than glossed:** the Visit Seoul listing carries a 2026
+copyright line and is not marked closed, and coverage is continuous through 2026 (April
+price rise, July visit reports), but the newest *dated* evidence of trading found this run
+is **July 2026**. A run that writes this should re-confirm on the day.
+
+### §3 — the stop. Option 2 has nothing to read.
+
+- **Option 1 — original, owner-supplied.** Unavailable. `assets/photos/` holds 55 JPEGs,
+  every one pipeline-fetched stock; the repo contains **zero** video or audio files
+  (re-measured today, still zero since the 2026-11-19 finding). No owner media has ever
+  been committed.
+- **Option 2 — venue/creator media with written permission.** **Unreachable: the operator
+  publishes nothing.** 우래옥 has no official website, no official Instagram, no press or
+  media page and no media contact. This is the third point on the range 12-03 and 12-06
+  built — photos + silence, photos + prohibition, and now **no channel at all** — and it
+  is the restaurant pillar's normal case. See criterion **(j)** in the preamble.
+- **Option 3 — licensed stock.** Permitted only on a non-venue-specific editorial
+  **Carousel**. Today is a Reel about a named venue, so it does not apply.
+- **The Commons hunt was deliberately NOT run**, per the 2026-12-06 finding: Commons'
+  permission apparatus is photographer-facing, so a Commons file can never be
+  `partner_licensed`, only `licensed_stock` → option 3 → Carousel. Re-running it would
+  have burned the run to re-derive a known impossibility. Commons remains fine for the
+  Wed/Sat Carousels.
+
+Re-confirmed in passing, both already in the ledger: `guide.michelin.com` returns an
+**empty body** to WebFetch rather than an error (11-23), and a Korean public body's
+consumer-facing site states its rights posture differently from its licence portals —
+Visit Seoul's footer reads **"© 2026 Seoul Tourism Organization. All rights reserved"**
+with no 공공누리 badge anywhere (12-01). Seoul Tourism Organization is a 지자체 body in any
+case, and 11-30 retired that channel on 공공누리 제4유형.
+
+### Two findings from inside the repo, both re-measurable in one command
+
+Full detail is in the two 2026-12-07 blocks in the preamble; in short:
+
+1. **`publish.py` does not enforce the §3 Reel media rule.** `validate_rights()` never
+   reads `format`. A synthetic `reel` + `licensed_stock` spec **passes** it; only the
+   Collab clause is actually enforced. The gate that has produced sixty skips is prose
+   only.
+2. **`reel.py` cannot consume supplied footage.** It reads `slides`, `slug`, `pillar` and
+   nothing else, and builds every segment with `ffmpeg -loop 1 -i <slide>.jpg`. An
+   owner-supplied MP4 would be silently unused; owner-supplied **stills** would work the
+   same day.
+
+### §4 — render path verified end to end again
+
+Exercised this run so the report states it rather than inherits it:
+
+- `python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json <out>`
+  → **7** slides, **1080 × 1350**, RGB, exit 0.
+- The cover was **looked at**, not just exit-code checked (the 2026-09-16 rule): English
+  copy, no overflow, handle and 7-dot indicator correct, no collision.
+- ffmpeg **absent** at start — so `daily-content.yml` still installs only pillow, and the
+  2026-11-15 correction still stands on 2026-12-07. `sudo apt-get install -y ffmpeg`
+  installed **8.0.1-3ubuntu2** with no interaction.
+- `python3 scripts/reel.py` on the same spec → **1080 × 1920 / h264 / 30 fps / 666 frames
+  / 22.20 s**, 7,170,053 bytes, AAC audio synthesized at run time (`local.mp3` is
+  registered in `tracks.json` but gitignored, as documented). Exit 0.
+
+Nothing on the render side blocks a Reel. §3 is still the sole obstacle.
+
+### Publish-side state, unchanged
+
+No new evidence this run — a Reel day queues nothing, so the credential cannot be tested.
+It stands at **nine** consecutive code-190 holds (10-10, 10-17, 10-21, 10-31, 11-04,
+11-07, 11-11, 11-18, 12-05), last tested **2026-12-05**, last successful publish
+**2026-10-07** — **61 days** ago. The next item that could test it is the Wed **2026-12-09**
+Carousel.
+
+### Environment notes
+
+- **WebSearch works** (standard and extended). **WebFetch works** (`korean.visitseoul.net`).
+- `guide.michelin.com` still returns an empty body to WebFetch — not an error, an empty
+  document, which is easy to misread as "page has no such field".
+
+### Unblocking options, in the order a human should take them
+
+1. **Re-authorise `IG_ACCESS_TOKEN`.** Nine straight code-190 holds, nothing published in
+   61 days. Until this is done, nothing this pipeline authors can reach the account.
+2. **Drop original *still photos* into `assets/photos/`** for the venues to be covered and
+   name them in each spec's `bg_image`. This is the only route that makes `asset_source:
+   original` possible and the only one that unblocks Reels outright. **Reworded today:
+   stills, not footage** — `reel.py` has no video input path, so a dropped MP4 would be
+   silently unused.
+3. **Decide the §3 question editorially** — either restore a stock allowance for Reels
+   (but see 12-03's in-repo receipt: the old allowance shipped one byte-identical photo as
+   the cover of two different named bars) or move the venue-specific days to Carousel and
+   keep Reels for editorial topics. **New today:** whichever way this goes, also make it
+   true in code — `validate_rights()` currently permits `reel` + `licensed_stock`, so the
+   status quo is unenforced and option 3's permissive branch needs no code change at all.
+4. **Raise `--max-turns`** in `daily-content.yml` — four of five Carousel days were killed
+   by the cap in November, and Carousel is the only format that can still ship.
+5. **Add the ffmpeg install step** to `daily-content.yml` (a committed one-liner; an agent
+   cannot push it — see the 2026-09-15 entry).
 
 ---
 ## 2026-12-06 (Sun), reel / cafe — SKIPPED
