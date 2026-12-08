@@ -4,15 +4,69 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-07 that is **sixty
+verified, stop without adding a queue item"). As of 2026-12-08 that is **sixty-one
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-12-07: **no file in `content/`
+separately dead on the token below. Re-measured 2026-12-08: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-07, still zero.
+audio file at all** — re-checked 2026-12-08, still zero.
+
+**NEW 2026-12-08 — the Commons authorship question is now closed by a full category sweep rather than a
+sample: across every Korean F&B file on Commons, the author is *never* an operator.** 12-06 measured
+VRT/OTRS tickets and concluded the licensor is always the photographer. Today's run asked the same
+question of the `Artist` field of **every** file in the three relevant categories, in one API call
+instead of opening files one at a time. `Restaurants in South Korea` **43**, `Cafés in South Korea`
+**30**, `Bakeries in South Korea` **18** — 91 memberships, **90 unique files** (`Dessert39 Daegu
+store.jpg` is in two), and **0** whose author is a business, a venue or an operator. Every one is a
+natural person or a pseudonymous individual account, and a single contributor — 최광모 / `Choikwangmo9`
+— is **42 of the 90**. The one business-suggestive username, **`CafeUploader`**, resolves to a
+**two-edit account with no user page**, and its single file (`File:DogCafe.jpg`, CC BY-SA 4.0,
+2592 × 1936, `Credit: Own work`, shot 2019-12-14) describes "a working dog cafe" and **names no
+venue at all**, so on even the most generous reading of who uploaded it it cannot carry a
+venue-specific post. Note too that `Category:Street food in South Korea` holds **0 files** — that is
+the local-food pillar's own category. Hence criterion **(k)**: *the `Artist` field is the licensor,
+and it sweeps category-wide in one request; for Korean F&B it has never once been an operator, so
+this ledger should stop re-asking.* This generalises 12-06's "stop running the Commons hunt on Reel
+days" from VRT-ticketed files to **all** Commons files.
+
+**NEW 2026-12-08 — on the local-food pillar the Collab branch is void at *authoring* time, one field
+before the media question.** Every earlier entry closed the Collab path at the far end: a Collab item
+must keep `collab_status: requested` and cannot reach `accepted` without a human, because Instagram
+Login cannot invite collaborators. Tuesday's run found it fails earlier than that. §4's required-field
+list includes **`partner_handle`**, and both of today's candidate venues — **춘천명물닭갈비**, carried
+by the Korea Tourism Organization's *own* English listing, and **원조숯불닭불고기집**, a 1961 Chuncheon
+institution — have **no Instagram account at all**; neither has a website or a press page either, only
+a phone number on third-party listings. There is no handle to write into the field. This is 12-07's
+criterion (j) arriving one step earlier and on a different pillar, and the shape of it is the same:
+the venues this account exists for are old and family-run, so the one channel the Collab apparatus
+requires is the one they are least likely to have — while Instagram, where such a venue *would* turn
+up, is the single source §3 names explicitly in order to forbid it ("Do not scrape venue social
+photos"). Hence criterion **(l)**: *on a Collab-candidate day resolve `partner_handle` **first**; if
+the venue has no Instagram presence the day is closed before rights are reached, and no amount of
+licence research changes it.*
+
+**NEW 2026-12-08 — 12-01's "read a public body's licence from `kogl.or.kr`, never from its
+consumer-facing site" re-confirmed, now on a venue listing rather than a photo bank.**
+`english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=190285` — KTO's own
+English page for 춘천명물닭갈비 — carries "Copyright© Korea Tourism Organization. All Rights Reserved."
+and no 공공누리 badge, while the same body's 포토코리아 holdings are KOGL Type 1 on `data.go.kr`.
+12-01 observed that split on a photo *gallery*; it holds on individual **venue listings** too. The
+reading is unchanged: KTO listing imagery is unusable as presented, and the usable tier is still
+behind the service key 12-01 asked a human for.
+
+**NEW 2026-12-08 — ffmpeg is still missing from the runner 85 days after the fix was written down,
+and the Reel render still works the moment it is installed.** Re-measured: `scripts/reel.py` dies at
+`FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'`; `sudo apt-get install -y ffmpeg`
+then succeeds (**ffmpeg 8.0.1-3ubuntu2**) and the full §4 chain runs clean — `cardnews.py` → **7
+slides**, `reel.py` → **1080 × 1920, 22.20 s** MP4, audio synthesised because `assets/music/*.mp3` is
+gitignored. So on the day a compliant Reel finally exists the render will work, but **only via an
+ad-hoc install inside the run**; the 09-15 recommendation (grant `workflows: write`, or hand-commit
+an ffmpeg step into `daily-content.yml` — an agent still cannot push to `.github/workflows/`) remains
+unapplied. Pair it with the standing reminder that **`IG_ACCESS_TOKEN` is still dead**: nine
+consecutive code-190 holds and a last successful publish of **2026-10-07**, now **62 days** ago.
 
 **NEW 2026-12-07 — the §3 Reel media rule is enforced *nowhere in code*. The publisher would
 publish a `reel` + `licensed_stock` item without complaint.** Every entry in this ledger argues
@@ -585,6 +639,90 @@ would still save the install on every run — see the 2026-09-15 entry for why a
 agent cannot push that change. **Only the media blocker stops Reel days.**
 
 ---
+## 2026-12-08 (Tue), reel / local — SKIPPED
+
+Sixty-first consecutive Reel-day skip. No content JSON, no rendered output committed,
+no change to `queue.json`.
+
+### Slot and gates (§0–§1)
+
+- `TZ=Asia/Seoul date` → **Tue 2026-12-08 17:55 KST**, `%u` = **2** → §1 row 2 →
+  **reel / local food**, Collab **candidate**. The task prompt independently specified
+  `reel`; the two agree. (Runner clock is UTC: 2026-12-08 08:55.)
+- `queue.json` holds **55** items — **42 held, 13 published**, none `pending` — and has
+  **no entry for 2026-12-08**, so §0's same-day gate is clear.
+- No ramp flag exists in `queue.json` or any repo note, as on every run since 09-15.
+
+### §2 passed — the stop is purely §3
+
+Chuncheon's dakgalbi, the obvious Tuesday local-food subject, verified as of **2026-12-08**:
+
+- **춘천명물닭갈비 / Chuncheon Myeongmul Dakgalbi**, 813 Yetgyeongchun-ro, Chuncheon-si,
+  Gangwon State — **11:00–21:40, open year round** — from the **Korea Tourism Organization's**
+  own English listing
+  (`english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=190285`),
+  which is an official listing in §2's sense.
+- Context, from named publications rather than user-maintained listings: MAFRA and the Korean
+  Food Promotion Institute named **Chuncheon one of four K-미식벨트 chicken-dish hubs** (with
+  Suwon, Gumi and Jeju); KORAIL Tourism Development and the city launched **"2026 춘천
+  K-치킨벨트"** travel products; the **2026 춘천막국수닭갈비축제** (Oct 2026) ran with **19
+  participating businesses** (11 dakgalbi, 8 makguksu); Korea JoongAng Daily puts roughly
+  **225 dakgalbi restaurants** in the city.
+- English search phrase for travellers: **"Chuncheon dakgalbi"**.
+- No price went near draft copy: every per-portion figure found sat on a user-maintained
+  listing or a blog, never on the operator's own channel.
+
+Nothing here was blocking. The run stopped at §3.
+
+### §3 — all three options re-tested this run, not inherited
+
+- **Option 1 (owner original) — absent, re-verified from git rather than from this ledger.**
+  `git log -- assets/` shows exactly **three** non-bot commits, all by Steve on
+  **2026-08-24/25**, every one of them predating the 2026-09-14 policy rewrite (8128750).
+  No human has added anything since. `assets/photos/` holds **56** files, all pipeline-fetched;
+  a `find` across the whole tree returns **zero** `.mp4`, `.mov`, `.mp3`, `.m4a`, `.wav` or
+  `.webm` files, unchanged since 11-19.
+- **Option 2 (venue/creator written permission) — unreachable on criterion (j).** Neither
+  candidate has a publishing channel of any kind: 춘천명물닭갈비 has no site, no Instagram and
+  no press page (two searches; only a phone number, 033-255-2069, on third-party listings), and
+  원조숯불닭불고기집 (낙원길 28-4, trading since 1961) is the same. There is no document to read,
+  so there is no licence to find. The one Commons-shaped escape was swept and closed this run —
+  see criterion (k) above — and the Collab variant of the same question fails one field earlier,
+  criterion (l).
+- **Option 3 (licensed stock) — legal, available, and Carousel-only.** §3 limits it to "a
+  non-venue-specific editorial Carousel". Today is a Reel, so the hatch is shut on **format**
+  regardless of how the subject is framed; a dish-level angle does not help, for the reason
+  first set out on 09-15.
+
+Stopped under §0: "If rights, venue existence, or current operation cannot be verified, stop
+without adding a queue item."
+
+### Verified working this run
+
+- WebSearch and WebFetch both work. `english.visitkorea.or.kr` and the `commons.wikimedia.org`
+  API both return content to the runner.
+- `python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json` renders
+  **7 slides** with no errors, and slide 01 was **looked at**, not merely exit-code checked
+  (09-16's lesson): clean English copy, no overflow, no box collision.
+- `scripts/reel.py` produces a **1080 × 1920, 22.20 s** MP4 once ffmpeg is installed ad hoc —
+  see the ffmpeg note above.
+- `validate_rights()` (`scripts/publish.py:78`) re-read: it still never inspects `format`,
+  confirming 12-07's finding. Unchanged, so no new measurement was spent on it.
+
+### Standing human asks, unchanged
+
+1. **Re-authorise `IG_ACCESS_TOKEN`.** Worth more than any §3 unblock; nothing publishes until
+   it is done.
+2. **Decide §3 for Reels.** Drop original **photos** into `assets/photos/` (not footage —
+   `reel.py` cannot ingest video, 12-07), or move the venue-specific days to Carousel, or
+   restore a stock allowance in the prose. The code needs no change to permit the last of
+   these; it is already permissive (12-07).
+3. **Add the format × source check** to `validate_rights()` plus an authoring-time preflight,
+   so the rule that has now produced sixty-one skips exists somewhere other than prose.
+4. **Install ffmpeg in `daily-content.yml`** (needs `workflows: write`, or a human commit).
+
+---
+
 ## 2026-12-07 (Mon), reel / restaurant — SKIPPED
 
 Sixtieth consecutive Reel-day skip. No content JSON, no rendered output committed, no
