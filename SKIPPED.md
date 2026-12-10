@@ -4,15 +4,38 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-08 that is **sixty-one
+verified, stop without adding a queue item"). As of 2026-12-10 that is **sixty-two
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-12-08: **no file in `content/`
+separately dead on the token below. Re-measured 2026-12-10: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-08, still zero.
+audio file at all** — re-checked 2026-12-10, still zero.
+
+**NEW 2026-12-10 — the bar pillar closes option 2 from the other side, and going over the
+operator's head to the awards body does not help.** Two probes this run. (1) **Zest**, No. 2 on
+Asia's 50 Best Bars 2026 and Korea's highest-ranked bar, has **no website**; the only channel any
+source cites as its own is **Instagram `@zest.seoul`** — the single source §3 names in order to
+forbid it. Hence criterion **(m)**: *a venue whose only publishing channel is Instagram is not an
+option-2 candidate; the richer its feed, the more precisely §3 forbids it.* This is 12-07's (j)
+inverted — not "no channel" but "only the forbidden channel" — and between them the two criteria
+cover both ends of the venue spectrum this account exists for. (2) The pillar's canonical
+third-party rights-holder, **The 50** (`theworlds50best.com` → `the50.com`), keeps its imagery in a
+Media Centre that returns an **empty JS shell with no licence, usage, copyright or login text**, and
+its public press area offers only a mailing-list form and **per-category PR-agency email
+addresses**; `terms-and-conditions.html` is **404**. Hence criterion **(n)**: *going up the chain
+from the operator to the body that commissioned the photography does not shorten the path —
+industry media centres are accreditation-gated by construction, converting §3 option 2 into the
+same human-in-the-loop problem one step further from the venue.*
+
+**NEW 2026-12-10 — a Carousel day has now been lost *silently*, which reorders the human asks.**
+Wed **2026-12-09** — the day 12-06 nominated as the next test of `IG_ACCESS_TOKEN` — left **no
+commit, no queue entry, no content file and no entry in this ledger**. Six earlier Carousel losses
+were at least diagnosable; this one is not. Wed/Sat are the only days that can currently ship, so
+**`--max-turns` now outranks every §3 question**: §3 costs days that are already lost on rights,
+while this costs the two days a week that work. Token untested for **64 days** as a result.
 
 **NEW 2026-12-08 — the Commons authorship question is now closed by a full category sweep rather than a
 sample: across every Korean F&B file on Commons, the author is *never* an operator.** 12-06 measured
@@ -637,6 +660,146 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-10 (Thu), reel / bar — SKIPPED
+
+Sixty-second consecutive Reel-day skip. No content JSON, no rendered output committed,
+no change to `queue.json`.
+
+### Slot and gates (§0–§1)
+
+- `TZ=Asia/Seoul date` → **Thu 2026-12-10 20:56 KST**, `%u` = **4** → §1 row 4 →
+  **reel / bar**, Collab **optional**. The task prompt independently specified `reel`;
+  the two agree. (Runner clock is UTC: 2026-12-10 11:56.)
+- `queue.json` holds **55** items — **42 held, 13 published**, none `pending` — and has
+  **no entry for 2026-12-10**, so §0's same-day gate is clear.
+- No ramp flag exists in `queue.json` or any repo note; `grep -rn ramp` outside this file
+  still hits only `PIPELINE.md:29` and `CONTENT.md:20`, i.e. the rules themselves.
+
+### NEW — the Wed 2026-12-09 Carousel day left *no trace at all*, so the seventh lost Carousel is now a silent one
+
+Every previous Carousel loss was recorded. 12-09 was not. There is **no commit** dated
+2026-12-09, **no `queue.json` entry**, **no `content/` file**, and **no entry in this
+ledger** — the run either never started or died before it could write anything. This is
+the day the 12-06 entry (line 850) had nominated as "the next item that could test"
+`IG_ACCESS_TOKEN`, so the token is now **64 days** untested rather than 62: last
+successful publish is still **2026-10-07** (`2026-10-07-seoul-cafe-churn-en`).
+
+The consequence for the standing asks is a reordering, not a new ask. Wednesdays and
+Saturdays are the only days that can currently ship, and one has now failed without
+leaving a diagnosis. **Raising `--max-turns` is worth more than any §3 unblock**, because
+§3 only costs Reel days — which are already lost on rights — whereas this costs the two
+days a week that still work. A run that dies silently also cannot report that it died.
+
+### NEW — on the bar pillar, option 2 fails for the *opposite* reason to the restaurant pillar: not "no channel", but "only the forbidden channel"
+
+12-07's criterion (j) said to establish first whether the operator has any publishing
+channel at all, and found 우래옥 had none. The bar pillar inverts this and lands in the
+same place. **Zest** (B1, 55 Dosan-daero 55-gil, Gangnam-gu; +82 10 3177 8801) is
+Korea's highest-ranked bar — **No. 2 on Asia's 50 Best Bars 2026**, per The Korea Times,
+29 July 2026, and the Ketel One Sustainable Bar Award winner at The World's 50 Best Bars
+2024 — and it has **no website**. Two searches return listings, magazine features and
+airline guides; the single channel every one of them cites as the bar's own is
+**Instagram, `@zest.seoul`**, which is the one source §3 names explicitly in order to
+forbid it ("Do not scrape venue social photos").
+
+So on the bar pillar option 2 has a document to read, and the document is unusable by
+rule rather than by licence. Hence criterion **(m)**: *a venue whose only publishing
+channel is Instagram is **not** an option-2 candidate — the richer its feed, the more
+precisely §3 forbids it. Modern, internationally-ranked bars sit in this bucket for the
+same structural reason that pre-1970 restaurants sit in (j)'s: neither keeps a press
+function, and the ones that keep anything keep a social account.*
+
+### NEW — the pillar's canonical rights-holder is The 50, and its assets are behind PR-agency accreditation: no readable licence exists
+
+Every option-2 probe so far has asked an *operator*. The bar pillar has an obvious
+third party worth asking instead, and it was tested this run: the awards body whose
+photography of these exact Seoul bars is the canonical imagery, **The 50** (formerly
+50 Best; `theworlds50best.com` now 301s to `the50.com`). Result:
+
+- `mediacentre.theworlds50best.com` **301 → `mediacentre.the50.com`**, which returns
+  HTTP **200** and an **empty JavaScript shell** to the runner — no licence, usage,
+  copyright, login or accreditation text in the served HTML at all. A grep for
+  `licen[cs]e|copyright|usage|register|accredited|login` over the response body matches
+  **nothing**.
+- The public press area exposes exactly **two** links — `/press/media-sign-up` and
+  `/press/press-contacts`. The sign-up is a mailing-list form that warns contact details
+  "may be shared with external PR agencies"; the contacts page lists **lead PR agencies
+  and email addresses per category** (restaurants, bars, hotels, vineyards, Discovery)
+  and points to the Media Centre "for the latest press releases, assets and brand
+  resources". It carries **no licence, copyright or usage term whatsoever**.
+- `the50.com/terms-and-conditions.html` is **404**; the bars homepage footer serves no
+  copyright line.
+
+So the asset tier exists, is gated, and publishes no terms — which makes it *weaker*
+than 12-03's Four Seasons press room (downloadable photos, no grant) rather than
+stronger: there, silence followed a readable page; here there is no page to read.
+Obtaining permission means a human emailing a PR agency and getting a written grant
+back. Hence criterion **(n)**: *going up the chain from the operator to the body that
+commissioned the photography does not shorten the path — industry media centres are
+accreditation-gated by construction, so they convert the §3 option-2 problem into the
+same human-in-the-loop problem, one step further away from the venue.*
+
+### §3 — all three options, re-tested this run
+
+- **Option 1 (owner original) — absent, re-measured from the tree, not inherited.**
+  A field sweep over all **55** `content/*.json` returns `asset_source` ∈ {`licensed_stock`}
+  only: **15** files are policy-v2 and all 15 are `licensed_stock` + `format: carousel`;
+  the other **40** predate the policy and carry no rights fields. `grep -l` for
+  `original`/`partner_licensed` across `content/` returns **nothing** — the gate has still
+  never been cleared once. A `find` over the whole tree returns **zero** `.mp4`, `.mov`,
+  `.mp3`, `.m4a` or `.wav` files, unchanged since 11-19. `git status` is clean: no human
+  dropped media before this run.
+- **Option 2 (venue/creator written permission) — unreachable, on criteria (m) and (n)
+  above.** Tested this run on the pillar's strongest candidate and on the pillar's
+  canonical third-party rights-holder. Neither yields a readable grant.
+- **Option 3 (licensed stock) — legal, available, and Carousel-only.** §3 limits it to
+  "a non-venue-specific editorial Carousel" and CONTENT.md to "an occasional editorial
+  Carousel". Today is a Reel, so the hatch is shut on **format**, independently of how
+  the subject is framed. Note what this would have licensed before the 09-14 rewrite:
+  the two bar Reels still in `content/` (`2026-08-29-bar-cham-en`,
+  `2026-09-10-le-chamber-en`) both carry a stock cover with a disclaimer in the source
+  slide ("not a photo of this bar", "a representative classic cocktail, not Le Chamber
+  itself"). That is precisely the practice §3 now forbids, and it is why the format gate
+  is not worth arguing around.
+
+Stopped under §0: "If rights, venue existence, or current operation cannot be verified,
+stop without adding a queue item."
+
+### Verified working this run
+
+- **WebSearch works** (standard mode, 3 queries). **WebFetch works** on
+  `mediacentre.the50.com` and `the50.com/press/press-contacts`; it reports cross-host
+  301s rather than following them, so both `theworlds50best.com` redirects had to be
+  re-fetched by hand at the `the50.com` target.
+- **The full §4 render chain was run directly this run, and it works.**
+  `python3 scripts/cardnews.py content/2026-08-29-bar-cham-en.json /tmp/rendercheck` →
+  **7 slides**, no errors, 144–320 KB each. `ffmpeg` was **absent** again
+  (85→87 days after the fix was first written down); `sudo apt-get install -y ffmpeg`
+  succeeded (**8.0.1-3ubuntu2**) and `scripts/reel.py` then produced
+  **1080 × 1920, 22.20 s**, 6.9 MB, confirmed by `ffprobe`. Audio is synthesised at run
+  time because `assets/music/bar.mp3` is registered in `tracks.json` but gitignored —
+  `reel.py` warns and continues.
+- So the render half of the pipeline is **sound on the bar pillar specifically**: the
+  only thing missing on the day a compliant Reel exists is the photo.
+
+### Standing human asks, reordered by what each one costs per week
+
+1. **Raise `--max-turns`** (`daily-content.yml:80`, still 60). 12-09 is the seventh
+   Carousel loss and the first with no diagnosis; this is now the only ask that costs
+   shippable days.
+2. **Re-authorise `IG_ACCESS_TOKEN`** (CONNECT-GUIDE.md). Nine code-190 holds, last
+   successful publish 2026-10-07 — **64 days**. Nothing reaches Instagram until this is
+   done, including anything a §3 unblock would produce.
+3. **Decide §3 for Reels.** Drop original **photos** into `assets/photos/` (not footage —
+   `reel.py` cannot ingest video, 12-07), or move the venue-specific days to Carousel, or
+   restore a stock allowance in the prose. The code needs no change to permit the last of
+   these; it is already permissive (12-07).
+4. **Add the format × source check** to `validate_rights()` plus an authoring-time
+   preflight, so the rule that has now produced sixty-two skips exists somewhere other
+   than prose.
+5. **Install ffmpeg in `daily-content.yml`** (needs `workflows: write`, or a human commit).
 
 ---
 ## 2026-12-08 (Tue), reel / local — SKIPPED
