@@ -4,15 +4,55 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-10 that is **sixty-two
+verified, stop without adding a queue item"). As of 2026-12-11 that is **sixty-three
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-12-10: **no file in `content/`
+separately dead on the token below. Re-measured 2026-12-11: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-10, still zero.
+audio file at all** — re-checked 2026-12-11, still zero.
+
+**NEW 2026-12-11 — the state runs a government-verified register of 721 restaurants of exactly the
+kind this account exists for, and it ships *zero* photographs. A public body that **designates** a
+venue is a third party to it.** Friday's restaurant pillar tested the last untried shape of the one
+route that has ever produced an acceptable licence. 11-26 (전통주갤러리, MAFRA + aT) and 11-29
+(한국의집, 국가유산진흥원) got as far as they did because the public body **ran** the venue — that is
+what made its 공공누리 제1유형 grant an *option-2* grant — and both then died on work-scope (the
+premises had moved) and resolution (996 × 747). The shape left untried is the public body that does
+not run the venue but **certifies** it, and Korea has one aimed precisely at this account's subject
+matter: **백년가게**, run by 중소벤처기업부 with 소상공인시장진흥공단, which designates businesses
+trading **30+ years** without changing their main line and **explicitly excludes franchises**. The
+2026 intake designated **300** 백년소상공인 (150 백년가게 + 150 백년소공인) out of 747 applicants,
+cumulative **2,598** (백년가게 **1,545**), and a published list of 1,139 is **721 restaurants**. That
+is a state-maintained directory of old, independent, family-run Korean restaurants — §2 verification
+handed over for free. Measured this run, the programme publishes **no usable photograph at all**:
+
+| channel | what it carries | rights posture |
+|---|---|---|
+| `mss.go.kr` 보도자료 board (`cbIdx=86`, **10,084** entries) | the designation releases | **"COPYRIGHT ⓒ 중소벤처기업부. ALL RIGHTS RESERVED."**, **no 공공누리 badge anywhere**; `저작권 정책` exists as a link *label* only and `foot04.do` is **404** |
+| the programme's own portal, `sbiz.or.kr/hdst/main/mainPage.do` | — | **302 → `sbiz24.kr/#/hdst`**, a logged-in support platform that **never mentions 백년가게**, shows **no venue imagery**, and carries **no copyright line and no 공공누리 badge of any kind** |
+| `korea.kr` 정책브리핑 republication (`newsId=148929214`, names 신촌기사식당) | the text **plus shop photos** | 제1유형 **"텍스트에 한하여"**, and in terms: *"텍스트를 제외한 사진·이미지·일러스트·동영상 등 자료의 대부분은 정책브리핑이 저작권을 보유하고 있지 않으므로, 이용 전 해당 저작권자의 허락을 반드시 받으셔야 합니다"* |
+
+Hence criterion **(o)**: *the public-sector route is an option-2 route only where the public body
+**operates** the venue; where it merely designates, certifies, promotes or regulates it, the body is
+a third party and its grant — however permissive — can at best yield `licensed_stock`, i.e. §3
+option 3, i.e. Carousel.* The sting is the same shape as (j)'s: the state programmes built around
+30-year-old independent restaurants are **designation** programmes by construction, so the better a
+register fits this account editorially, the more certainly it is third-party to every venue in it.
+This also promotes 11-29's korea.kr observation from one agency's release to the portal's **standing
+terms** — the central press portal licenses *text only* and disclaims photo ownership outright — so
+**no release republished on `korea.kr` can ever supply media, on any pillar or format.**
+
+**NEW 2026-12-11 — a 공공누리 badge does not warrant that the body owns the whole work, by KOGL's
+own definition.** `copyright.or.kr/gov/nuri/rule_info` defines 공공저작물 as material in which a
+public body holds *"저작재산권의 **전부 또는 일부**"* — part-ownership is sufficient for the badge —
+and that page carries **no clause at all** on third-party copyright, 초상권 or trademark inside a
+badged work, routing such questions to a named 공공저작물 책임관 instead. So a badge grants whatever
+the body happens to hold; it is not a warranty that it holds everything. That is the general form of
+a failure this ledger has now hit three times in three disguises — 11-30's 지자체 제4유형, 12-04's
+Commons-tag-vs-source conflict, and today's "텍스트에 한하여". **Read the scope line, not the badge.**
 
 **NEW 2026-12-10 — the bar pillar closes option 2 from the other side, and going over the
 operator's head to the awards body does not help.** Two probes this run. (1) **Zest**, No. 2 on
@@ -660,6 +700,113 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-11 (Fri), reel / restaurant — SKIPPED
+
+Sixty-third consecutive Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped at §3 under §0 ("If rights, venue existence, or current operation cannot be
+verified, stop without adding a queue item").
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Fri 2026-12-11 21:41 KST**, `+%u` → **5** → §1 row 5: **reel /
+  restaurant / Collab candidate**.
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** for
+  `2026-12-11`, and **0 pending** anywhere (42 `held`, 13 `published`).
+- **No ramp flag** is set in `queue.json` or any repo note — the word "ramp" appears only in the
+  prose of PIPELINE.md §1 and CONTENT.md, so §1's ramp imposed no constraint, as on every prior run.
+- No silent miss to report since the 12-10 entry: `git log` shows **ed2c59f** (the 12-10 skip) as
+  the tip and nothing after it. The next Carousel day — and the next possible `IG_ACCESS_TOKEN`
+  test — is **Sat 2026-12-12**, tomorrow.
+- Friday is a Collab *candidate*, not a required Collab, so `collab_required: false` was available
+  and **12-08's criterion (l) did not bind today** — `partner_handle` never became the first
+  failure. The stop is purely §3.
+
+### §2 — a topic was available; the research is not the blocker
+
+Today's probe channel doubles as a topic source, which is the part that makes the §3 result
+annoying. **백년가게** is a 중소벤처기업부 / 소상공인시장진흥공단 designation for businesses trading
+**30 years or more** without changing their main line, franchises excluded; **721 of the 1,139**
+shops on a published list are restaurants. Within it, **신촌기사식당** (Gangseo-gu, Seoul) surfaced
+as a workable Friday subject: **408 Banghwa-daero, Gangseo-gu, Seoul 07518**, 02-3664-4221,
+**07:00–21:00 daily (last order 20:30), 연중무휴**, signature 불꽃백반 / 돼지불백 with
+양념게장 — a 기사식당 (driver's canteen), designated the second 백년가게 in Gangseo-gu in **2021**.
+Trading details trace to Korea Tourism Organization public data via `ktriptips.com` /
+`koreatriptips.com`; the "since 1979" claim in `korea.kr`'s piece could **not** be corroborated
+anywhere else and would not have gone into copy. This was not carried to full §2 standard (no
+second independent operation check, no official listing opened) because the run stopped at §3 —
+recording it so a future Reel-capable run has a verified starting point rather than a blank page.
+
+### §3 — the stop. All three options closed, each measured this run
+
+1. **Original from the account owner — still nothing, measured not assumed.**
+   `git log --diff-filter=A --name-only -- assets/photos` attributes **every one of the 56** files
+   in `assets/photos/` to **`claude[bot]`**; the newest is `2026-12-05-korea-street-food-carts-en.jpg`
+   (aab52d5). **No human has added an asset since the 2026-09-14 policy rewrite.** Repo-wide,
+   `find` for `*.mp4 *.mov *.webm *.m4v` returns **zero** — still no video or audio file of any
+   kind, as on 11-19 and 12-10. Note 12-07's finding stands: `reel.py` could not use footage even
+   if it were supplied, so the only version of option 1 that is implementable here is **stills**.
+2. **Venue/creator written permission — closed for this pillar, and today closed its last open
+   shape.** 12-07's criterion (j) says assume option 2 unavailable on the restaurant pillar unless
+   the venue is a hotel, a chain, or a public body; those were tested 12-03 (Four Seasons —
+   press room, seven photos, no grant), 11-30 (지자체 — 공공누리 제4유형, NC + no-derivatives) and
+   11-26 / 11-29 (public *operators* — best licence in the ledger, killed by work-scope and
+   resolution). The remaining shape was the public body that **certifies** rather than operates.
+   Tested today on 백년가게 and closed — see criterion **(o)** in the preamble. In one line: the
+   designating ministry's own board is "ALL RIGHTS RESERVED" with no badge, the programme portal
+   now 302s into a logged-in platform with no imagery and no licence text at all, and the central
+   press portal that republishes the releases licenses **text only** while stating it does not own
+   the photographs.
+3. **Licensed stock — legal and available, and forbidden here by format.** §3 option 3 permits
+   stock only on a *non-venue-specific editorial Carousel*. Friday is a Reel, so the escape hatch
+   is shut regardless of how the topic is framed — the constraint binds on **format**, not only on
+   venue-specificity (09-15). Per 12-06's criterion (h) and 12-08's (k), every third-party channel
+   — Commons included — can only ever reach `licensed_stock`, so this is where today's probe would
+   have landed even if MSS had typed a Type 1 badge on a photograph.
+
+### §4 — render path re-verified end to end, so the gate is still the *only* obstacle
+
+Run against `content/2026-12-05-korea-street-food-carts-en.json` into `/tmp` (nothing committed):
+
+- `python3 scripts/cardnews.py` → **7 slides**, all **1080 × 1350**, exit **0**, no overflow.
+- `python3 scripts/reel.py` → `FileNotFoundError: [Errno 2] ... 'ffmpeg'` **before** install;
+  `sudo apt-get install -y ffmpeg` then succeeds (**8.0.1-3ubuntu2**) and the same command yields
+  **1080 × 1920 / h264 / 30 fps / 666 frames / 22.20 s**, 7.17 MB, AAC audio **synthesised**
+  because `assets/music/*.mp3` is gitignored (`! local: tracks.json 에 등록됐지만 파일이 없습니다`).
+- pillow **13.0.0** present; `ffmpeg` **absent at start**, as on every run since 09-14. The
+  09-15 fix (grant `workflows: write`, or hand-commit an ffmpeg step into `daily-content.yml`) is
+  **87 days** unapplied; an agent still cannot push to `.github/workflows/`.
+
+So on the day a compliant Reel exists, §4 will produce it. §3 is the whole of the problem.
+
+### Standing human asks, unchanged and in order
+
+1. **Raise `--max-turns`** on `daily-content.yml`. It is killing the one format that can still
+   ship — and 12-10 recorded Wed **12-09** vanishing with no commit, no queue entry and no ledger
+   line at all.
+2. **Re-authorise `IG_ACCESS_TOKEN`.** Nine consecutive code-190 holds (10-10, 10-17, 10-21,
+   10-31, 11-04, 11-07, 11-11, 11-18, 12-05); last successful publish **2026-10-07**, now
+   **65 days** ago. Even a perfect Reel would be `held` on arrival. Next test: **Sat 12-12**.
+3. **Unblock §3 for Reels** — one of: drop original **stills** into `assets/photos/` and name them
+   in `bg_image` (no code change needed, works same-day); or restore a stock allowance for Reels in
+   §3 prose (per 12-07, **no code change is needed to permit this** — `validate_rights()` already
+   passes `reel` + `licensed_stock`); or move the venue-specific days to Carousel and keep Reels
+   for editorial topics. This is an editorial/policy decision and an unattended run will not make it.
+4. **Close the gap 12-07 found**: add the format × source check to `scripts/publish.py`
+   `validate_rights()` *and* mirror it as an authoring-time preflight, so §3's media clause is
+   enforced in code rather than in prose re-read once a day.
+5. **Commit the ffmpeg install step** (see §4 above).
+
+### Verified working this run
+
+- WebSearch **works** (5 queries, Korean and English).
+- WebFetch **works** on `mss.go.kr`, `sbiz24.kr`, `korea.kr`, `copyright.or.kr`. It returned a
+  **302** for `sbiz.or.kr/hdst/main/mainPage.do` (cross-host redirect, refetched by hand) and a
+  **404** page for `mss.go.kr/site/smba/foot/foot04.do`.
+- `scripts/cardnews.py` and `scripts/reel.py` both render cleanly (§4 above).
+- Repo re-measure: **55** files in `content/`, **15** policy-v2, **all 15** `licensed_stock` and
+  **all 15** `format: carousel`. `asset_source: original` and `partner_licensed`: **0 ever**.
 
 ---
 ## 2026-12-10 (Thu), reel / bar — SKIPPED
