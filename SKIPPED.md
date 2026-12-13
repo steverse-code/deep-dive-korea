@@ -4,15 +4,69 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-11 that is **sixty-three
+verified, stop without adding a queue item"). As of 2026-12-13 that is **sixty-four
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-12-11: **no file in `content/`
+separately dead on the token below. Re-measured 2026-12-13: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-11, still zero.
+audio file at all** — re-checked 2026-12-13, still zero. Corrected 2026-12-13: of the
+**56** files in `assets/photos/`, **55** were added by `claude[bot]` and **1** by a
+human — see criterion **(r)** below, which is why that one does not clear the gate
+either.
+
+**NEW 2026-12-13 — the second Carousel day in a row has vanished silently, so the *working* format
+is now failing worse than the blocked one.** Sat **2026-12-12** (§1 row 6, Carousel) left **no
+commit, no queue entry, no content file and no entry in this ledger** — the identical signature
+12-10 recorded for Wed **2026-12-09**. The `git log` tip is still **6115f67**, the 12-11 skip. The
+last queued item of any kind is **2026-12-05**, and `IG_ACCESS_TOKEN` has gone **untested since
+12-05** because the 12-12 test the 12-11 entry scheduled never ran (last successful publish
+**2026-10-07**, **67 days**). **Ask 1 (`--max-turns`) is the only standing ask with a worsening
+receipt**, and it costs the two days a week that can still ship, while §3 costs days that are lost
+on rights anyway. Next Carousel day — and next token test — **Wed 2026-12-16**.
+
+**NEW 2026-12-13 — a national rights-*donation* archive cannot yield `partner_licensed` even in the
+hypothetical, because donation vests the rights in the state.** Every Commons finding here — (h),
+(k) — is an empirical sweep: the `Artist` field has never been an operator. Today's run asked the
+same question of a materially different institution, **공유마당** (한국저작권위원회, **1,394,736**
+works, the upstream this repo licence-checks against), and it fails *structurally*.
+`contents.do?menuNo=200092` defines 기증 as *"자신이 창작한 저작물을 … 국가에 저작권을 기증하는 것"*
+— donor must be the **creator** — and states the outcome: *"기증 저작(인접)물의 저작재산권은
+**국가에 귀속**되며…"*. So even if a cafe operator donated its own photographs, the licensor on the
+file becomes **the state**. The CCL tier is just (h) again: on the real endpoint
+(`listWrtImage.do`, `searchWrd=카페`, `wrtTy=10006`) **총 2,470건**, and of the first 24 the 저작자
+are **23 natural persons and 1 public agency, 0 operators** — with generic titles ("강원 인제 카페
+소품촬영", "따뜻한 카페") that name no venue at all. Hence criterion **(p)**: *a rights-donation
+archive converts an operator grant into a third-party grant by construction.* With (o), **every**
+Korean public-sector route — the body that *designates* a venue and the body that merely *receives*
+a donated work — is third-party to it, so all of them land on `licensed_stock` → Carousel-only.
+
+**NEW 2026-12-13 — correction: a human *has* dropped a photo into this repo, and it is unusable
+anyway. That reverses the standing ask.** 12-11 reported "every one of the 56" files in
+`assets/photos/` as `claude[bot]`; re-measured by author it is **55 bot and 1 human**. On
+**2026-08-25**, commit **392aefd** — *"content: English + photo-required pivot; first English test
+post"* — **Steve** added `assets/photos/cheongildip-en.jpg`, in the very commit that wrote the
+photo-required policy. So standing ask 3 has already been performed once, **110 days ago**, and it
+still leaves a compliant run stuck: `content/2026-08-25-cheongildip-en.json` is policy-v1 with keys
+`slug, pillar, handle, publish_at, photo, slides, caption, hashtags` — **no `asset_source`, no
+`rights_confirmed`, no `rights_note`** — and a sweep of the whole file finds **no credit, licence or
+source line anywhere**, yet the post is **`published`** (media_id 17966641104247745). Hence criterion
+**(r)**: *an in-repo photo with no rights record is unusable even though it is already in the repo
+and already published; a later run cannot assert `original` on a file whose provenance only a human
+knows.* **Ask 3 is reworded accordingly: stills plus the three rights fields, or the drop does not
+unblock anything.**
+
+**NEW 2026-12-13 — "보도자료" on a Korean operator's site usually points *inward*.** The cafe
+pillar's last untried option-2 shape was the independent operator advertising a press menu — 12-03's
+test, on a hotel group. `momos.co.kr/press` carries ~**30 items dated 2024–2026 with view counts**,
+and they are press the brand has **received** (articles, interviews), **not** material it offers:
+**no press kit, no downloadable photo, no credit requirement, no licence**, and a footer reading
+**"Copyright© 모모스커피. All rights reserved."** Hence criterion **(q)**: *establish which direction
+a 보도자료 page points before counting it as an option-2 channel.* The private-sector option-2 range
+is now three points and none is written permission — photos + **silence** (12-03, hotel), photos +
+**explicit prohibition** (12-06, cafe), **no photos at all** behind a press label (today, cafe).
 
 **NEW 2026-12-11 — the state runs a government-verified register of 721 restaurants of exactly the
 kind this account exists for, and it ships *zero* photographs. A public body that **designates** a
@@ -700,6 +754,185 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-13 (Sun), reel / cafe — SKIPPED
+
+Sixty-fourth consecutive Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped at §3 under §0 ("If rights, venue existence, or current operation cannot be
+verified, stop without adding a queue item").
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Sun 2026-12-13 19:40 KST**, `+%u` → **7** → §1 row 7: **reel /
+  cafe / Collab optional**.
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** for
+  `2026-12-13`, and **0 pending** anywhere (**42 held, 13 published**).
+- **No ramp flag** in `queue.json` or any repo note — `grep -ril ramp` outside this ledger hits
+  only the prose of PIPELINE.md §1 and CONTENT.md, as on every prior run.
+- Sunday's Collab is *optional*, so `collab_required: false` was available and **12-08's criterion
+  (l) did not bind** — `partner_handle` never became the first failure. The stop is purely §3.
+
+### Sat 2026-12-12 vanished too — the silent-Carousel-loss failure is now a *streak*, not an incident
+
+`git log` tip is still **6115f67**, the 12-11 skip. Sat **2026-12-12** was a §1 row-6 Carousel day
+and it left **no commit, no queue entry, no content file and no line in this ledger** — the same
+signature 12-10 recorded for Wed **2026-12-09**. So the last **two** Carousel days, which are the
+only days this pipeline can currently ship at all, were both lost without a diagnosis. Measured
+consequences:
+
+- The last queued item of any kind is **2026-12-05** (`aab52d5`), eight days ago; `content/` still
+  holds **55** files and `queue.json` **55** entries.
+- `IG_ACCESS_TOKEN` has therefore gone **untested since 12-05** — the 12-11 entry named Sat 12-12
+  as the next test and that test never ran. Last successful publish is still **2026-10-07**,
+  now **67 days** ago.
+- 12-10's reordering is reinforced rather than merely repeated: **ask 1 (`--max-turns`) now has two
+  consecutive receipts**, and no §3 unblock can be observed to work while the two shippable days a
+  week are disappearing silently. A Reel unblock would still be worth having, but it would land in a
+  pipeline whose *working* format is failing undiagnosed.
+
+### §2 — a subject was available; the research is not the blocker
+
+Sunday's cafe/dessert pillar. **모모스커피 / Momos Coffee** (Busan) is a workable subject with real
+English search demand — a specialty roaster whose barista won the **2019 World Barista
+Championship**. Operator-sourced trading detail, from the company's own site footer:
+**"49003 부산광역시 영도구 봉래나루로 160 (봉래동2가) 모모스커피, 1층"**, 051-512-7036, with CS hours
+10:00–17:00 (lunch 12:00–13:00, closed weekends and holidays) — *customer-service* hours, explicitly
+not store hours. The operator's own `/press` index carries items dated **2024 through 2026**, which
+is first-party evidence of current trading. What could **not** be operator-confirmed is anything a
+caption would actually need: `momos.co.kr/store` returns a navigation shell with no branch list, and
+third-party aggregators disagree among themselves — 08:00–18:00 for the Geumjeong-gu main branch
+(20 오시게로, 부곡동) versus 09:00–18:00 (last order 17:30) for Yeongdo, all undated. Per §2, **no
+hour and no price would have gone into copy**; the Yeongdo address and the WBC fact would. Also
+recorded for a future run: `https://momos.kr` **refuses the connection outright**
+(`ECONNREFUSED 222.239.248.239:443`) — the live host is `momos.co.kr`.
+
+### §3 — the stop. All three options closed, each measured this run
+
+1. **Original from the account owner — and a correction to the 12-11 entry, which overstated this.**
+   12-11 reported that `git log --diff-filter=A` attributes "**every one of the 56** files in
+   `assets/photos/`" to `claude[bot]`. Re-measured today by author rather than by count: it is
+   **55 bot and 1 human**. On **2026-08-25**, commit **392aefd**, *"content: English +
+   photo-required pivot; first English test post"*, **Steve** <steve.seil.oh@gmail.com> added
+   `assets/photos/cheongildip-en.jpg` (405,149 bytes) — in the very commit that wrote the
+   photo-required policy into PIPELINE.md and CONTENT.md. So option 1 is **not** hypothetical: the
+   owner has done exactly what standing ask 3 requests, once, **110 days ago**.
+
+   It does not help, and the reason is the useful part. `content/2026-08-25-cheongildip-en.json` is
+   policy-v1 and its top-level keys are exactly `slug, pillar, handle, publish_at, photo, slides,
+   caption, hashtags` — **no `asset_source`, no `rights_confirmed`, no `rights_note`, no
+   `policy_version`, no `format`** — and a regex sweep of the whole file finds **no photo credit,
+   licence or source line anywhere**, in the slides or the caption. The post is
+   nevertheless **`published`** (media_id 17966641104247745). Hence criterion **(r)**: *an in-repo
+   photo with no rights record is unusable even though it is already in the repo and already
+   published — a later run cannot assert `original` on a file whose provenance only a human knows.*
+   The practical consequence is a **rewording of standing ask 3**: stills alone are not enough.
+   An owner drop must arrive with the three §4 rights fields — who shot it, when, and that the
+   account holds the rights — or the compliant run that finds it still has to stop. (It is also the
+   wrong pillar: Cheongildip is a 빈대떡 shop, i.e. local food, not cafe/dessert.)
+
+   Unchanged: repo-wide `find` for `*.mp4 *.mov *.webm *.m4v *.mp3 *.wav *.m4a` returns **0**, as on
+   11-19, 12-10 and 12-11 — and per 12-07 `reel.py` could not consume footage even if it arrived.
+
+2. **Venue/creator written permission — closed on this pillar, and today's probe adds the shape
+   that *looks* like a grant channel and is pointing the other way.** 12-06 closed the clean
+   private-operator case on this very pillar (NUDAKE: its own photography, its own site, and an
+   explicit prohibition — Art. 22 ¶2 / Art. 20 ③ / Art. 20 ⑫). The shape left untried was the
+   independent Korean operator that advertises a **보도자료** menu, i.e. the thing 12-03 tested on a
+   hotel group. Tested today on Momos: `momos.co.kr/press` lists roughly **30 items dated 2024–2026
+   with dates and view counts, and they are press the brand has *received*** — articles and
+   interviews about its champions and its garden space — **not press material it offers**. There is
+   **no press kit, no downloadable photograph, no credit requirement and no licence**; the only
+   rights wording on the page is the footer, **"Copyright© 모모스커피. All rights reserved."**
+   Hence criterion **(q)**: *a Korean operator's "보도자료" is usually inbound clippings, not an
+   outbound press kit; establish which direction the page points before counting it as an option-2
+   channel.* This completes the private-sector option-2 range as three points, none of them written
+   permission: photos + **silence** (12-03, hotel), photos + **explicit prohibition** (12-06,
+   cafe), and **no photos at all** behind a press label + all-rights-reserved (today, cafe).
+
+3. **Licensed stock — forbidden here by format, and a second national archive is now closed at the
+   root rather than file by file.** §3 option 3 permits stock only on a *non-venue-specific
+   editorial Carousel*; Sunday is a Reel, so the hatch is shut on **format** regardless of framing.
+   The probe worth recording is why the *other* half can never be reached. Every Commons finding in
+   this ledger — (h), (k) — is an *empirical* sweep: the `Artist` field has never been an operator
+   (0 of 90 Korean F&B files). Today's run asked the same question of **공유마당**, the Korea
+   Copyright Commission's archive, which is a materially different institution: it is where this
+   repo's 12-05 photo was licence-checked upstream, it holds **1,394,736** works, and unlike Commons
+   it has a **기증** (rights-donation) tier alongside its CCL tier. It fails *structurally*, which
+   Commons does not:
+
+   - The **기증** tier cannot produce `partner_licensed` even in principle.
+     `gongu.copyright.or.kr/gongu/main/contents.do?menuNo=200092` defines donation as
+     *"자신이 창작한 저작물을 … 국가에 저작권을 기증하는 것"* — the donor must be the **creator** —
+     and states the outcome outright: *"기증 저작(인접)물의 저작재산권은 **국가에 귀속**되며,
+     일반국민들이 자유로이 이용할 수 있습니다."* So even in the hypothetical where a cafe operator
+     donated its own photographs, the licensor on the resulting file is **the state**, not the venue.
+     The apparatus *converts* an operator grant into a third-party grant by design.
+   - The **CCL** tier keeps the photographer as licensor, which is 12-06's (h) again. Measured on
+     the real search endpoint (`listWrtImage.do`, params `searchWrd`, `wrtTy=10006` 사진,
+     `licenseCd`): `searchWrd=카페` returns **총 2,470건**, and of the first 24 the 저작자 are
+     **23 individual natural persons** (유주영 ×8 CC BY, 채지형 ×4 CC BY, plus 기증 uploads from
+     배성철, 전은혜, 김지영, 하나영, 하석진, 안선근 ×3, 전진우, 추연만 ×2) and **1 public agency**
+     (한국저작권위원회). **Zero operators.** Worth noting separately that the titles are generic —
+     "강원 인제 카페 소품촬영", "강 앞 카페", "따뜻한 카페" — so most of this pool names **no venue
+     at all** and would fail CONTENT.md's "never presented as the actual venue" test on top of
+     everything else.
+
+   Hence criterion **(p)**: *a national rights-donation archive can never yield `partner_licensed`,
+   because donation vests the economic rights in the state — the licensor is a third party by
+   construction, whoever created the work.* This is strictly stronger than (h)/(k): Commons *could*
+   in principle have had an operator-licensor and simply never has, whereas 공유마당's 기증 tier
+   forbids the outcome. Combined with (o), the picture is now that **every** Korean public-sector
+   media route — a body that designates a venue, and a body that merely *receives* a donated work —
+   is third-party to the venue, so all of them land on `licensed_stock` → §3 option 3 →
+   **Carousel-only**. Both tiers of 공유마당 stay perfectly good for Wed/Sat Carousel stock, which
+   is what the 12-05 post used one for.
+
+### §4 — render path re-verified end to end, so the gate is still the *only* obstacle
+
+Run against `content/2026-12-05-korea-street-food-carts-en.json` into `/tmp` (nothing committed):
+
+- `python3 scripts/cardnews.py` → **7 slides**, exit **0**, every one **1080 × 1350**, no overflow.
+- `python3 scripts/reel.py` → `FileNotFoundError: [Errno 2] ... 'ffmpeg'` **before** install;
+  `sudo apt-get install -y ffmpeg` then succeeds (**8.0.1-3ubuntu2**) and the same command yields
+  `…_reel.mp4`, **1080 × 1920** (9:16), **h264 + aac**, **666 frames**, **22.20 s**, 7,164,861 bytes.
+  Audio **synthesised** because `assets/music/*.mp3` is gitignored
+  (`! local: tracks.json 에 등록됐지만 파일이 없습니다`).
+- pillow **13.0.0** present; `ffmpeg` **absent at start**, as on every run since 09-14. The 09-15
+  fix is **89 days** unapplied; an agent still cannot push to `.github/workflows/`.
+
+So on the day a compliant Reel exists, §4 will produce it. §3 is the whole of the problem.
+
+### Standing human asks, reordered by the 12-12 loss and reworded by (r)
+
+1. **Raise `--max-turns`** on `daily-content.yml`. Two consecutive Carousel days — Wed **12-09**
+   and Sat **12-12** — are now gone with no commit, no queue entry and no ledger line. This is the
+   only ask with a *worsening* receipt, and it costs the two days a week that can still ship.
+2. **Re-authorise `IG_ACCESS_TOKEN`.** Nine consecutive code-190 holds (10-10 → 12-05); last
+   successful publish **2026-10-07**, now **67 days** ago, and **untested since 12-05** because
+   12-12 never ran. Next Carousel day: **Wed 2026-12-16**.
+3. **Unblock §3 for Reels** — reworded per criterion (r): drop original stills into
+   `assets/photos/`, name them in `bg_image`, **and supply `asset_source: original`,
+   `rights_confirmed: true` and a `rights_note` saying who shot it and when** (the 2026-08-25 drop
+   shows that stills without those three fields leave a compliant run no better off); or restore a
+   stock allowance for Reels in §3 prose (per 12-07 this needs **no** code change —
+   `validate_rights()` already passes `reel` + `licensed_stock`); or move the venue-specific days to
+   Carousel and keep Reels for editorial topics. An unattended run will not make this call.
+4. **Close the gap 12-07 found**: add the format × source check to `scripts/publish.py`
+   `validate_rights()` *and* mirror it as an authoring-time preflight.
+5. **Commit the ffmpeg install step** (see §4 above).
+
+### Verified working this run
+
+- WebSearch **works** (3 queries, Korean and English).
+- WebFetch **works** on `gongu.copyright.or.kr` (4 pages, including a live keyword search with
+  constructed parameters) and on `momos.co.kr` (`/`, `/press`, `/store`). It returned an
+  **에러안내** page for a guessed 공유마당 search path (`wrtCl/list.do?...searchWord=`) — the real
+  endpoint is `listWrtImage.do` with `searchWrd` — and `https://momos.kr` **refused the connection**.
+- `scripts/cardnews.py` and `scripts/reel.py` both render cleanly (§4 above).
+- Repo re-measure: **55** files in `content/`, **15** policy-v2, **all 15** `licensed_stock` and
+  **all 15** `format: carousel`; `asset_source: original` and `partner_licensed`: **0 ever**.
+  `assets/photos/`: **56** files, **55** added by `claude[bot]` and **1** by a human (see §3.1).
 
 ---
 ## 2026-12-11 (Fri), reel / restaurant — SKIPPED
