@@ -4,18 +4,45 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-13 that is **sixty-four
+verified, stop without adding a queue item"). As of 2026-12-14 that is **sixty-five
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-12-13: **no file in `content/`
+separately dead on the token below. Re-measured 2026-12-14: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-13, still zero. Corrected 2026-12-13: of the
+audio file at all** — re-checked 2026-12-14, still zero. Corrected 2026-12-13: of the
 **56** files in `assets/photos/`, **55** were added by `claude[bot]` and **1** by a
 human — see criterion **(r)** below, which is why that one does not clear the gate
 either.
+
+**NEW 2026-12-14 — the old family-run operator *can* have a website with its own venue photos, and it
+still cannot grant anything: the copyright line names the web agency as co-holder.** 12-07's criterion
+(j), measured on 우래옥, told later runs to assume the restaurant pillar's operators publish nothing at
+all. Monday's run found the counter-example and it fails one step further in. **하동관** (1939, Myeongdong,
+third generation) runs `hadongkwan.com` with **nine of its own photographs** — the gomtang, the
+second-floor room, Seoul-style kkakdugi, the signboard, archival shots of the Susu-dong premises — and
+publishes **no terms of use, no 이용약관, no 저작권 page, no press kit, no credit requirement and no
+licence**. Its only rights wording is the footer: **"Copyright © Hadongkwan & webactually. All rights
+reserved."** That names **two** holders, the operator and the agency that built the site, so even a
+hypothetical operator "yes" would be a partial grant. Hence criterion **(s)**: *a jointly credited
+copyright line puts a second rights holder between the venue and permission; §3 option 2 then needs
+both signatures, not one.* The site's **언론보도** section is 2009–2010 inbound clippings with nothing
+newer than **2018** anywhere on it, which extends 12-13's **(q)** to the restaurant pillar. The
+private-operator range is now four points, none of them written permission: silence (12-03, hotel),
+prohibition (12-06, cafe), a press label with no photos (12-13, cafe), first-party photos +
+all-rights-reserved + joint copyright (today, restaurant). **Channel presence was never the binding
+constraint — the missing thing is a grant, not a page.**
+
+**NEW 2026-12-14 — (k) generalises from Commons to the commercial free-licence platforms.** The inverse
+of the Commons question had never been asked: instead of auditing a stock file's licence, ask whether
+any Korean F&B **operator** publishes its own photography where the licence is already machine-readable
+and already permits commercial use plus modification — an operator-run **Unsplash / Pexels / Flickr**
+account, the one shape where option 2's grant needs no correspondence. An extended search finds **no
+Korean restaurant, cafe or bar brand account on any of the three**; `unsplash.com/s/photos/korean-restaurant`
+is individual photographers and the Korean-venue hits are travellers' photographs. So those platforms are
+third-party to Korean venues exactly as Commons is, and **Reel days should stop hunting there as well**.
 
 **NEW 2026-12-13 — the second Carousel day in a row has vanished silently, so the *working* format
 is now failing worse than the blocked one.** Sat **2026-12-12** (§1 row 6, Carousel) left **no
@@ -756,6 +783,112 @@ would still save the install on every run — see the 2026-09-15 entry for why a
 agent cannot push that change. **Only the media blocker stops Reel days.**
 
 ---
+## 2026-12-14 (Mon), reel / restaurant — SKIPPED
+
+Sixty-fifth consecutive Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped at §3 under §0 ("If rights, venue existence, or current operation cannot be
+verified, stop without adding a queue item").
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Mon 2026-12-14 20:25 KST**, `+%u` → **1** → §1 row 1: **reel /
+  restaurant / Collab optional**.
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** for
+  `2026-12-14`, and **0 pending** anywhere (**42 held, 13 published**).
+- **No ramp flag** in `queue.json` or any repo note — `grep -ril ramp` outside this ledger still
+  hits only the prose of PIPELINE.md §1 and CONTENT.md.
+- Monday's Collab is *optional*, so `collab_required: false` was available and 12-08's criterion
+  **(l)** did not bind. The stop is purely §3.
+
+### §2 — the subject verified cleanly; research was not the blocker
+
+**하동관 / Hadongkwan**, Myeongdong — a 1939 gomtang house, third generation, with real English
+search demand (*"Hadongkwan gomtang Myeongdong"*).
+
+- Michelin Guide listing: **12 Myeongdong 9-gil, Jung-gu, Seoul 04538**, +82 2-776-5656,
+  **07:00–16:00 Mon–Sat, closed Sunday**, ₩ band, established **1939**, books managed by the
+  restaurant itself, and **not** marked temporarily or permanently closed. (No distinction label
+  is shown on the page, so none would have been claimed in copy.)
+- The operator's own site, `hadongkwan.com`, carries the same Myeongdong address, a business
+  registration number and branch phone numbers — first-party corroboration of the address.
+- Current trading: a **July 2026** article describes the restaurant as third-generation since 1939
+  and tells readers to arrive before 16:00.
+- Per §2, **no hour and no price would have gone into copy**: hours conflict across sources
+  (Michelin 07:00–16:00 / closed Sun versus an undated blog's 07:30–19:30 with a 14:00–16:00 break
+  and a Monday closure) and every price found is undated and inconsistent (₩18,000 in an old
+  article, ₩15,000 소머리곰탕 on an undated blog). The address, the 1939 founding and the
+  third-generation fact would have carried the post.
+
+### §3 — the stop. All three options closed, each measured this run
+
+1. **Original from the account owner — nothing new has arrived.** The newest file in
+   `assets/photos/` is still `2026-12-05-korea-street-food-carts-en.jpg`, added by `claude[bot]`;
+   the directory holds **56** photos, and the last **human** commit of any kind to this repo is
+   **2026-09-14** — none of that day's commits added an image. Repo-wide sweep for
+   `*.mp4 *.mov *.webm *.m4v *.mp3 *.wav *.m4a` returns **0** again, as on 11-19 and every run
+   since. 12-13's criterion **(r)** therefore stands unchanged, and its reworded **ask 3** —
+   stills **plus** the three §4 rights fields — is still unperformed.
+
+2. **Venue/creator written permission — today supplies the shape (j) assumed does not exist, and it
+   fails anyway, for a different reason.** 12-07's criterion (j), measured on 우래옥, said that on
+   the restaurant pillar the old family-run operator should be assumed to have **no publishing
+   channel at all**. 하동관 is the counter-example: a 1939 institution with **its own website**
+   carrying **its own venue photography** — nine photographs of the gomtang, the second-floor
+   dining room, Seoul-style kkakdugi, the barley tea and the signboard, plus archival images of the
+   old Susu-dong premises. The channel exists and it publishes exactly the right pictures. What it
+   does not publish is a **grant**: no terms of use, no 이용약관, no 저작권 policy page, no press
+   kit, no credit requirement, no licence of any kind. The only rights wording anywhere on the site
+   is the footer — **"Copyright © Hadongkwan & webactually. All rights reserved."**
+
+   Two findings come off that one line. First, the site's **언론보도** section is inbound clippings
+   dated **2009–2010** (a brand-marketing magazine feature, an EBS cooking segment, a JoongAng Ilbo
+   piece), and the newest post anywhere on the site is dated **2018** — so 12-13's criterion **(q)**
+   ("establish which direction a 보도자료 page points") now holds on the **restaurant** pillar too,
+   and on a site that is first-party but stale. Second, and new: the copyright line names **two**
+   holders — the operator **and the web agency that built the site** (`webactually`). Hence
+   criterion **(s)**: *where an operator's site credits copyright jointly with its web agency or
+   photographer, an operator-side "yes" is not by itself a complete grant — a second rights holder
+   sits between the venue and permission, and §3 option 2 requires written permission from both.*
+
+   Taken with (j), the corrected reading of the private-operator route is that **channel presence
+   was never the binding constraint**. The option-2 range now holds four measured points and not
+   one of them is written permission: photos + **silence** (12-03, hotel), photos + **explicit
+   prohibition** (12-06, cafe), a **press label with no photos** (12-13, cafe), and **first-party
+   venue photos + all-rights-reserved + joint copyright** (today, restaurant).
+
+3. **Licensed stock — forbidden here by format, and the one route where an operator grant would
+   arrive pre-written has no Korean operator in it.** §3 option 3 permits stock only on a
+   *non-venue-specific editorial Carousel*; today is row 1, a **Reel**, so option 3 is closed by
+   format before any licence is read. One sweep was still worth running, because it inverts (h)/(k)
+   and no entry had tested it: not *"is this stock file well licensed"* but **"does any Korean F&B
+   operator publish its own photography on a platform whose licence is machine-readable and permits
+   commercial use plus modification?"** — an operator-run Unsplash, Pexels or Flickr account, the
+   one shape in which option 2's grant would need no correspondence at all. An extended search
+   finds **no Korean restaurant, cafe or bar brand account on any of them**:
+   `unsplash.com/s/photos/korean-restaurant` is individual photographers, and the Korean-venue
+   results are travellers' and hobbyists' photographs. So the commercial free-licence platforms are
+   third-party to Korean F&B venues in exactly the way Commons is — **(k) generalises from Commons
+   to the free-licence stock platforms**, and Reel days should stop hunting there too.
+
+### §4 chain re-measured, so the first compliant Reel is not also the renderer's first test
+
+Not required for a skip, but cheap: python **3.12.16** + **Pillow 13.0.0**, and
+`python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json /tmp/renderchk`
+renders **7/7 slides clean** (175–285 KB each) into a temp directory outside the repo. `reel.py` on
+the same spec still dies at **`FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'`** —
+ffmpeg is absent from the runner **90 days** after the 09-15 fix was written down (grant
+`workflows: write`, or hand-commit an ffmpeg step into `daily-content.yml`; an agent cannot push to
+`.github/workflows/`). Per 12-08 the full chain completes the moment ffmpeg is installed.
+
+### Publishing state
+
+The last queued item of any kind is still **2026-12-05** (`aab52d5`), nine days ago, so
+`IG_ACCESS_TOKEN` has now been **untested for 9 days** and the last successful publish is
+**2026-10-07** — **68 days**. The next Carousel day, and the next possible token test, is
+**Wed 2026-12-16**; the two Carousel days before it (12-09 and 12-12) both vanished without a
+commit, a queue entry or a ledger line, so **ask 1 (`--max-turns`) keeps the priority 12-10 gave
+it**.
+
 ## 2026-12-13 (Sun), reel / cafe — SKIPPED
 
 Sixty-fourth consecutive Reel-day skip. No content JSON, no rendered output, no change to
