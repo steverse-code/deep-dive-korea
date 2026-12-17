@@ -4,18 +4,76 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-14 that is **sixty-five
+verified, stop without adding a queue item"). As of 2026-12-17 that is **sixty-six
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-12-14: **no file in `content/`
+separately dead on the token below. Re-measured 2026-12-17: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-14, still zero. Corrected 2026-12-13: of the
+audio file at all** — re-checked 2026-12-17, still zero. Corrected 2026-12-13: of the
 **56** files in `assets/photos/`, **55** were added by `claude[bot]` and **1** by a
 human — see criterion **(r)** below, which is why that one does not clear the gate
 either.
+
+**NEW 2026-12-17 — the first *in-document receipt* that a 공공누리 badge covers work the badging
+body did not create. 12-11 inferred this from a scope line; today it is provable from the file, on a
+badge that carries no scope line at all.** Thursday's bar pillar re-opened the one route that has
+ever produced an acceptable licence — the public body that **operates** the venue (criterion (o)) —
+on MAFRA's own release for **전통주갤러리 두타몰점**, board `792`, article **578421**, *"동대문 핫플
+속으로 들어간 전통주...MZ세대 만나다."* (보도자료 7.10. 조간). The page carries a **typed KOGL Type 1
+badge** linking `licenseType1.do`: *"농림축산식품부이(가) 창작한 … 저작물은 「공공누리」 출처표시 조건에
+따라 이용할 수 있습니다"* — attribution only, commercial use and derivatives permitted, **no
+"텍스트에 한하여", no third-party-copyright exclusion, no scope line of any kind.** The release ships
+**no image attachment**; its media sits inside the .pdf/.hwpx/.hwp documents. Extracting the **12 MB
+HWPX** (a zip; 13 embedded images) finds, next to the venue photographs, **a 2000 × 2000
+white-background studio product shot of a commercial brand's bottle** — 가무치 / *jari*, a
+retail soju — and **a 2481 × 3508 CMYK designed opening poster**. Neither is ministry work.
+Hence criterion **(t)**: *a 공공누리 badge on a press release is a **posting-level** label on a
+compilation; it cannot be relied on for any individual embedded image whose authorship the page does
+not separately state.* The sting is the inversion: **a badge with no exclusions is weaker evidence
+than a badge with one**, because the one with a scope line at least tells you where the boundary
+runs. Every policy-v2 photo in this repo was licence-checked at the *file* level, so nothing here is
+compromised — but it closes the route 11-26 called the narrowest remaining unblocking option.
+
+**NEW 2026-12-17 — 11-26's work-scope failure is *fixed* and the candidate dies one step later, on
+resolution. On the public-operator route the licence and the pixels move in opposite directions.**
+11-26 found a 공공누리 제1유형, **7360 × 4912** interior photograph of 전통주갤러리 that was unusable
+only because it showed the 2015 Insa-dong premises the gallery had left. The **2호점** release fixes
+exactly that: it carries photographs of the **current** premises — a Doota Mall exterior, and an
+interior frame in which the **"The Sool Gallery" signage, the liquor shelving and the tasting
+fridges are plainly legible**. Both are **640 × 480**, and the **HWPX original** — the 12 MB source
+document, not the 1.3 MB PDF rendering of it — carries them at the **same 640 × 480**, so that is
+the ministry's publication resolution and not a downsampling artefact. Against a 1080 × 1350 slide
+and a 1080 × 1920 Reel that is a 2.25×–4× upscale; the smallest photo this repo has ever shipped is
+**1600 × 1065**, and 11-29 rejected a government photo set at **996 × 747** on this same ground.
+Hence criterion **(u)**: *on the public-operator route, expect resolution to fail before authorship
+does — a ministry publishes venue photographs as **document illustrations at document resolution**,
+so the better the licence, the smaller the file.* Two measured points (996 × 747, 640 × 480) is a
+pattern, not yet a law, but it should set expectations before a run spends itself here again.
+
+**NEW 2026-12-17 — the operator's own consumer portal is WAF-blocked to this runner, so the one
+channel that might carry aT's gallery photography at web resolution cannot be read at all.**
+`thesool.com` — the 우리술 portal **aT itself runs**, and the operator of record for both Sool
+Gallery branches — returns **HTTP 400, body `<H1>Request Blocked</H1>`** on the root, on
+`/front/main/M000000001/index.do`, on the gallery content page `/front/contents/M000000074/view.do`
+and on the `www` host, to WebFetch **and** to curl with a browser UA and `Accept-Language: ko-KR`.
+This is the first time **criterion (f)** (retrievability) fails on the *operator's own* site:
+12-01's (f) was a state CDN and 12-06's (i) was a private site that answered **200** while its terms
+forbade the fetch. Here there is nothing to read in either direction — neither licence nor media.
+
+**NEW 2026-12-17 — a second silent Reel-day miss, and the third consecutive Carousel day to vanish.
+The token test 12-13 scheduled for 12-16 did not happen.** Tue **2026-12-15** (§1 row 2, reel/local)
+and Wed **2026-12-16** (§1 row 3, carousel/cafe) each left **no commit, no queue entry, no content
+file and no line in this ledger**; the `git log` tip on arrival was still **41c7ffb**, the 12-14
+skip. 12-16 is precisely the day the 12-13 entry nominated as the next `IG_ACCESS_TOKEN` test, so
+**three consecutive Carousel days — 12-09, 12-12, 12-16 — have now been lost silently**, the token
+is **untested since 2026-12-05 (12 days)** and the last successful publish is **2026-10-07 — 71
+days**. Cause is **not diagnosable from inside the repo**: a silent miss leaves no trace an agent
+can read, and this agent cannot read the Actions log. **Ask 1 (`--max-turns`) is unchanged in
+priority and worse in receipt** — §3 costs days that are lost on rights anyway; this costs the two
+days a week that can still ship.
 
 **NEW 2026-12-14 — the old family-run operator *can* have a website with its own venue photos, and it
 still cannot grant anything: the copyright line names the web agency as co-holder.** 12-07's criterion
@@ -783,6 +841,109 @@ would still save the install on every run — see the 2026-09-15 entry for why a
 agent cannot push that change. **Only the media blocker stops Reel days.**
 
 ---
+## 2026-12-17 (Thu), reel / bar — SKIPPED
+
+Sixty-sixth consecutive Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped at §3 under §0 ("If rights, venue existence, or current operation cannot be
+verified, stop without adding a queue item").
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Thu 2026-12-17 12:48 KST**, `+%u` → **4** → §1 row 4: **reel / bar /
+  Collab optional**.
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** dated
+  `2026-12-17`, and **0 pending** anywhere (**42 held, 13 published**).
+- **No ramp flag** in `queue.json` or any repo note — `grep -rn ramp` outside this ledger still
+  hits only the prose of PIPELINE.md §1 and CONTENT.md.
+- Thursday's Collab is *optional*, so `collab_required: false` was available and 12-08's criterion
+  **(l)** did not bind. The stop is purely §3.
+
+### §2 — subject researched; verified on identity and founding, **not** on current operation
+
+**전통주갤러리 두타몰점 / The Sool Gallery, Doota Mall** — new for this pillar. Prior bar subjects are
+Zest, Ahn Makgeolli, Bar Cham, MMS, Charles H., Alice Cheongdam, Soko Hannam, Le Chamber, Gong Gan
+and 전통주갤러리 1호점 (11-26), so there is no dedup conflict. As-of date **2026-12-17**.
+
+**Verified from the operator's own release (MAFRA board `792`, article `578421`, 보도자료 7.10. 조간):**
+
+- Operated by **농림축산식품부 + 한국농수산식품유통공사 (aT)** — the same public operator that makes
+  this an option-2 candidate under criterion **(o)** at all.
+- **2호점**, **B2 of Doota Mall, Dongdaemun, Seoul**, opposite the DDP; **1호점** remains on the 1st
+  floor of 한식문화공간 이음, **18 Bukchon-ro, Jongno-gu**.
+- Opening ceremony **2026-07-10, 14:00** — stated in the release text and printed on the release's
+  own opening poster (*"두타몰점 정식 오픈 / 2026. 7. 10.(금) 14시"*).
+- Programme: free tasting of traditional liquors, a **traditional-liquor cocktail** programme aimed
+  at younger drinkers, and pop-ups rotating breweries from around the country. The ministry puts
+  Doota Mall at ~**14,000 visitors a day** with a high share of foreign visitors.
+- Corroborated independently by Newsis (2026-07-09) and The Korea Times (2026-07-09).
+
+**Not verified, and this matters for a future run:** §2 requires **current** operation from an
+official listing, booking service or recent source, and that could **not** be established today. The
+newest first-party evidence is the **July 2026** opening; the operator's own portal `thesool.com` is
+unreachable from this runner (see the preamble). **Hours, prices and the reservation route are
+likewise unconfirmed and must not appear in copy.** So even had the media cleared, §0's
+operation test would have needed one more source. Useful English search phrase for travellers:
+*"Sool Gallery Doota Mall Dongdaemun traditional Korean liquor tasting"*.
+
+### §3 — the stop. All three options closed, each measured this run
+
+1. **Original from the account owner — nothing new has arrived.** The newest file in
+   `assets/photos/` is still `2026-12-05-korea-street-food-carts-en.jpg` (`aab52d5`, `claude[bot]`);
+   the directory holds **56** photos, **55** by `claude[bot]` and **1** by a human (12-13's
+   criterion **(r)** file, still carrying no rights record). Repo-wide sweep for
+   `*.mp4 *.mov *.webm *.m4v *.mp3 *.wav *.m4a` returns **0** again — still no video or audio file
+   of any kind in this repo. 12-13's reworded **ask 3** — stills **plus** the three §4 rights
+   fields — is still unperformed.
+
+2. **Venue/creator written permission — the best-licensed candidate this ledger has seen since
+   11-26, and it fails twice over.** The public body **operates** the venue, so criterion (o) is
+   satisfied and this is a genuine option-2 shape, not a third-party one. The release even fixes
+   11-26's work-scope failure: its photographs are of the **current** premises, not a building the
+   gallery has left. It still fails, on two counts measured from the files themselves and written
+   up as criteria **(t)** and **(u)** in the preamble:
+
+   - **Authorship inside the badge cannot be established.** The Type 1 badge carries no scope line
+     and no third-party exclusion, yet the same badged document embeds a commercial brand's
+     2000 × 2000 studio bottle shot and a designed opening poster. The badge therefore demonstrably
+     over-claims **within this very document**, and nothing on the page attributes the interior
+     photograph specifically. Under §0 that is "rights cannot be verified" — `rights_confirmed:
+     true` would be an assertion this run cannot support.
+   - **Resolution.** The usable venue frame is **640 × 480** in the HWPX original, against a
+     1080 × 1350 slide and a 1080 × 1920 Reel.
+
+   Either one alone closes the day; together they close the route.
+
+3. **Licensed stock — forbidden here by format.** §3 option 3 permits stock only on a
+   *non-venue-specific editorial Carousel*; today is row 4, a **Reel**, so option 3 is closed by
+   format before any licence is read. Per 12-06's (h) and 12-08's (k) no Commons or free-licence
+   stock hunt was run: for Korean F&B the licensor is never the operator, so it cannot produce
+   `partner_licensed` and could at best land on `licensed_stock` → Carousel-only. Census unchanged:
+   of **55** files in `content/`, **15** are `policy_version: 2`, **all 15** are
+   `("carousel", "licensed_stock")`, and **zero** have ever carried `original` or
+   `partner_licensed`. The §3 gate has still never been cleared.
+
+### §4 chain re-measured
+
+Not required for a skip, but the prompt asks for it: Pillow **13.0.0**, and
+`python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json /tmp/rendertest`
+renders **7/7 slides clean**, every one **1080 × 1350**, 175–285 KB, exit 0, into a temp directory
+outside the repo (nothing committed). Per the 2026-09-14 warning that renders must be *looked at*
+and not merely exit-code checked, slide 01 was opened and inspected: photo-backed cover, English
+copy, headline and subline inside their boxes, no overflow and no collision. `reel.py` on the same
+spec still dies at **`FileNotFoundError: … 'ffmpeg'`** — ffmpeg is absent from the runner **93 days**
+after the 09-15 fix was written down (grant `workflows: write`, or hand-commit an ffmpeg step into
+`daily-content.yml`; an agent cannot push to `.github/workflows/`). Per 12-08 the full chain
+completes the moment ffmpeg is installed.
+
+### Publishing state
+
+The last queued item of any kind is still **2026-12-05** (`aab52d5`), so `IG_ACCESS_TOKEN` has been
+**untested for 12 days** and the last successful publish is **2026-10-07** — **71 days**. Tue
+**12-15** and Wed **12-16** both vanished without a commit, a queue entry or a ledger line, making
+**three consecutive Carousel days** lost silently (12-09, 12-12, 12-16) and cancelling the token
+test the 12-13 entry had scheduled for 12-16. The next Carousel day, and the next possible token
+test, is **Sat 2026-12-19**.
+
 ## 2026-12-14 (Mon), reel / restaurant — SKIPPED
 
 Sixty-fifth consecutive Reel-day skip. No content JSON, no rendered output, no change to
