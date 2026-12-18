@@ -4,18 +4,56 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-17 that is **sixty-six
+verified, stop without adding a queue item"). As of 2026-12-18 that is **sixty-seven
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured 2026-12-17: **no file in `content/`
+separately dead on the token below. Re-measured again 2026-12-18: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-17, still zero. Corrected 2026-12-13: of the
+audio file at all** — re-checked 2026-12-18, still zero. Corrected 2026-12-13: of the
 **56** files in `assets/photos/`, **55** were added by `claude[bot]` and **1** by a
 human — see criterion **(r)** below, which is why that one does not clear the gate
 either.
+
+**NEW 2026-12-18 — the private-operator route measured with every confound stripped away: a maintained
+first-party site, the operator's own commissioned venue photography at **2048 × 1365**, freely
+fetchable, a **single** rights holder — and it fails anyway, on the grant alone.** Friday's restaurant
+pillar tested the one option-2 shape the ledger had never isolated: a heritage Korean restaurant whose
+operator is a **corporate group with a real PR function**, not a family shop (12-07, 12-14) and not a
+foreign hotel chain (12-03). **삼원가든 / Samwon Garden** (1976; Apgujeong main branch 1981) is run by
+**㈜다인힐 / Dinehill Co., Ltd**, which operates 14 restaurants across 5 brands and runs
+`dinehill.co.kr` — a live, maintained WordPress site (contact-form locale revision **2025-12-01**,
+December 2026 promotions on the front page). Every criterion this ledger has built to date **passes**:
+
+| criterion | measured today |
+|---|---|
+| (j) does a channel exist | **yes** — first-party corporate site, plus `samwongarden.com` 302ing into it |
+| (m) is the only channel Instagram | **no** — a website the operator controls |
+| (q) which way does "press" point | **n/a** — there is no press page at all (see below) |
+| (s) joint copyright | **no** — the footer names **one** holder: `Copyright © DINEHILL. All rights reserved.` |
+| (f)/(i) retrievable, and permitted | **yes** — images HTTP **200** off the origin with no credentials, and `robots.txt` disallows only `/wp-admin/` |
+| (u) resolution | **passes** — `0722_sgdinehill_0158-fin_2mb_수정-1-2048x1365.jpg` measures **2048 × 1365** and `samwon-hero-1.jpg` **1920 × 1158**, both above the 1600 px floor and the first option-2 candidate ever to clear it |
+| §0 venue existence / current operation | **passes** — see the entry below; the official Gangnam listing was updated **today** |
+
+It dies on the one thing left: **there is no grant, and no mechanism that could carry one.** The
+site's `sitemap_index.xml` enumerates **19 pages** and contains **no 이용약관, no 저작권 page, no terms
+of use, no press or media page and no 보도자료 board**; a grep for
+`이용약관|저작권|copyright|terms of use|licen[cs]e|무단|press|보도자료|media kit` over five separate
+pages returns **exactly one hit each**, and it is the same footer line every time. The `/notice` board
+— the only board on the site — is ~40 statutory **수입 쇠고기 이력번호 표시** disclosures plus
+reservation and branch-closure notices, i.e. food-labelling compliance, not press material. Hence
+criterion **(v)**: *on the private-operator route the binding constraint is the **grant**, and nothing
+else. Remove every other confound — maintained channel, own commissioned photography, usable
+resolution, permitted retrieval, a single rights holder, a published corporate email — and §3 option 2
+still fails, because "All rights reserved" with no terms page is a **reservation**, not a silence that
+can be read favourably. No improvement in venue selection can clear option 2; only correspondence can,
+and correspondence needs a human.* This is the practical end of the search for a better-positioned
+operator: five private operators have now been measured across three pillars (hotel 12-03, cafe 12-06,
+cafe 12-13, restaurant 12-14, restaurant 12-18) and the failure has moved steadily *later* in the
+chain without ever changing its nature. **Future Reel days should stop spending themselves on operator
+selection.**
 
 **NEW 2026-12-17 — the first *in-document receipt* that a 공공누리 badge covers work the badging
 body did not create. 12-11 inferred this from a scope line; today it is provable from the file, on a
@@ -839,6 +877,141 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-18 (Fri), reel / restaurant — SKIPPED
+
+Sixty-seventh consecutive Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped at §3 under §0 ("If rights, venue existence, or current operation cannot be
+verified, stop without adding a queue item"). Unlike most entries here, **§2 passed cleanly and so did
+every media criterion except the grant** — see criterion **(v)** in the preamble.
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Fri 2026-12-18 12:02 KST**, `+%u` → **5** → §1 row 5: **reel / restaurant /
+  Collab candidate**. The task prompt independently specified `reel`; the two agree. (Runner clock is
+  UTC: 2026-12-18 03:02.)
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** dated
+  `2026-12-18`, and **0 pending** anywhere (**42 held, 13 published**) — unchanged since 12-05.
+- **No ramp flag** in `queue.json` or any repo note; `grep -rn ramp` outside this ledger still hits
+  only the prose of PIPELINE.md §1 and CONTENT.md.
+- Friday's Collab is a **candidate**, not required, so 12-08's criterion **(l)** was resolved the way
+  it permits: `collab_required: false` was available and no `partner_handle` had to be resolved first.
+  The stop is purely §3.
+- **12-17 did run** (tip on arrival was `5d0c739`, the 12-17 skip), so today is not following a silent
+  miss. The last **three** silent misses remain 12-09, 12-12 and 12-16, all Carousel days.
+
+### §2 — subject researched and verified; research was not the blocker
+
+**삼원가든 / Samwon Garden (본점, main branch)** — new for this pillar. Prior restaurant subjects are
+Onjium (×2), Mingles, Naeho Naengmyeon, Gugil Ttarogukbap, Gogung Jeonju, Geuyetnal Chodang, Samdae
+Gwangyang, Gosari Express, Imun Seolnongtang, Sosuheon, Hankook Jib, Dongnae Halmae Pajeon, Giwakang,
+Yong Fu Jeju, Balwoo Gongyang, Cheongildip, Yonggeumok and Le Dorer (×2), plus the researched-then-
+skipped 우래옥 (12-07), 하동관 (12-14), 행복한집밥 (11-30), 동무밥상 (12-04), 삼청각 (11-30) and
+신촌기사식당 (12-11). No dedup conflict. As-of date **2026-12-18**.
+
+**Verified, two independent sources agreeing on the identifying facts:**
+
+- **Official Gangnam district tourism listing** (official, `visitgangnam.net/en/places/samwon-garden`):
+  name *Samwon Garden*, address **"835 Eonju-ro, Gangnam-gu, Seoul"**, phone **02-548-3030**, nearest
+  stations **Apgujeong (Line 3)** and **Apgujeong Rodeo (Suin-Bundang Line)**, signature **marinated
+  galbi**, opened **1976**, renovated and reopened **June 2022**, reservations recommended, **no
+  closure notice of any kind**. The page carries **"Last updated: 2026.12.18"** — i.e. an official
+  listing refreshed *today*, which is the strongest current-operation evidence this ledger has
+  recorded for any subject.
+- **The operator's own site** (`dinehill.co.kr/samwon-garden/overview/`): the same address
+  **서울 강남구 언주로 835** and the same phone, plus first-party detail no third party carries —
+  capacity (1F **158** seats with 7 private rooms, 2F **120** seats with 12 private rooms, 3F banquet
+  hall to **~230**, room charge ₩30,000), parking (valet ₩4,000 / 2 hours free in-building), the
+  reservation line's own hours (**10:00–20:00 Mon–Sun**), and a dated history: 삼원정 **1976**,
+  삼원회관 **1979**, 압구정 본점 **1981**, incorporation **1987**, 대치동 branch **1994**,
+  삼호물산 acquired **2002**, ㈜다인힐 founded **2007**, main-branch renewal **2022**. Corporate
+  footer: 서울특별시 강남구 언주로 165길 7-20, 대표이사 **박영식**, `info@dinehill.co.kr`.
+
+**Per §2, what would *not* have gone into copy:**
+
+- **Hours.** They conflict three ways: the operator says weekday lunch **11:30–14:30** (LO 14:00) and
+  dinner **17:30–21:30** (LO 20:45), weekend/holiday lunch **11:00–14:30** and dinner **17:00–21:00**;
+  the official Gangnam listing says **Mon–Sat 11:30–22:00 / Sun and holidays 11:30–21:00 with a
+  15:00–17:00 break** — and its own FAQ block disagrees with its hours line; aggregators give a fourth
+  version. The honest copy is "two services, lunch and dinner, with an afternoon break — check before
+  you go".
+- **Prices.** No official or first-party source gives one. The only figure found is ₩70,000/100g 생갈비
+  on an undated blog.
+- **The Michelin claim.** The operator's page states *"삼원가든(SAMWON GARDEN)은 미쉐린 가이드 서울
+  2026이 선정/추천한 레스토랑입니다"*, but `guide.michelin.com` returns **HTTP 202 with a zero-byte
+  body** to curl with a browser UA and an **empty document** to WebFetch on all of `/kr/ko/`, `/kr/en/`
+  and `/ie/en/`, so the claim is **operator self-report only** and was not independently confirmed.
+  (Recorded for the next run: Michelin was readable on 12-14 and is not readable today.)
+- **The founding year is ambiguous in the operator's own two languages.** The Korean history page
+  dates 삼원정 to 1976 and the 압구정 삼원가든 main branch to **1981**; the English global page says
+  *"Established in 1976"* and dates Dinehill to **2004**, while the Korean page dates it to **2007**.
+  Copy would have said "trading in Apgujeong since 1981, from a 1976 predecessor".
+- **Verified and usable:** address, phone, stations, the 2022 renewal, marinated galbi as the
+  signature, the banquet-hall capacity, and the overseas expansion the operator states itself
+  (Jakarta 2013, Hanoi 2023, New York **2027 TBA**).
+- Useful English search phrase for travelers: **"Samwon Garden Apgujeong galbi Seoul"**. Nothing above
+  was written as if the account visited.
+
+One by-product worth keeping for a future **Carousel**: the operator's `/notice` board is ~40
+statutory **수입 쇠고기 이력번호 표시** postings, one per branch per period. Korea's beef traceability
+disclosure regime is exactly the kind of verifiable, non-venue-specific editorial subject §3 option 3
+permits on a Wed/Sat Carousel, and the raw material is first-party and dated.
+
+### §3 — the stop. All three options re-measured this run
+
+1. **Option 1 (owner original) — still absent, re-measured from the tree, not inherited.**
+   `assets/photos/` holds **56** files; the newest is `2026-12-05-korea-street-food-carts-en.jpg`,
+   added by `claude[bot]`. A repo-wide sweep for `*.mp4 *.mov *.webm *.m4v *.mp3 *.wav *.m4a` returns
+   **0**, as on 11-19 and every run since. The last **human** commit of any kind is **2026-09-14**
+   (`steverse-code`, `42a72aa`) — **95 days** ago — and it added no image. Re-measured across
+   `content/`: **15 of 55** files are policy-v2 and **all 15** are `asset_source: licensed_stock`,
+   **all 15** `format: carousel`; `original` and `partner_licensed` have **still never been written
+   once**. 12-13's criterion **(r)** stands, and its reworded **ask 3** — stills **plus** the three §4
+   rights fields — is still unperformed.
+
+2. **Option 2 (venue/creator written permission) — the whole of today's work, and the finding is that
+   this route cannot be fixed by choosing a better venue.** Full measurement is in the preamble under
+   criterion **(v)**. In short: Dinehill publishes its own professional photography of Samwon Garden at
+   **2048 × 1365** and **1920 × 1158**, reachable at HTTP **200** from the origin with no credentials
+   and permitted by `robots.txt`; the footer names **one** rights holder, so 12-14's criterion (s) does
+   not bind; and the 19-page sitemap contains **no terms page, no 저작권 page, no press kit and no
+   보도자료 board**, so the only rights statement anywhere on the site is
+   **"Copyright © DINEHILL. All rights reserved."** That is a reservation. Using those files would be
+   scraping an operator's site, which is the same wrong §3 forbids for social photos, one host over.
+
+3. **Option 3 (licensed stock) — unavailable by format, not by licence.** §3 option 3 is limited to a
+   *non-venue-specific editorial Carousel*. Today is a **Reel** about a **named venue**, so stock is
+   barred twice: by format and by the "do not use a mood photo as if it depicts the named place" rule.
+   12-03's in-repo receipt — `bar-cham-en.jpg` and `le-chamber-en.jpg` are byte-identical
+   (`f3fcbf5ce461f60e82063450a8b86a58`) and one of them is **published** — remains the standing
+   argument against relaxing this for Reels.
+
+### §4 — render chain re-measured this run
+
+Verified rather than assumed, against an existing content file into a scratch directory (no post was
+fabricated to test the renderer):
+
+- `python3 -c "import PIL"` → **pillow 13.0.0**.
+- `python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json /tmp/rendercheck` →
+  **7 slides, exit 0, no warnings**, each measured **1080 × 1350**. The Carousel render path is sound.
+- **`ffmpeg` is ABSENT from the runner** (`which ffmpeg` → nothing), so `scripts/reel.py` could not
+  have produced the 1080 × 1920 MP4 without an install first. This is unchanged since 11-15:
+  `.github/workflows/daily-content.yml:50` is still only `pillow 설치` / `pip install --quiet pillow`,
+  with no ffmpeg step. 11-30 verified that `apt-get install -y ffmpeg` succeeds at runtime and that
+  `reel.py` then yields a valid 1080 × 1920 / 30 fps / 22.2 s file, so this is a per-run setup cost,
+  not a blocker — but it is still a committed one-liner away.
+- `--max-turns 60` at `daily-content.yml:80` is **still unraised** (standing **ask 1**).
+
+### Publishing state
+
+Unchanged and not touched by this run. `IG_ACCESS_TOKEN` is **untested since 2026-12-05 (13 days)** —
+the 12-16 test that the 12-13 entry nominated never happened, because 12-16 was the third silent
+Carousel miss. The last successful publish is still **2026-10-07** (`2026-10-07-seoul-cafe-churn-en`),
+**72 days** ago, and the standing fault on every held item since is OAuthException **code 190** ("the
+session has been invalidated because the user changed their password"), which only a human
+re-authorisation can clear. Next scheduled Carousel day, and therefore the next possible token test, is
+**Sat 2026-12-19**.
 
 ---
 ## 2026-12-17 (Thu), reel / bar — SKIPPED
