@@ -4,18 +4,87 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-18 that is **sixty-seven
+verified, stop without adding a queue item"). As of 2026-12-20 that is **sixty-eight
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured again 2026-12-18: **no file in `content/`
+separately dead on the token below. Re-measured again 2026-12-20: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-18, still zero. Corrected 2026-12-13: of the
+audio file at all** — re-checked 2026-12-20, still zero. Corrected 2026-12-13: of the
 **56** files in `assets/photos/`, **55** were added by `claude[bot]` and **1** by a
 human — see criterion **(r)** below, which is why that one does not clear the gate
 either.
+
+**NEW 2026-12-20 — the first channel built *for the express purpose* of moving an operator's media to
+third parties, and the grant it transmits is a **text** licence. Freely fetchable, 1633 × 2112,
+operator-supplied, intended for republication — and still not option 2.** Every option-2 test to date
+has read a licence off a channel the operator built for its *own* audience: a corporate press room
+(12-03), its own site (12-06, 12-14, 12-18), a government release (11-26, 11-29, 12-17). Sunday's
+cafe/dessert pillar tested the shape nobody had: the **press-distribution intermediary**, whose entire
+business is handing operator-supplied text *and photographs* to parties the operator will never meet.
+In Korea that is **코리아뉴스와이어 / Korea Newswire** (`newswire.co.kr`), and the dessert pillar is
+well represented on it — e.g. `newsRead.php?no=1044626`, a **투썸플레이스** release (2026-10-14) whose
+press photo sits at `file.newswire.co.kr` and measures **1633 × 2112**, HTTP **200** off the origin
+with no credentials, `robots.txt` disallowing only `/rss /login /member /company` on the site and
+`/admin/` on the file host. Criteria **(f)**, **(i)** and **(u)** all pass at once — the first
+candidate in this ledger for which that is true. It dies on scope. The live **8차 개정, 시행
+2026년 3월 18일** 이용약관 제4조 grants *"합법적인 보도 목적을 위해 … **보도자료 전문**을 게재할 수
+있는 **제한적인 재배포 권한**"* on two conditions — *"보도자료 전문 전체를 수정하지 않고 있는 그대로
+게재"* and a link back to the original page — then adds *"**사전 동의 없이 상업적인 목적으로 사용할 수
+없습니다**"* and a clause letting the company demand deletion or modification which the user must obey
+*"24 시간 이내"*. Three separate kills: an @-handle posting to its own audience is commercial use; a
+Reel card is not the 전문 reproduced 수정하지 않고; and a permission revocable on 24 hours' notice is
+not a licence. The sharpest part is what is **absent**: 사진·동영상 appear in the live terms **exactly
+once**, in 제2조's definition of the *submitter's* 자료, and **제4조 contains no image clause at all** —
+the 6차 (2015) wording that reportedly let photos be reused with a `(서울=뉴스와이어)` credit is **not
+in the current text**. Meanwhile 제3조 ⑨ gives the platform *"제3자에게 제공, 판매, 배포하거나 출판할
+수 있는 권리"* over submitted 자료, so the operator's grant flows **into** the intermediary, which is
+12-14's criterion (s) with a corporation in the middle. Hence criterion **(w)**: *an intermediary
+cannot manufacture the grant option 2 needs. A distribution platform transmits a **text-republication**
+right for **news** purposes, expressly non-commercial without consent and revocable on demand; the
+photographs ride along as attachments to that right and inherit none of it.* The route is now closed
+with the widest reach of any single finding here — it covers **every** Korean operator that distributes
+through Newswire, on every pillar and both formats, without further measurement.
+
+**NEW 2026-12-20 — an operator's brand-identity *규정* page is the nearest thing to a published usage
+grant that a Korean F&B operator has ever been found to publish, and it regulates **form**, not
+permission.** Sunday's subject, **태극당 / Taegeukdang** (1946, 장충동), is the first option-2 candidate
+whose own site carries a page literally titled **B.I 규정** (`/p/regulation.php`) — SIMBOL, LOGOTYPE,
+LOGOSYMBOL, FONT. Read, it is a **design spec sheet** rendered as three JPEGs (341 × 244, 323 × 243,
+309 × 603) with **no licence text, no downloadable asset pack, no 다운로드 link, and not one instance of
+무단 / 금지 / 허락 / licen[cs]e anywhere on the page**. Hence criterion **(x)**: *a "B.I 규정" / brand-guide
+page tells you how the mark must **look** when someone already entitled to use it does; it is not a
+grant, and finding one should not raise a candidate's score.* Its companion page is the receipt for why:
+`/p/collaboration.php` lists **~40 collaborations across 2016–2026** — 하티스트, D&Department Seoul,
+SUPERGA, LINE FRIENDS, 오뚜기, 피코크, 롯데제과, 아디다스, 아모레퍼시픽, 넥슨, 몽블랑, 삼성전자 비스포크,
+헤지스, BEAKER, 키아프 서울, 투썸플레이스, GS25, and 한국문화예술위원회's **2026 베니스비엔날레 제61회
+한국관** opening. This operator grants rights to its marks and imagery *routinely* — and does it
+**exclusively by negotiated agreement**, which is 12-18's criterion (v) confirmed from the other side:
+not an operator that cannot grant, an operator that demonstrably **does**, forty times, every one of
+them through correspondence a human had to conduct.
+
+**NEW 2026-12-20 — (u) generalises from the public route to the private one: on both, the licence and
+the pixels move in opposite directions.** 12-17 observed that a ministry publishes venue photographs as
+document illustrations at document resolution, so the better the licence the smaller the file, and
+called two measured points a pattern rather than a law. The private route now shows the same inversion.
+12-18's Dinehill had **2048 × 1365** commissioned photography and a bare "All rights reserved"; today's
+태극당 has an actively maintained site (product catalogue renewed **2026-06-29**), a published rules page,
+a single rights holder and `robots.txt` **`Allow: /`** — and its own venue photography is served at
+**346 × 781**, the smallest candidate imagery this ledger has recorded. Against a 1080 × 1920 Reel that
+is a **3.1×** upscale; the smallest photo this repo has ever shipped is 1600 × 1065. Only its square
+**1080 × 1080** product shots clear anything, and they are packshots, not the venue. **Expect the
+operator with the friendliest posture to have the smallest files, on either route.**
+
+**NEW 2026-12-20 — a fourth silent Carousel loss, and the streak is now unbroken for a month.** Sat
+**2026-12-19** (§1 row 6, carousel/local) left **no commit, no queue entry, no content file and no line
+in this ledger**; the `git log` tip on arrival today was still **a857540**, the 12-18 skip. That makes
+**12-09, 12-12, 12-16 and 12-19** — *every* Carousel day since 12-05 — silent misses, i.e. **the working
+format has now failed four consecutive times while the blocked one has run every day.** `IG_ACCESS_TOKEN` is therefore **untested since 2026-12-05 (15 days)** and the last
+successful publish is **2026-10-07 — 74 days**. **Ask 1 (`--max-turns`) is unchanged in priority and
+worse in receipt again**: §3 costs days that are lost on rights anyway, this costs the only two days a
+week that can still ship. Next Carousel day is **Wed 2026-12-23**.
 
 **NEW 2026-12-18 — the private-operator route measured with every confound stripped away: a maintained
 first-party site, the operator's own commissioned venue photography at **2048 × 1365**, freely
@@ -877,6 +946,168 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-20 (Sun), reel / cafe — SKIPPED
+
+Sixty-eighth consecutive Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped at §3 under §0 ("If rights, venue existence, or current operation cannot be
+verified, stop without adding a queue item"). §2 passed and the §4 chain was verified **end to end
+including the MP4** this run, so the stop is purely §3. Two new criteria — **(w)** on
+press-distribution intermediaries and **(x)** on brand-identity pages — plus the generalisation of
+**(u)** to the private route; all three are in the preamble.
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Sun 2026-12-20 11:43 KST**, `+%u` → **7** → §1 row 7: **reel / cafe /
+  Collab optional**. The task prompt independently specified `reel`; the two agree. (Runner clock is
+  UTC: 2026-12-20 02:43.)
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** dated
+  `2026-12-20`, and **0 pending** anywhere (**42 held, 13 published**) — unchanged since 12-05.
+- **No ramp flag** in `queue.json` or any repo note; `grep -rn ramp` outside this ledger still hits
+  only the prose of PIPELINE.md §1 and CONTENT.md.
+- Sunday's Collab is **optional**, so 12-08's criterion **(l)** did not bind: `collab_required: false`
+  was available. Noted anyway because it is unusual — today's subject **does** have an Instagram
+  account (`instagram.com/taegeukdang/`, linked from its own site), so for once a `partner_handle`
+  existed. The §3 stop is upstream of that.
+
+### Sat 2026-12-19 vanished too — the silent-Carousel streak is now four
+
+The `git log` tip on arrival was **a857540**, the 12-18 skip, so **2026-12-19 (Sat, §1 row 6,
+carousel/local) produced nothing at all** — no commit, no queue entry, no content file, no ledger line.
+With 12-09, 12-12 and 12-16 that is **four consecutive Carousel losses**, i.e. every day that can
+currently ship has failed since 12-05 while every Reel day has run and skipped. Not diagnosable from
+inside the repo. See the preamble block and **ask 1**.
+
+### §2 — subject researched and verified; research was not the blocker
+
+**태극당 / Taegeukdang (장충본점, main branch)** — new for this pillar. Prior cafe/dessert subjects are
+Anthracite (×2), Terarosa (×2), Momos Coffee, Onion Anguk, Hakrim Dabang, Suyeonsanbang, Sungsimdang,
+Mido Dabang, Gong Gan, Hanyakbang and Le Dorer (×2), plus the researched-then-skipped NUDAKE (12-06)
+and Momos again (12-13). No dedup conflict; the only prior bakery subject is Sungsimdang. As-of date
+**2026-12-20**.
+
+**Verified, two independent sources agreeing on the identifying facts:**
+
+- **The operator's own site** (`taegeukdang.com`, `/p/location_store.php`): **태극당 장충본점**, address
+  **서울특별시 중구 동호로 24길 7**, hours **08:00–21:00**, *"별도 주차장이 없으므로, 인근 공영·사설
+  주차장을 이용해 주세요"*, and the page's own framing — *"태극당 80년 역사와 문화를 느낄 수 있는 장충동
+  본점"* — consistent with a 1946 founding. The same page lists **six** further branches with their own
+  hours: 서울역점 (용산구 청파로 378 3층 215호, 07:00–21:00), 서울역광장점 (중구 한강대로 405 1층,
+  07:00–21:00), 신세계강남점 (서초구 신반포로 176 B1 스위트파크, 월–목 10:30–20:00 / 금–토 10:30–20:30),
+  인사동점 (종로구 인사동길 30-1 2–3층, 11:00–21:00), 청량리역점 (동대문구 왕산로 214 청량리
+  커넥트플레이스 3층, 09:00–22:00), 롯데월드몰점 (송파구 올림픽로 300 B1, 10:30–22:00). **No closure
+  notice anywhere.** The site is **actively maintained**: the product catalogue images are named
+  `renewal_20260629_*.png`, and `/p/collaboration.php` carries **2026** entries (GS25 ice cream, 동해
+  스카이레이스, 한국문화예술위원회's 2026 베니스비엔날레 한국관 opening).
+- **A Korea Tourism Organization-sourced listing** carrying KTO's venue record with an explicit
+  information-as-of date of **2026-08-29**: address **서울 중구 동호로24길 7 (장충동2가)**, postcode
+  **04617**, phone **02-2279-3152**, **08:00–21:00**, **연중무휴**. Address and hours match the
+  operator's own page exactly.
+- Background, from **서울특별시's own media hub** (`mediahub.seoul.go.kr/archives/848673`,
+  `/archives/1289300`): oldest bakery in Seoul, founded **1946** by 신창근, the **모나카 아이스크림**
+  launched **1947** as the signature item, bread and ice cream still produced at the Jangchung-dong
+  main branch and distributed to the directly-operated branches, and designated **백년가게** (중기부) —
+  the city calls it the programme's "1호점". Seoul also lists it as an **오래가게**.
+
+**Per §2, what would *not* have gone into copy:**
+
+- **The year it moved to Jangchung-dong.** 서울시's media hub says **1974**; English reference sources
+  say **1973**. Copy would have said "moved to Jangchung-dong in the mid-1970s".
+- **Any superlative.** "Seoul's oldest bakery" is a 서울시 claim and is defensible *as a city claim*,
+  but the nationally-oldest title belongs to 이성당 (Gunsan) and at least one English column qualifies
+  the Seoul claim further. CONTENT.md rule 6 bars unsupported superlatives, so copy would have said
+  "trading since 1946, and the oldest bakery still operating in Seoul by the city's own account".
+- **Prices.** Not published by the operator or by any official listing; no figure would have been used.
+- **Phone number.** Carried by the KTO-sourced listing, but **not** by the operator's own site, which
+  publishes only `hello@taegeukdang.com`. It would have been attributed, not stated as first-party.
+- **Verified and usable:** official name, main-branch address, 08:00–21:00, no on-site parking, the
+  six branches and their hours, the 1946 founding, 모나카 아이스크림 as the signature item, 백년가게 and
+  오래가게 designation, and the fact that production is still at the main branch.
+- Useful English search phrase for travelers: **"Taegeukdang Jangchung-dong monaka ice cream Seoul"**.
+  Nothing above was written as if the account visited.
+
+### §3 — the stop. All three options re-measured this run
+
+1. **Option 1 (owner original) — still absent, re-measured from the tree.** `assets/photos/` holds
+   **56** files; a repo-wide sweep for `*.mp4 *.mov *.webm *.m4v *.mp3 *.wav *.m4a` returns **0**, as on
+   11-19 and every run since. By author: **55 `claude[bot]`, 1 `Steve`** — criterion **(r)**, the one
+   human photo has no rights record. The last **human** commit of any kind is **2026-09-14**
+   (`steverse-code`) — **97 days** ago. Re-measured across `content/`: **15 of 55** files are policy-v2
+   and **all 15** are `asset_source: licensed_stock`, **all 15** `format: carousel`; `original` and
+   `partner_licensed` have **still never been written once**.
+
+2. **Option 2 (venue/creator written permission) — probed on two channels, and the intermediary is the
+   new one.** Full measurement in the preamble under criteria **(w)** and **(x)**.
+   - **The operator's own site** passes more criteria than almost any candidate here — it exists (j), it
+     is not Instagram-only (m), `robots.txt` is **`User-agent: * / Allow: /`** so retrieval is permitted
+     (i), the footer names **one** holder so (s) does not bind, and it even publishes a usage-rules page.
+     It fails three ways regardless: the only rights statement anywhere on it is
+     **"Copyright 2014 Taegeukdang. All right reserved."** (a reservation, and stale by twelve years);
+     the **B.I 규정** page is a form spec, not a grant — criterion **(x)**; and both of its boards,
+     **PRESS** (`bo_table=press`) and **태극당데일리** (`bo_table=daily`), render **completely empty**,
+     which is a new low for 12-13's criterion (q) — not a press page pointing inward, a press page with
+     nothing in it at all. Its own venue photography is **346 × 781** — criterion **(u)**, see preamble.
+   - **A new (f) sub-case worth recording:** `taegeukdang.com` serves **HTTP 200 on port 80** but its
+     **TLS certificate does not match the host** (`TLSv1.3 (IN), TLS alert, unrecognized name (368)`),
+     so HTTPS fails outright. **WebFetch upgrades `http://` to `https://`, so it cannot read this site
+     at all**; every measurement above was taken with `curl` over plain HTTP. Earlier (f) failures were
+     WAFs (12-17), SPAs and credential walls (12-01); this is the first where the operator's channel is
+     readable but **not by the agent's own primary fetch tool**. Any future run that concludes "no site"
+     from a WebFetch failure should re-check with curl over HTTP before believing it.
+   - **The press-distribution intermediary** — Korea Newswire — is the day's main finding and is closed
+     generally, not per-venue: criterion **(w)**.
+
+3. **Option 3 (licensed stock) — unavailable by format, not by licence.** §3 option 3 is limited to a
+   *non-venue-specific editorial Carousel*. Today is a **Reel** about a **named venue**, so stock is
+   barred twice: by format and by the "do not use a mood photo as if it depicts the named place" rule.
+   12-03's in-repo receipt — `bar-cham-en.jpg` and `le-chamber-en.jpg` byte-identical
+   (`f3fcbf5ce461f60e82063450a8b86a58`), one of them **published** — remains the standing argument
+   against relaxing this for Reels.
+
+### §4 — render chain re-measured this run, MP4 included
+
+Verified rather than assumed, against an existing content file into a scratch directory (no post was
+fabricated to test the renderer):
+
+- `python3 -c "import PIL"` → **pillow 13.0.0**.
+- `python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json /tmp/rendercheck` →
+  **7 slides, exit 0, no warnings**, each measured **1080 × 1350**.
+- **`ffmpeg` absent again** (`which ffmpeg` → nothing); `sudo apt-get install -y ffmpeg` succeeded in
+  this run (**8.0.1-3ubuntu2**) and `python3 scripts/reel.py … /tmp/rendercheck` then produced
+  `…_reel.mp4` at **1080 × 1920, 30 fps, 22.20 s, 7.18 MB** — `ffprobe`-confirmed 9:16. Audio was
+  synthesised because `assets/music/*.mp3` is gitignored (`! local: tracks.json 에 등록됐지만 파일이
+  없습니다`). So **the full Reel path works today**; the only missing input is a licensed photo.
+- `.github/workflows/daily-content.yml:50` is still only `pip install --quiet pillow` with no ffmpeg
+  step, and `--max-turns 60` at line 80 is **still unraised** (standing **ask 1**).
+
+### Standing human asks, unchanged in content and reordered by the 12-19 loss
+
+1. **Raise `--max-turns` in `daily-content.yml:80`** (an agent cannot push to `.github/workflows/`).
+   Four consecutive Carousel days have now been lost silently; this is the only ask whose receipt
+   worsens weekly, and it costs the two days a week that can still ship.
+2. **Re-authorise `IG_ACCESS_TOKEN`.** Nine consecutive code-190 holds; last successful publish
+   **2026-10-07**. Until this is done even a perfect Reel is `held` on arrival.
+3. **Drop original stills into `assets/photos/` *plus* the three §4 rights fields**
+   (`asset_source: original`, `rights_confirmed: true`, `rights_note`). Stills, not footage —
+   `reel.py` has no video input path (12-07). Without the rights fields the drop unblocks nothing,
+   which 12-13's criterion (r) measured on the one photo a human has in fact contributed.
+4. **Decide §3 option 2 by correspondence, or decide to relax §3's prose.** 12-18's criterion (v) and
+   today's (w)/(x) agree from three directions that no amount of venue, channel or platform selection
+   produces a grant. Note 12-07's corollary: `validate_rights()` does not enforce the format×source
+   rule at all, so relaxing the prose needs no code change — and conversely, **the gate that has
+   produced 68 skips lives only in prose and should be mirrored in code** before drift does it
+   accidentally.
+5. **A `data.go.kr` service key** (12-01) would retire the per-run Commons hunt for Wed/Sat Carousels.
+
+### Publishing state
+
+Unchanged and not touched by this run. `IG_ACCESS_TOKEN` is **untested since 2026-12-05 (15 days)**;
+the 12-19 test implied by the schedule never happened because 12-19 was the fourth silent Carousel
+miss. Last successful publish is still **2026-10-07** (`2026-10-07-seoul-cafe-churn-en`), **74 days**
+ago, and the standing fault on every held item since is OAuthException **code 190**, which only a human
+re-authorisation can clear. Next scheduled Carousel day, and therefore the next possible token test, is
+**Wed 2026-12-23**.
 
 ---
 ## 2026-12-18 (Fri), reel / restaurant — SKIPPED
