@@ -4,18 +4,42 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-21 that is **sixty-nine
+verified, stop without adding a queue item"). As of 2026-12-22 that is **seventy
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured again 2026-12-21: **no file in `content/`
+separately dead on the token below. Re-measured again 2026-12-22: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-21, still zero. Corrected 2026-12-13: of the
+audio file at all** — re-checked 2026-12-22, still zero. Corrected 2026-12-13: of the
 **56** files in `assets/photos/`, **55** were added by `claude[bot]` and **1** by a
 human — see criterion **(r)** below, which is why that one does not clear the gate
 either.
+
+**NEW 2026-12-22 — the first blocker here that is *environmental* rather than editorial: from this
+runner the Korean public-sector web is silently dropped, so a 공공누리 grant can no longer be
+verified at all.** Every acceptable licence this ledger has ever found came from a Korean public
+body (11-26, 11-29, 12-11, 12-17). Measured today by `curl` from the runner, with DNS resolving
+correctly for all of them: **`www.kogl.or.kr` completes a TLS handshake, verifies its certificate,
+then sends no HTTP response and shuts the connection** (HTTP 000 in 0.9 s — an application-layer
+drop, not a timeout), and `korea.kr`, `mafra.go.kr`, `mss.go.kr`, `mcst.go.kr`, `heritage.go.kr`,
+`nongsaro.go.kr`, `foodsafetykorea.go.kr`, `data.go.kr`, `localdata.go.kr` plus every smaller
+municipal host tried (`utour.go.kr`, `tongyeong.go.kr`, `busan.go.kr`, `jeonju.go.kr`,
+`gangneung.go.kr`) never complete TCP at all. `WebFetch` — a different network path — fails the
+same two ways (`socket hang up` on `kogl.or.kr/info/licenseType1.do`, no answer from `mafra.go.kr`),
+so it is not a curl artefact. It is **not** a Korea block: `seoul.go.kr`, `gyeongnam.go.kr`,
+`at.or.kr`, `sbiz.or.kr`, `visitkorea.or.kr` and `visitseoul.net` all answer 200/30x, as do
+`commons.wikimedia.org`, `images.unsplash.com` and `youtube.com`. Hence criterion **(z)**: *measure
+the public-sector route for **reachability** before measuring it for licence. The terms page every
+공공누리 badge links to is unreadable from here, so a KOGL grant can be assumed but not verified,
+and §0 forbids assuming.* The sting is specific to today's pillar: **local food is regional by
+construction**, and both authoritative municipal sources for today's subject were unreachable,
+forcing §2 onto KTO — which per criterion **(o)** promotes rather than operates, and whose listing
+for this venue carries **no photograph at all** under `Copyright© Korea Tourism Organization. All
+Rights Reserved.` with no 공공누리 badge. Its Korean sibling's only rights language is a
+**submitter-side** warranty (*"저작권 보증 및 제공에 동의합니다"*) — a promise **to** the portal, not
+a grant **from** it.
 
 **NEW 2026-12-21 — the first *readable* video licence in this ledger, and the first real CC BY grant
 found on media of a named venue. It is the **uploader's** grant, and on this subject matter the
@@ -1012,6 +1036,138 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+## 2026-12-22 (Tue), reel / local — SKIPPED
+
+Seventieth consecutive Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped at §3 under §0 ("If rights, venue existence, or current operation cannot be
+verified, stop without adding a queue item"). §2 passed on the official KTO listing plus a
+2026-08 article, so the stop is purely §3. One new criterion — **(z)** on network reachability —
+which is the first blocker in this ledger that is **environmental rather than editorial**, and it
+retires the one route that had ever produced an acceptable licence.
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Tue 2026-12-22 13:44 KST**, `+%u` → **2** → §1 row 2: **reel / local /
+  Collab candidate**. The task prompt independently specified `reel`; the two agree. (Runner clock
+  is UTC: 2026-12-22 04:44.)
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** dated
+  `2026-12-22`, and **0 pending** anywhere (**42 held, 13 published**) — unchanged since 12-05.
+- **No ramp flag** in `queue.json` or any repo note; `grep -rn ramp` over `queue.json` and
+  `.github/` returns **nothing**.
+- Tuesday's Collab is a **candidate**, not required, so 12-08's criterion **(l)** was resolved
+  first and resolved to nothing: the subject has **no verifiable handle of any kind** (see §3), so
+  `partner_handle: null` / `collab_required: false` was the only available setting.
+- **No new silent miss.** The `git log` tip on arrival was **26c3303**, the 12-21 skip, which is
+  the immediately preceding scheduled day. The four-deep silent-Carousel streak (12-09, 12-12,
+  12-16, 12-19) is unchanged and its next test is **Wed 2026-12-23** — tomorrow.
+
+### §2 — subject researched and verified; research was not the blocker
+
+**뚱보할매김밥 / Ttungbo Halmae Gimbap** (Tongyeong, 충무김밥 / chungmu gimbap) — new for this
+pillar. Prior `local` subjects are Cheongildip, Yonggeumok, Naeho Naengmyeon, Gugil Ttarogukbap,
+Geuyetnal Chodang, Samdae Gwangyang, Imun Seolnongtang, Hankook Jib and Dongnae Halmae Pajeon,
+plus the editorial Carousels (Chuseok guide, market price rules, alley spending, Bukchon hours,
+address system, tourist zones, old-shop plaques, street-food carts). No dedup conflict, and no
+prior Tongyeong or Gyeongsangnam-do subject at all. As-of date **2026-12-22**.
+
+| §2 requirement | verified | source |
+|---|---|---|
+| official venue name | **뚱보할매김밥** / *Ttungbo Halmae Gimbap* | KTO official listing `english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=85867` |
+| address | **325 Tongyeonghaean-ro, Tongyeong-si, Gyeongsangnam-do** / 경상남도 통영시 통영해안로 325 | same listing; matches `utour.go.kr` list text quoted in search and every aggregator |
+| current operation | **open, no closing day, 06:00–22:00**, prepaid | KTO listing (hours, open all year) + `telltrip.com` article dated **2026-08** ("휴무일 없이 매일 06시부터 22시까지 선불제") + a **2026-05** `2TV 생생정보` broadcast credit on diningcode |
+| menu / price | 충무김밥 — rice, squid salad and radish kimchi served **separately** | **price not usable**: 5,000 (KTO Korean article), 7,000 and 7,500 (diningcode/aggregators) — three values, so copy would have carried none |
+| English search phrase | "Chungmu gimbap Tongyeong" / "Ttungbo Halmae Gimbap" | KTO's own English transliteration |
+
+Two honest caveats that would have shaped the copy had it been written: the **"원조" claim is a
+claim**, repeated by the shop and by secondary coverage (the founder's daughter-in-law running the
+second generation), not an adjudicated fact, and several Tongyeong shops assert it — so it would
+have been attributed, not asserted. And **hours conflict between KTO's own two pages** (English
+listing 06:00–22:00, Korean travel article 06:00–24:00), with parking stated as unavailable in one
+and a paid lot in the other.
+
+### §3 — the stop, and it is now environmental as well as editorial
+
+Option by option, measured today:
+
+1. **original** — none. No human commit since **2026-09-14** (`git log --format='%an'` → the only
+   non-bot authors are `Steve` / `steverse-code`, all on or before that date). `assets/photos/`
+   still holds **56** files, **55** by `claude[bot]` and **1** by a human, and that one is
+   criterion **(r)**. The repo still contains **no video or audio file at all** — re-checked today,
+   a find over `*.mp4 *.mov *.mp3 *.m4a *.wav` returns **zero**.
+2. **partner_licensed** — no channel exists to carry a grant. This is criterion **(j)** at its
+   purest: a market gimbap counter with **no website, no verifiable official Instagram**, and
+   nothing a search can resolve to a first-party account. There is no page on which a licence
+   could be written, so option 2 does not fail late here — it has nothing to act on.
+3. **licensed_stock** — available and legal, and **barred by §3 for a Reel**. Unchanged, and the
+   reason 70 consecutive Reel days have stopped here.
+
+**NEW criterion (z) — the public-sector route is no longer merely narrow, it is unreachable from
+this environment.** Every finding in this ledger that produced an *acceptable licence* came from a
+Korean public body (11-26 MAFRA/aT, 11-29 국가유산진흥원, 12-11 and 12-17 KOGL-badged releases).
+Measured today with `curl` from the runner — DNS resolves for all of them, so this is not a name
+problem:
+
+| host | result |
+|---|---|
+| `www.kogl.or.kr` | **TLS handshake succeeds, certificate verifies, then the server sends no HTTP response and shuts the connection** — HTTP 000 in 0.9 s. Application-layer silent drop, not a timeout. |
+| `www.korea.kr`, `www.mafra.go.kr`, `www.mss.go.kr`, `www.mcst.go.kr`, `www.heritage.go.kr`, `www.nongsaro.go.kr`, `www.foodsafetykorea.go.kr`, `www.data.go.kr`, `knowhow.data.go.kr`, `www.localdata.go.kr` | **HTTP 000, TCP never completes** (packet-level drop) |
+| `www.utour.go.kr`, `www.tongyeong.go.kr`, `www.busan.go.kr`, `www.jeonju.go.kr`, `www.gangneung.go.kr` | **HTTP 000, TCP never completes** |
+| `www.seoul.go.kr`, `www.gyeongnam.go.kr`, `www.at.or.kr`, `www.sbiz.or.kr`, `korean.visitkorea.or.kr`, `english.visitkorea.or.kr`, `www.visitseoul.net` | **200 / 301 / 302** |
+
+And it is **not** a curl-only artefact: `WebFetch` — a different network path entirely — returns
+`socket hang up` on `kogl.or.kr/info/licenseType1.do` and "the site or this network isn't
+answering" on `mafra.go.kr`, i.e. the same two failure modes from the proxy side. Global media
+hosts are fine (`commons.wikimedia.org` 200, `images.unsplash.com` 200, `youtube.com` 200), so
+this is per-host filtering, almost certainly of this runner's egress range, and **not** a Korea
+block.
+
+Hence criterion **(z)**: *the public-sector route must be re-measured for **reachability** before
+it is measured for licence. From this environment `kogl.or.kr` and most central-government hosts
+are silently dropped, which means a 공공누리 badge's own terms page cannot be read at all — so a
+KOGL grant can no longer be **verified**, only assumed, and §0 forbids assuming. Municipal hosts
+are mixed: 서울 and 경남 answer, every smaller city tried does not.* Two consequences worth a
+human's attention:
+
+- **The local-food pillar is hit hardest, by construction.** It is regional by definition, and
+  today both authoritative municipal sources for the subject — `utour.go.kr` (Tongyeong's official
+  tourism portal, which search results show *does* carry a 충무김밥 directory) and
+  `tongyeong.go.kr` — were unreachable. §2 had to fall back to KTO, and per criterion **(o)** KTO
+  *promotes* rather than *operates*, so that fallback can never yield option-2 media.
+- **The fallback carries no pixels anyway.** KTO's English listing for this venue has **zero
+  photographs of it** — only interface icons — under a footer reading `Copyright© Korea Tourism
+  Organization. All Rights Reserved.` with **no 공공누리 badge**. Its Korean sibling
+  (대한민국 구석구석) shows the other side of the same coin: the only rights language on the page is
+  a **submitter-side warranty**, *"저작권 보증 및 제공에 동의합니다"* — the contributor warrants to
+  KTO that it owns what it uploads. That is a promise **to** the portal, not a grant **from** it,
+  and it should not be mistaken for one.
+
+### §4 chain — re-verified, and the Reel half is still broken
+
+- `python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json /tmp/rendercheck`
+  → **7 slides, 1080×1350, exit 0**, rendered and inspected. Pillow **13.0.0**. The Carousel path
+  is healthy.
+- `scripts/reel.py` → **`FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'`**.
+  `which ffmpeg` → **absent**, as on every run since 2026-09-14. Installable per 2026-09-22, but
+  `.github/workflows/daily-content.yml` still has no install step, so a Reel day pays for it or
+  crashes. **So today a Reel was impossible twice over** — no compliant media *and* no encoder.
+- `daily-content.yml` re-checked today: `permissions:` is still `contents: write` + `id-token:
+  write` (no `workflows: write`, so an agent still cannot push either fix), and `claude_args` is
+  still **`--max-turns 60`**. **Ask 1 is unchanged**, and tomorrow is a Carousel day — the format
+  that has now missed silently four consecutive times.
+
+### Asks for a human, unchanged in substance and re-ordered by what tomorrow needs
+
+1. **Raise `--max-turns`** in `.github/workflows/daily-content.yml` (120 is a safe start). This is
+   the only ask that affects **tomorrow**, 12-23, the next Carousel day, and Carousels are the only
+   format that can ship.
+2. **Add the ffmpeg install step** to the same file, so a Reel day that ever clears §3 can encode.
+3. **Drop original stills *and* the three §4 Reel inputs into `assets/`** — this is the only thing
+   that satisfies §3 option 1.
+4. **Decide §3's format×source prose.** Seventy Reel days have now stopped on one sentence. As of
+   today the ledger can also show that the *public* escape hatch behind it is unreachable from this
+   runner, so the prose is no longer the only thing to fix — but it is still the first.
 
 ---
 ## 2026-12-21 (Mon), reel / restaurant — SKIPPED
