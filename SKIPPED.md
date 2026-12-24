@@ -4,18 +4,132 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-22 that is **seventy
+verified, stop without adding a queue item"). As of 2026-12-24 that is **seventy-one
 consecutive Reel-day skips**, and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured again 2026-12-22: **no file in `content/`
+separately dead on the token below. Re-measured again 2026-12-24: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-22, still zero. Corrected 2026-12-13: of the
+audio file at all** — re-checked 2026-12-24, still zero. Corrected 2026-12-13: of the
 **56** files in `assets/photos/`, **55** were added by `claude[bot]` and **1** by a
 human — see criterion **(r)** below, which is why that one does not clear the gate
 either.
+
+**NEW 2026-12-24 — the first operator-published Creative Commons licence this ledger has ever found.
+Operator grants *do* exist; they are published at the one CC tier the renderer cannot use.** Every
+option-2 failure to date has been an *absence*: no channel (12-07's (j)), only Instagram (12-10's (m)),
+a press page pointing inward (12-13's (q)), a second rights holder (12-14's (s)), "All rights reserved"
+with no terms page (12-18's (v)), an intermediary transmitting a text right (12-20's (w)), a brand-guide
+spec sheet (12-20's (x)), or an uploader who is not the operator (12-21's (y)). Thursday's bar pillar
+found the opposite shape — **an operator-side channel that states a licence over its own venue
+photography, in plain Korean, on a published policy page** — and it is the wrong licence.
+**신세계그룹 뉴스룸** (`shinsegaegroupnewsroom.com`) is the first-party corporate newsroom of the group
+that owns **㈜조선호텔앤리조트**, today's operator. It is not a press-clipping board (12-13's (q)) and
+not an intermediary (12-20's (w)): it carries a **MEDIA LIBRARY** section in its own top-level nav
+(`/category/media-library/image/`) with a 그룹사 filter that includes **조선호텔앤리조트**, date
+filters, a multi-select UI reading *"선택한 이미지 0 개 다운로드"*, and a bulk zip export whose endpoint
+is the **only** path its `robots.txt` disallows (`Disallow: /*action=download_media_library_as_zip*`,
+everything else `Allow: /`). That is an image bank built for the express purpose of handing the group's
+photographs to third parties — 12-20's shape, but **first-party**, with no intermediary in the middle.
+Its `/policy` page (*뉴스룸 운영 정책*), item **1) 저작권(Copyright)**, states:
+
+> *"뉴스룸에서 제공하는 **모든 정보는 크리에이티브 커먼즈 라이선스(CCL) 정책에 따라** 복제와 배포,
+> 전송, 전시 및 공연 등에 활용할 수 있습니다. 단, 정보 사용자는 뉴스룸에서 제공하는 정보를
+> **상업적인 목적이 아닌 개인 용도로만** 사용할 수 있습니다."*
+> · 저작자 표시 : 해당 콘텐츠의 원저작자를 표시해야 합니다.
+> · 비영리 : 귀하는 이 저작물을 **영리 목적으로 이용할 수 없습니다.**
+> · 변경금지 : 귀하는 이 저작물을 **개작, 변형 또는 가공할 수 없습니다.**
+
+That is **CC BY-NC-ND**, granted by the operator's own parent over the operator's own venue imagery, and
+it fails twice. **NC**: an @-handle account posting promotional travel content is commercial use — the
+reading 12-20 already applied to Newswire's *"사전 동의 없이 상업적인 목적으로 사용할 수 없습니다"*, and
+the same words appear here. **ND**: `scripts/cardnews.py` cover-crops, duotones and overlays type, which
+is 개작·변형·가공 by definition, so ND bars this pipeline outright regardless of NC. Hence criterion
+**(ab)**: *an operator grant is no longer hypothetical. A Korean operator large enough to run a corporate
+newsroom will state a Creative Commons licence over its venue photography, and the tier it states is
+**BY-NC-ND** — attribution this pipeline can meet, plus the two clauses it cannot.* Note the convergence,
+which is the useful part: the 12-21 preamble records 서울 mediahub badging **공공누리 제4유형**, the public
+route's NC + no-derivatives tier, and the own-work Commons photographs of 안동장 failing on
+**share-alike**. **Every route that actually publishes a readable licence lands on a restriction the
+renderer trips.** The share-alike cases fail on one letter; this one fails on two clauses — and **one of
+them is a property of `cardnews.py`, not of the account**. A non-derivative render path (uncropped,
+un-duotoned, no overlay) would leave only NC standing, which is the first time ask 4 has had a
+*technical* lever rather than only a prose one.
+
+**NEW 2026-12-24 — on the private route the published 이용약관 is not a step toward a grant; it is where
+the refusal gets written down, and it is the same sentence at every operator.** 12-18's (v) measured an
+operator with **no** terms page and read its bare "All rights reserved" as a reservation. Today's
+operator has the terms page (v) was missing. `josunhotel.com/policy/agreement.do` — **㈜조선호텔앤리조트
+이용약관, 2024년 11월 1일 개정안** — carries **제21조 (저작권의 귀속 및 이용제한)**:
+
+> ① *"웹사이트가 작성한 저작물에 대한 저작권 및 기타 지식재산권은 웹사이트에 귀속합니다."*
+> ② *"이용자는 웹사이트를 이용함으로써 얻은 정보 중 웹사이트에 지식재산권이 귀속된 정보를 **사전
+> 승낙 없이 복제, 송신, 출판, 배포, 방송 등 기타 방법에 의하여 영리목적으로 이용하거나 제3자에게
+> 이용하게 하여서는 안 됩니다.**"*
+
+So the posture moves from *reservation* (12-18) to **express prohibition of exactly the use this pipeline
+needs**. The reason this generalises is that the clause is **standard-form boilerplate**, measured
+verbatim at three independent companies across two sectors, three of three tested:
+
+| operator | article | wording |
+|---|---|---|
+| **㈜조선호텔앤리조트** (hospitality) | 제21조 | "…사전 승낙 없이 복제, 송신, 출판, 배포, 방송 등 기타 방법에 의하여 영리목적으로 이용하거나 제3자에게 이용하게 하여서는 안 됩니다." |
+| **SK네트웍스㈜워커힐** (hospitality) | 제22조 | "…사전 승낙 없이 복제, 송신, 출판, 배포, 방송 기타 방법에 의하여 영리목적으로 이용하거나 제3자에게 이용하게 하여서는 안됩니다." |
+| **오아시스마켓** (retail) | 제28조 | "…사전 승낙 없이 복제, 송신, 출판, 배포, 방송 기타 방법에 의하여 영리목적으로 이용하거나 제3자에게 이용하게 하여서는 안 됩니다." |
+
+Hence criterion **(aa)**: *a Korean operator's 웹사이트 이용약관 carries a 저작권의 귀속 및 이용제한
+article that expressly forbids commercial reproduction or redistribution without 사전 승낙. It is
+boilerplate — the same sentence, article number aside, at every company large enough to publish terms —
+so finding a terms page should **lower** a candidate's score, not raise it, and the private route needs
+no further per-operator measurement on this point.* It pairs with (ab) into the full private-route
+picture: **the terms page forbids, and the newsroom grants NC+ND. Neither is silence, and neither can be
+read as permission.** (Caveat recorded honestly: the clause reads as 공정거래위원회 전자상거래 표준약관
+language, but the standard form itself could **not** be retrieved from this runner to confirm the
+numbering, so "standard-form boilerplate" rests on the three measured instances, not on the published
+standard.)
+
+**NEW 2026-12-24 — a smaller trap worth one line: a path literally named `media` was a CCTV policy.**
+`josunhotel.com/policy/media.do` sits in the same footer group as the terms and privacy pages and reads,
+from its URL, exactly like the media-usage page option 2 needs. It is **영상정보처리기기 운영·관리방침**
+— the 개인정보보호법 제25조 CCTV notice, 2026년 10월 21일 개정안, listing 293 fixed cameras at 조선 팰리스
+and the named 관리책임자 for each hotel. Nothing about press or image reuse anywhere on it. Same lesson as
+(x): **a promising path or page title is not a grant, and should not raise a candidate's score before it
+is read.**
+
+**NEW 2026-12-24 — (z) re-measured and it has moved, not lifted: the ministry web is back, KOGL is still
+dead, and 공유마당 has flipped into a curl-only block.** 12-22 recorded the Korean public-sector web as
+silently dropped from this runner. Measured again today with the same method:
+
+| host | 12-22 | today |
+|---|---|---|
+| `korea.kr`, `mafra.go.kr`, `mcst.go.kr`, `data.go.kr` | never completed TCP | **301 / 200** — reachable |
+| `www.seoul.go.kr`, `visitkorea.or.kr`, `at.or.kr` | 200/30x | **200 / 302** — unchanged |
+| `www.kogl.or.kr` (the terms page every 공공누리 badge links to) | TLS completes, no HTTP response | **unchanged** — HTTP 000 in 0.99 s, `curl: (52) Empty reply`, and `WebFetch` still `socket hang up` |
+| `www.copyright.or.kr`, **`gongu.copyright.or.kr`** | read successfully on 12-05 and 12-11 | **HTTP 400, body `<H1>Request Blocked</H1>`** to curl |
+| `thesool.com`, `localdata.go.kr`, `news.shinsegaegroup.com` | — | 400 WAF / 000 / 000 |
+
+Two consequences, and the second matters more than the first. (1) **(z) narrows to KOGL itself**: the
+ministry boards are readable again, so the public-operator route can be researched, but the licence text
+its badges point at still cannot be read, so (z)'s core objection — a 공공누리 grant can be assumed but not
+verified — survives on the one host that counts. (2) **The two-step licence check every Carousel in this
+repo depends on is now half-blocked at the transport layer.** `gongu.copyright.or.kr` is the upstream the
+12-05 run cross-checked against Commons, and the step whose *disagreement* caused the 12-04 skip. It
+returns the WAF block to curl — **but `WebFetch` reaches it normally** (fetched today: the live 공유마당
+front page, 한국저작권위원회 footer, notices dated 2026-11-19 / 2026-12-08). So this is a **route** failure,
+not a reachability one, and the practical instruction for the next Wed/Sat run is concrete: **do the
+공유마당 upstream check with `WebFetch`, not with `curl`, and do not read a curl 400 from
+`*.copyright.or.kr` as evidence about a licence.**
+
+**NEW 2026-12-24 — a fifth consecutive silent Carousel loss; the streak is now five weeks unbroken.** Wed
+**2026-12-23** (§1 row 3, carousel/cafe) left **no commit, no queue entry, no content file and no line in
+this ledger**; the `git log` tip on arrival today was still **6d434fd**, the 12-22 skip. With 12-09,
+12-12, 12-16 and 12-19 that is **every Carousel day since 12-05** — the working format has now failed
+five consecutive times while the blocked one has run and skipped every single day. `IG_ACCESS_TOKEN` is
+therefore **untested since 2026-12-05 (19 days)** and the last successful publish is **2026-10-07 — 78
+days**. **Ask 1 (`--max-turns`) is unchanged in priority and worse in receipt for the fifth week
+running.** Next Carousel day is **Sat 2026-12-27**.
 
 **NEW 2026-12-22 — the first blocker here that is *environmental* rather than editorial: from this
 runner the Korean public-sector web is silently dropped, so a 공공누리 grant can no longer be
@@ -1038,6 +1152,194 @@ would still save the install on every run — see the 2026-09-15 entry for why a
 agent cannot push that change. **Only the media blocker stops Reel days.**
 
 ---
+
+## 2026-12-24 (Thu), reel / bar — SKIPPED
+
+Seventy-first consecutive Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped at §3 under §0 ("If rights, venue existence, or current operation cannot be
+verified, stop without adding a queue item"). §2 passed on an unusually strong pair of sources and the
+§4 chain was verified **end to end including the MP4**, so the stop is purely §3. Two new criteria —
+**(ab)** on the first operator-published Creative Commons licence in this ledger and **(aa)** on
+standard-form 이용약관 boilerplate — plus a re-measurement of **(z)** that moves it rather than lifting
+it; all in the preamble.
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Thu 2026-12-24 13:01 KST**, `+%u` → **4** → §1 row 4: **reel / bar / Collab
+  optional**. The task prompt independently specified `reel`; the two agree. (Runner clock is UTC:
+  2026-12-24 04:01.)
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** dated
+  `2026-12-24`, and **0 pending** anywhere (**42 held, 13 published**) — unchanged since 12-05.
+- **No ramp flag** in `queue.json` or any repo note; `grep -rn ramp` outside this ledger still hits only
+  the prose of PIPELINE.md §1 and CONTENT.md.
+- Thursday's Collab is **optional**, so 12-08's criterion **(l)** did not bind. Unlike 12-10's Zest,
+  today's operator is not Instagram-only — it runs a maintained first-party corporate site — so
+  criterion **(m)** did not bind either. The §3 stop is upstream of both.
+
+### Wed 2026-12-23 vanished too — the silent-Carousel streak is now five
+
+`git log` tip on arrival was **6d434fd**, the 12-22 skip, so **2026-12-23 (Wed, §1 row 3, carousel/cafe)
+produced nothing at all**. With 12-09, 12-12, 12-16 and 12-19 that is **five consecutive Carousel
+losses** — every day that can currently ship has failed since 12-05. Not diagnosable from inside the
+repo. See the preamble block and **ask 1**.
+
+### §2 — subject researched and verified; research was not the blocker
+
+**1914 Lounge & Bar / 1914 라운지 & 바**, inside **Josun Palace, a Luxury Collection Hotel, Seoul
+Gangnam (조선 팰리스 서울 강남, 럭셔리 컬렉션 호텔)** — new for this pillar. Prior bar subjects are Zest
+(12-10, researched then skipped), Ahn Makgeolli, Bar Cham, Le Chamber, Charles H, MMS Bar and
+전통주갤러리 (11-26 Insa-dong, 12-17 두타몰점). No dedup conflict; it is the first hotel bar on this
+pillar since Charles H. As-of date **2026-12-24**.
+
+**Verified, two independent sources agreeing on the identifying facts:**
+
+- **The brand operator's own listing**, read in **both** language editions and agreeing line for line:
+  `marriott.com/ko/hotels/sellc-josun-palace-…/dining/` and
+  `marriott.com/en-us/hotels/sellc-josun-palace-…/dining/`. Name **1914 라운지 & 바** / **1914 Lounge &
+  Bar**; hotel address **강남구 테헤란로 231** / **231 Teheran-ro, Gangnam-gu, Seoul**; hotel phone
+  **+82 2-727-7200**; cuisine listed as **기타 / "Other"**; hours **월-수·일 10:00–자정, 목-토
+  10:00–익일 01:00** / **"Mon-Wed,Sun 10:00 AM-12:00 AM"**, **"Thu-Sat 10:00 AM-1:00 AM"**. The same
+  page lists the hotel's four other outlets with their own hours (콘스탄스, 더 그레이트 홍연, 이타닉
+  가든 — 월·화 휴업, 조선델리 더 부티크), i.e. a maintained per-outlet schedule rather than a stale
+  block. **No closure notice anywhere.**
+- **A first-party press release dated two days ago.** 신세계그룹 뉴스룸, **2026.12.22**, 조선호텔앤리조트,
+  *"올해의 마지막 날은 호텔에서 보낼까? 호텔가에서 준비한 연말 프로모션"* names the venue and its
+  programme for 12월 31일: countdown party **'더 파이널 하모니(The Final Harmony)'**, 산토리 브랜드
+  앰배서더 **박성민**'s guest bartending **19:30–22:00**, live band **리얼플레이어즈(REALPLAYERS)** and a
+  DJ set **21:00–23:00**, then **DJ 퐁퐁** and the new-year countdown. That is the operator's parent
+  publishing a dated, forward-looking schedule for this specific bar, which is as direct a confirmation
+  of **current operation** as §2 asks for. The same newsroom carries the venue's **October 2026** autumn
+  afternoon tea *'An Afternoon to Discover'* (**150,000원 for two**, by 총괄 페이스트리 셰프 이지명).
+- **Operator and lineage, from the operator's own site.** `josunhotel.com/hotel/JosunPalace.do` (HTTP
+  200) describes 조선 팰리스 as Marriott's **first Luxury Collection** property in Korea and carries
+  `"foundingDate": "1914"` with `"parentOrganization": "신세계그룹"` in its own structured data —
+  which is where the bar's name comes from. Operator of record: **㈜조선호텔앤리조트**.
+
+**What would have been written carefully, had §3 cleared:**
+
+- **The floor.** Third-party guides place the bar on the **24th floor**; **no official source consulted
+  states a floor at all**, so copy would have omitted it or attributed it. Worth flagging because the
+  city-view framing in every guide depends on it.
+- **Hours.** The two official editions agree exactly, but third-party listings disagree with them and
+  with each other (9:00–1:00 daily; a 공휴일 휴무 note; "영업 종료 · 09:00에 영업 시작"). Copy would have
+  used the operator's hours and told the reader to confirm on the day — and would **not** have carried
+  the lounge's direct number (02-727-7640), which appears only in press copy, as an operating fact.
+- **"Korea's oldest hotel-bar lineage."** The 1914 date is 조선호텔's founding, not this bar's; the hotel
+  opened in **2021**. Copy would have said the bar is *named for* the 1914 founding, never that it has
+  operated since.
+- **The 12/31 programme.** Dated, named and first-party, but it is a one-night event. Copy would have
+  carried the standing hours as the useful fact and the countdown as a timely aside, with the publication
+  date attached.
+- **Verified and usable:** official Korean and English names, hotel road address, hotel phone, both
+  official hour blocks, the sibling-outlet list, operator and parent company, the Luxury Collection
+  brand relationship, the 1914 naming lineage, and the dated December programme.
+- Useful English search phrase for travelers: **"1914 Lounge Bar Josun Palace Gangnam cocktails"**.
+
+### §3 — where the run stopped, measured three ways on one operator
+
+1. **Option 1 (owner original) — still absent, re-measured from the tree.** `assets/photos/` holds
+   **56** files; a repo-wide sweep for `*.mp4 *.mov *.webm *.m4v *.mp3 *.wav *.m4a` returns **0**, as on
+   11-19 and every run since. By author: **55 `claude[bot]`, 1 `Steve`** — criterion **(r)**, the one
+   human photo has no rights record. The last **human** commit of any kind is **2026-09-14**
+   (`steverse-code`) — **101 days** ago. Re-measured across `content/`: **15 of 55** files are policy-v2
+   and **all 15** are `asset_source: licensed_stock`, **all 15** `format: carousel`; `original` and
+   `partner_licensed` have **still never been written once**.
+
+2. **Option 2 (venue/creator written permission) — the best-positioned operator this ledger has
+   measured, and it fails three independent ways.** Today's operator clears every structural test (v)
+   was built to isolate: a maintained first-party site (`robots.txt` *Maintained by D.intelligence —
+   2026-11-27*), a **single** rights holder (`© 2020 JOSUN HOTELS & RESORTS Co. All rights reserved.` —
+   no agency co-credit, so 12-14's **(s)** does not bind), a real corporate newsroom, and a parent group
+   with a press function. It still dies:
+
+   | kill | measured today |
+   |---|---|
+   | **the grant — (aa)** | `policy/agreement.do` 제21조 ② forbids 영리목적 복제·송신·출판·배포 without 사전 승낙. Boilerplate: verbatim at 워커힐 제22조 and 오아시스마켓 제28조. See preamble |
+   | **the grant, second channel — (ab)** | 신세계그룹 뉴스룸 `/policy` grants its whole MEDIA LIBRARY under **CC BY-NC-ND** (저작자 표시 + 비영리 + 변경금지). NC bars an @-handle post; ND bars `cardnews.py` outright. See preamble |
+   | **retrieval — (i)** | the venue photography on `/hotel/JosunPalace.do` is served from `/revolution/content/fileImage.do?fileId=426021&cntntsSn=426020`, and the operator's own `robots.txt` disallows that path **three separate ways** — `Disallow: /revolution/content/`, `Disallow: /*fileImage.do`, `Disallow: /*?fileId=`. **Not fetched.** First time (i) has failed by *name* rather than by WAF (12-17) or TLS (12-20) |
+   | **resolution — (u)** | the only freely-fetchable first-party imagery is reservation-system art on `s3.ap-northeast-2.amazonaws.com/files.crs.josunhotel.com` at **680 × 470**, and the newsroom's press photos, whose `srcset` tops out at **900w** (900 × 672 and 900 × 600 measured). Repo floor is **1600 px**; against 1080 × 1920 that is a **2.9×–4.1×** upscale on the short axis |
+
+   **(u)'s inversion holds a third time.** 12-17 saw it on the public route, 12-20 on the private one;
+   here the channel with the friendliest posture — the newsroom that actually grants a licence — again
+   serves the smallest files, while the all-rights-reserved operator site holds the large ones behind
+   its own robots rule.
+
+   Also measured and recorded in the preamble: **`policy/media.do` is a CCTV policy**, not a media-usage
+   page — the (x) trap in a new disguise.
+
+3. **Option 3 (licensed stock) — available for the media, barred for the format.** Unchanged and
+   decisive: §3 limits licensed stock to "a non-venue-specific editorial **Carousel**", and CONTENT.md
+   adds that "Venue-specific Reels and Collabs must use original or written partner-authorized media."
+   A venue-specific Reel therefore has exactly two legal sources and today neither exists. 12-07's
+   corollary still stands: `validate_rights()` in `scripts/publish.py` checks only that `asset_source`
+   is one of the three allowed values and that `rights_confirmed is True` — it **does not enforce the
+   format × source rule at all**, so the gate that has now produced **71** skips lives only in prose.
+
+4. **Collab.** Optional today and not reached. The operator does publish venue-linked social channels, so
+   a `partner_handle` existed in principle for the first time on this pillar since Charles H; the §3 stop
+   is upstream of it.
+
+### §4 — render chain re-measured this run, MP4 included
+
+Verified rather than assumed, against an existing content file into a scratch directory (no post was
+fabricated to test the renderer):
+
+- `python3 -c "import PIL"` → **pillow 13.0.0**.
+- `python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json /tmp/rendercheck` →
+  **7 slides, exit 0, no warnings**, each measured **1080 × 1350**.
+- **`ffmpeg` absent again** (`which ffmpeg` → nothing); `sudo apt-get install -y ffmpeg` succeeded
+  (**8.0.1-3ubuntu2**) and `python3 scripts/reel.py … /tmp/rendercheck` then produced `…_reel.mp4`,
+  `ffprobe`-confirmed **1080 × 1920, 30 fps, 666 frames, 22.20 s, 7,171,088 bytes** — 9:16, and inside
+  CONTENT.md's 15–30 s window. Audio was synthesised because `assets/music/*.mp3` is gitignored
+  (`! local: tracks.json 에 등록됐지만 파일이 없습니다`). So **the full Reel path works today**; the only
+  missing input is a licensed photo.
+- `.github/workflows/daily-content.yml:51` is still only `pip install --quiet pillow` with no ffmpeg
+  step, and `--max-turns 60` at line 80 is **still unraised** (standing **ask 1**).
+- **WebSearch and WebFetch both work** from this runner, standard and extended modes. New today and
+  operationally important: on `*.copyright.or.kr` the two tools **disagree** — curl gets the WAF block,
+  `WebFetch` reads the page. See the (z) block in the preamble.
+
+### Standing human asks — ask 4 now has a technical lever, not only a prose one
+
+1. **Raise `--max-turns` in `daily-content.yml:80`** (an agent cannot push to `.github/workflows/`).
+   **Five** consecutive Carousel days have now been lost silently; this is the only ask whose receipt
+   worsens weekly, and it costs the two days a week that can still ship.
+2. **Re-authorise `IG_ACCESS_TOKEN`.** Nine consecutive code-190 holds; last successful publish
+   **2026-10-07** (**78 days**). Until this is done even a perfect Reel is `held` on arrival.
+3. **Drop original stills into `assets/photos/` *plus* the three §4 rights fields**
+   (`asset_source: original`, `rights_confirmed: true`, `rights_note`). Stills, not footage —
+   `reel.py` has no video input path (12-07). Without the rights fields the drop unblocks nothing, which
+   12-13's criterion **(r)** measured on the one photo a human has in fact contributed.
+4. **Decide §3 option 2 — and today splits the decision in two, because the first real operator grant has
+   now been found.** (ab) replaces "no operator grant exists" with "an operator grant exists and is
+   **BY-NC-ND**", which needs two different answers:
+   - **NC** is a judgement call only a human can make — whether an @-handle account's editorial post is
+     "영리 목적". This ledger has read it as commercial since 12-20 and will keep doing so absent an
+     instruction.
+   - **ND is a property of `scripts/cardnews.py`, not of the licence.** The renderer cover-crops,
+     duotones and overlays type. A **non-derivative render path** — an unmodified photo placed whole,
+     with text on separate slides — would satisfy 변경금지 and leave only NC standing. That is the first
+     time this blocker has had a code-shaped fix.
+   - The prose question is unchanged and still live: (v), (w), (x), (y), (aa) and (ab) now agree from
+     six directions that no amount of venue, channel or platform selection produces a usable operator
+     grant, while the 12-21 preamble records own-work, 4032 × 3024, licence-clean Commons photographs of
+     a §2-verified operating restaurant barred from a Reel by one sentence of format×source prose. **And
+     that gate exists only in prose — `validate_rights()` does not implement it.** It should be mirrored
+     in code before drift does it accidentally.
+5. **A `data.go.kr` service key** (12-01) would retire the per-run Commons hunt for Wed/Sat Carousels.
+   Newly relevant: `data.go.kr` answers **200** from this runner again today, after being unreachable on
+   12-22.
+
+### Publishing state
+
+Unchanged and not touched by this run. `IG_ACCESS_TOKEN` is **untested since 2026-12-05 (19 days)**. Last
+successful publish is still **2026-10-07** (`2026-10-07-seoul-cafe-churn-en`), **78 days** ago, and the
+standing fault on every held item since is OAuthException **code 190**, which only a human
+re-authorisation can clear. Next scheduled Carousel day, and therefore the next possible token test, is
+**Sat 2026-12-27**.
+
+---
+
 ## 2026-12-22 (Tue), reel / local — SKIPPED
 
 Seventieth consecutive Reel-day skip. No content JSON, no rendered output, no change to
