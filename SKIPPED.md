@@ -4,18 +4,90 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-24 that is **seventy-one
-consecutive Reel-day skips**, and with the action block withdrawn it is the main
+verified, stop without adding a queue item"). As of 2026-12-28 that is **seventy-two
+consecutive *recorded* Reel-day skips** — "recorded" because 2026-12-25 and 2026-12-27 were
+Reel days on which the workflow did not run at all, so no skip was written down (see the
+2026-12-28 entry) — and with the action block withdrawn it is the main
 thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured again 2026-12-24: **no file in `content/`
+separately dead on the token below. Re-measured again 2026-12-28: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-24, still zero. Corrected 2026-12-13: of the
+audio file at all** — re-checked 2026-12-28, still zero. Corrected 2026-12-13: of the
 **56** files in `assets/photos/`, **55** were added by `claude[bot]` and **1** by a
 human — see criterion **(r)** below, which is why that one does not clear the gate
 either.
+
+**NEW 2026-12-28 — the best licence this ledger has ever found over *named-venue* photography exists,
+in writing, from the rights holder — and the bank it licenses has been taken off the public web. The one
+remaining way in is a free registration a human can do in five minutes.** Every acceptable licence found
+here has come from a Korean public body (11-26, 11-29, 12-11, 12-17), and **포토코리아** — 한국관광공사's
+~100,000-frame photo bank — is the only such surface that covers *specific venues* instead of generic
+food. Its licence is stated by the rights holder on the government data portal,
+`data.go.kr/data/15101914` (**한국관광공사_관광사진 정보**, 제공기관 **한국관광공사 디지털콘텐츠팀**,
+이용허락범위 **제한 없음**, 비용 무료): *"포토코리아의 사진들은 **공공누리 1유형**의 콘텐츠들로서,
+자유롭게 다운로드 및 활용이 가능합니다."* **제1유형 is 출처표시 only — commercial use permitted,
+derivative works permitted** — and that pair is exactly what every other grant in this ledger fails:
+공공누리 제4유형 (12-21), CC BY-NC-ND (12-24) and the 44-of-60 share-alike wall measured on Commons
+today. It is also the only grant for which ask 4's ND problem never arises. But measured today
+**`phoko.visitkorea.or.kr` → 301 → `conlab.visitkorea.or.kr/TAP/` → 404**, and that host's root is
+**"CONLAB WORKSPACE (임시 로그인 화면)"**: the bank has been folded into an authenticated internal tool,
+leaving the `data.go.kr` API as the sole access path and **a service key as the only thing between this
+pipeline and a usable photograph of a named Korean venue**. Hence criterion **(ac)**: *the public route's
+defect is no longer only that KOGL's terms page is unreadable (**(z)**) — the one bank that licensed
+named-venue photography at **제1유형** is now login-walled, so its licence is quotable and its assets are
+unobtainable. A grant you can quote and cannot fetch is not a grant.* **This promotes standing ask 5 from
+a convenience to the cheapest intervention that could unblock the Reel format**, and unlike asks 1–4 it
+needs no policy decision, no code change and no re-authorisation.
+
+**NEW 2026-12-28 — asked of Wikimedia Commons for the first time, the 12-21 question gets the same
+answer, and the single file that looked like the exception is a false licence claim.** 12-21 tested
+whether an *operator* ever self-publishes open-licensed media and found, on YouTube, twenty CC videos
+across five operators and not one operator-run channel. Commons is the other self-publishing surface and
+had only ever been mined here for stock. Queried over **`Category:Restaurants in Seoul`** (60 files with
+`extmetadata`): **44 of 60 share-alike**, 8 attribution-only CC BY, 7 CC0, 1 PD — the first denominator
+this repo has for the share-alike wall standing since 10-10 — and **not one file uploaded by a venue
+operator**; the uploaders are editors, travellers and Flickr mirrors. So **(y)** holds on Commons exactly
+as on YouTube, and the two largest open surfaces agree: *Korean food-and-drink operators do not release
+their own venue media under an open licence anywhere a machine can find it.* The apparent exception,
+`File:Hanilkwan ad1.png` / `ad2.png` — a venue's name, `Credit: Own work`, **CC BY-SA 4.0**, categorised
+*Self-published work* — has the description *"1957년 10월 5일자 동아일보 한일관 광고"*: a **1957 Dong-A
+Ilbo newspaper advertisement**, which uploader 맛객 cannot own or license (and at 243 × 219 px was never
+usable). Hence criterion **(ae)**: *a Commons licence field is a **claim by an uploader**, not a verified
+grant, and it can be flatly wrong in a way that is invisible until the description is read. The 12-05
+two-step upstream check is not optional.* Note the symmetry with (ac): the route with a **true** licence
+has no reachable asset; this asset had no **true** licence.
+
+**NEW 2026-12-28 — the first source in this ledger to fail on *authenticity* rather than reachability or
+licence: an operator's "official site" that is a re-hosted Wayback snapshot.** `www.hadongkwan.com` is
+today's operator's real domain, answers **HTTP 200** behind Cloudflare, and reads as exactly the
+first-party page §2 wants — `<title>하동관</title>`, **사업자등록번호 202-08-67525**, **영업시간 : 오전
+7:00 ~ 오후 4:00**, a 오시는 길 section, a photo gallery, and the footer *"Copyright © Hadongkwan &
+webactually. All rights reserved."* It is a crawl dump: it loads
+`web-static.archive.org/_static/js/bundle-playback-8f3d971ae9.js`, `wombat-f391c9af1a.js`,
+`ruffle.js` and `iconochive-b84f785b1c.css`, serves every asset from
+`/assets/www.hadongkwan.com/wp-content/…`, links `web.archive.org/web`, and carries **2014년 11월** as its
+newest content date against an HTTP `last-modified` of **2026-08-08** — a recent mirror of a twelve-year-old
+site. Hence criterion **(ad)**: *an operator domain can return 200 and look first-party while serving an
+archived crawl of a dead site. **Grep for `web-static.archive.org`, `bundle-playback`, `wombat` and
+`/assets/<own-domain>/` before reading an operator page as evidence of current operation — or as evidence
+of the operator's current rights posture.*** Both readings would have been wrong today: those are 2014
+hours, and that is a 2014 reservation by a web agency that may no longer act for the venue. (x) said a
+promising path is not a grant until it is read; (ad) adds that **a page that has been read is not current
+until its freshness is checked**.
+
+**NEW 2026-12-28 — three days vanished, and for the first time two of them were Reel days, which means
+the skip counter has been flattering the workflow.** `git log` tip on arrival was still **1feaa0a**, the
+12-24 skip, so **12-25 (Fri, reel)**, **12-26 (Sat, carousel)** and **12-27 (Sun, reel)** each produced
+no commit, no queue entry, no content file and no ledger line. With 12-09, 12-12, 12-16, 12-19 and 12-23
+that is **six consecutive Carousel losses**. The new part: until now the blocked format was at least
+*reliable* — Reel days ran, measured and logged a skip every single day — so the `daily-content.yml`
+fault is **not** specific to the longer Carousel path, and "71 consecutive skips" was only ever counting
+the days the workflow survived long enough to write one down. **Ask 1 is unchanged in priority and worse
+in receipt for the sixth week running.** (Correction to the 12-24 entry, which set the watch date: it
+named the next Carousel day as "Sat 2026-12-27" — 12-27 was a **Sunday**, the Saturday was **12-26**, and
+it is one of the three lost days. Next Carousel day is **Wed 2026-12-30**.)
 
 **NEW 2026-12-24 — the first operator-published Creative Commons licence this ledger has ever found.
 Operator grants *do* exist; they are published at the one CC tier the renderer cannot use.** Every
@@ -1150,6 +1222,261 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+
+## 2026-12-28 (Mon), reel / restaurant — SKIPPED
+
+Seventy-second recorded Reel-day skip. No content JSON, no rendered output, no change to
+`queue.json`. Stopped under §0 ("If rights, venue existence, or current operation cannot be verified,
+stop without adding a queue item") — and today it fires **twice, independently**: §3 on media rights as
+always, and §2 on current operation, which is new for this pillar. Three new criteria — **(ac)** the
+public-sector venue photo bank has been withdrawn from the public web, **(ad)** an operator's "official
+site" that is a re-hosted Wayback snapshot, **(ae)** a false "Own work" claim on Commons in this very
+pillar's category — plus the first Commons-side answer to the question 12-21 asked of YouTube. The §4
+chain was verified end to end **including the MP4**.
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Mon 2026-12-28 12:47 KST**, `+%u` → **1** → §1 row 1: **reel / restaurant /
+  Collab optional**. The task prompt independently specified `reel`; the two agree. (Runner clock is
+  UTC: 2026-12-28 03:47.)
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** dated
+  `2026-12-28`, and **0 pending** anywhere (**42 held, 13 published**) — unchanged since 12-05.
+- **No ramp flag** anywhere in `queue.json` or any `.yml`; `grep -rn ramp` outside this ledger still
+  hits only the prose of PIPELINE.md §1 and CONTENT.md.
+- Monday's Collab is **optional**, so 12-08's criterion **(l)** did not bind.
+
+### Three days vanished, and for the first time two of them were Reel days
+
+`git log` tip on arrival was **1feaa0a**, the 12-24 skip. So **2026-12-25 (Fri, reel/restaurant)**,
+**2026-12-26 (Sat, carousel/local)** and **2026-12-27 (Sun, reel/cafe)** each produced **no commit, no
+queue entry, no content file and no line in this ledger**. Two things follow, and the second is new.
+
+1. With 12-09, 12-12, 12-16, 12-19 and 12-23 the Saturday loss makes **six consecutive Carousel days**
+   lost silently — every day that can currently ship has failed since 12-05.
+2. **Until now the blocked format was at least reliable**: the Reel days ran, measured, and logged a
+   skip, every single day. 12-25 and 12-27 did not run at all. So the failure in
+   `daily-content.yml` is **not** specific to the longer Carousel path — it now eats Reel days too, and
+   the "71 consecutive skips" counter was only ever counting the days the workflow survived long enough
+   to write one down. That is why today's heading says *recorded*.
+
+Correction to the 12-24 entry, which matters only because it set the watch date: it closed by naming
+the next Carousel day as "**Sat 2026-12-27**". 12-27 was a **Sunday**; the Saturday was **12-26**, and
+it is one of the three days lost above. Next Carousel day is **Wed 2026-12-30**.
+
+### §2 — the subject verified for identity and then failed on current operation
+
+**하동관 명동본점 / Hadongkwan, Myeong-dong main branch**, the 곰탕 house trading since **1939** — new
+for this pillar. Prior restaurant subjects are Zest, Onjium (×2), Yonggeumok, Mingles, 구일 따로국밥,
+고궁 전주, 기와강, 삼대 광양, 이문설농탕, 한국집 and 동래할매파전; 안동장 was 12-21's local-food
+subject. No dedup conflict — and 이문설농탕 (09-08) is the nearest neighbour, which is why a second
+설농탕·곰탕 노포 was worth care rather than avoidance. As-of date **2026-12-28**.
+
+**Identity — consistent across sources, and good enough:** official name 하동관, Myeong-dong main
+branch; address **서울 중구 명동9길 12 (04538)** / **12 Myeongdong 9-gil, Jung-gu, Seoul**; listed in the
+**MICHELIN Guide** Seoul selection; hours reported as **Mon–Sat 07:00–16:00, Sunday closed**, with the
+standing caveat that the kitchen boils a fixed quantity of broth and shuts when it is gone, so the real
+closing time is earlier. That is a clean, non-contradictory picture.
+
+**Current operation — not verifiable from any primary source readable from this runner.** §2 does not
+ask for "a plausible picture", it asks for confirmation "from an official listing, booking service, or
+recent source", and every candidate failed at the transport or authenticity layer:
+
+| source | result |
+|---|---|
+| `guide.michelin.com/.../restaurant/hadongkwan` (ko and en) | **HTTP 202, 0 bytes** to `curl` with a browser UA; `WebFetch` returns an empty document. A bot challenge, not a page. The natural authority is unreadable. |
+| `www.hadongkwan.com` — the operator's own domain | HTTP 200, and **a re-hosted Wayback snapshot** — see **(ad)**. Newest content on it is **2014년 11월**. Worthless as evidence of 2026 operation. |
+| `www.siksinhot.com` | **HTTP 403** |
+| `localdata.go.kr`, `foodsafetykorea.go.kr` — the 영업신고 registries that would settle it outright | unreachable, per **(z)** |
+| `data.seoul.go.kr` — 서울시 일반음식점 인허가 | host answers **200**, but the 영업상태 field is behind the open-API service key of standing **ask 5** |
+| `map.naver.com`, `place.map.kakao.com` | 301/302 to JS applications; no readable listing |
+| `english.visitkorea.or.kr` search | **HTTP 404**; and per **(o)** KTO promotes rather than operates in any case |
+
+What is left is a web-search layer summarising pages it can open and this runner cannot. **A search
+engine's summary of a page I could not read is not a source**, and treating it as one is exactly the
+substitution §0 exists to forbid — so the honest record is that the venue's **current operation was not
+confirmed**, and §0 stops the run on that ground alone. Worth being plain about the asymmetry: this is
+very probably a restaurant that opened this morning at seven and sold out by three. "Very probably" is
+not what §2 asks for.
+
+### §3 — where the run stops regardless, measured on two routes never tested before
+
+§3 is still the binding constraint, and it would have stopped today even if §2 had cleared. The state of
+the repo re-measured this run: **55** content files, **15** policy-v2, and all 15 are
+`('licensed_stock', 'carousel')` — **no file has ever carried `original` or `partner_licensed`**.
+**Zero** video or audio files in `assets/`. 56 photos, all but one pipeline-fetched Carousel stock.
+
+**Route 1 — the public-sector photo bank, and the best licence tier this ledger has ever found over
+*named-venue* photography. It has been taken off the public web.** Every acceptable licence here has come
+from a Korean public body, and 포토코리아 (한국관광공사's ~100,000-frame bank) is the one such surface that
+covers *specific venues* rather than generic food. Its licence, from the rights holder, on the government
+data portal — `data.go.kr/data/15101914` (**한국관광공사_관광사진 정보**, 제공기관 **한국관광공사
+디지털콘텐츠팀**, 비용 무료) — reads **이용허락범위 제한 없음** and, verbatim:
+
+> *"포토코리아의 사진들은 **공공누리 1유형**의 콘텐츠들로서, 자유롭게 다운로드 및 활용이 가능합니다."*
+
+**제1유형 is the tier nothing else has reached**: 출처표시 only — commercial use permitted, derivative
+works permitted, which is precisely the pair that 공공누리 제4유형 (12-21's 서울 mediahub), CC BY-NC-ND
+(12-24's 신세계 뉴스룸) and every share-alike photo since 10-10 each fail on. It is also the one grant
+whose **ND problem does not exist**, so ask 4's new technical lever would not even be needed.
+
+And it is gone. Measured today: **`phoko.visitkorea.or.kr` → 301 → `https://conlab.visitkorea.or.kr/TAP/`
+→ 404**, and that host's root is **"CONLAB WORKSPACE (임시 로그인 화면)"** — a temporary login page whose
+own notes say deployment and registration happen *inside* the workspace and that the shared space shows
+only what has been deployed. The public bank has been folded into an authenticated internal tool. The
+only remaining access is the `data.go.kr` API above, which is **service-key gated**. Hence criterion
+**(ac)**: *the public route's objection is no longer only that KOGL's terms page is unreadable
+(**(z)**); the one public asset bank that licensed **named-venue** photography at **제1유형** has been
+withdrawn behind a login wall, leaving its licence readable and its assets unreachable. A grant you can
+quote and cannot obtain is not a grant.* This moves **ask 5** from a convenience — it was framed on
+12-01 as retiring the per-run Commons hunt — to **the single cheapest intervention that could unblock
+the Reel format**, because a service key turns a quotable 제1유형 licence into a fetchable photograph.
+(Honest caveat: whether `cpyrhtDivCd`-style **per-photo** type codes qualify each frame individually, and
+whether the bank in fact holds frames of named restaurants, cannot be checked without the key. The
+portal's blanket sentence is the strongest statement available and it is a blanket one.)
+
+**Route 2 — does any Korean restaurant *operator* publish own-work CC media of its own venue? Asked of
+Wikimedia Commons for the first time; same answer YouTube gave on 12-21.** 12-21 tested the platform
+licence toggle and found twenty CC videos across five operators and not one operator-run channel. Commons
+is the other place an operator could self-publish, and it has never been queried that way — only mined
+for stock. Queried today via the Commons API over **`Category:Restaurants in Seoul`**, 60 files with
+`extmetadata`:
+
+| licence | files |
+|---|---|
+| CC BY-SA 4.0 / 3.0 / 2.0 / 2.0 fr | **44 of 60** |
+| CC0 | 7 |
+| CC BY 2.0 / 3.0 (attribution-only) | **8 of 60** |
+| Public domain | 1 |
+
+Two findings. First, **share-alike is 44 of 60** — the structural reason this category cannot feed
+`cardnews.py`, which renders a duotoned, cropped, type-overlaid derivative that CC BY-SA would oblige us
+to relicense; the objection standing since 10-10, now with a denominator. Second, and the point of the
+query: **not one of the 60 was uploaded by a venue operator.** Uploaders are editors, travellers and
+Flickr mirrors (`Kwangmo`, `Syced`, `Smiley.toerist`, `Daderot`, `Kallerna`, `LERK`, KOCIS/korea.net).
+So **(y)** — "an uploader who is not the operator" — holds on Commons exactly as it held on YouTube, and
+the two biggest self-publishing surfaces on the open web now agree: *Korean food-and-drink operators do
+not release their own venue media under an open licence anywhere a machine can find it.* That is the
+sixth independent direction, after (v), (w), (x), (y), (aa) and (ab).
+
+**And the one file that looked like the exception was a false licence claim.** `File:Hanilkwan ad1.png`
+and `ad2.png` sit in that category with a venue's name on them and `Credit: Own work`. Pulled in full:
+uploader and `Artist` **맛객** (a food blogger), `LicenseShortName` **CC BY-SA 4.0**,
+`LicenseUrl` creativecommons.org/licenses/by-sa/4.0, `Restrictions` empty, `Categories`
+**Self-published work | Restaurants in Seoul**, and `ImageDescription`:
+
+> *"1957년 10월 5일자 동아일보 한일관 광고"*
+
+— a **1957 Dong-A Ilbo newspaper advertisement**, which the uploader cannot possibly own and cannot
+license. (It is also 243 × 219 px, so it was never usable.) Hence criterion **(ae)**: *a Commons file can
+carry a licence tag that is simply **wrong** — "Own work, CC BY-SA 4.0" over a 1957 newspaper scan — and
+the tag will not look wrong until the description is read. This is the hazard the 12-05 two-step check
+exists for, caught in the concrete and inside this pillar's own category. A Commons licence field is a
+**claim by an uploader**, never a verified grant, and the upstream step is not optional.* Note the
+pleasing symmetry with (ac): the route with a **true** licence has no reachable asset; this asset had no
+**true** licence.
+
+**Route 3 — the operator itself, which failed the way (v) predicts, a decade out of date.** The footer of
+`www.hadongkwan.com` reads **"Copyright © Hadongkwan & webactually. All rights reserved."** There is no
+press page, no media page, no 이용약관, and no image-use terms of any kind — shape **(v)**, a bare
+reservation. Today adds that the reservation is also **stale**, which is its own trap: see (ad).
+Noted for completeness that **(aa)**'s 이용약관 prohibition did not even arise here, because a
+1939 family 노포 is far below the size that publishes terms at all. The private route therefore fails at
+both ends of the operator-size range — boilerplate prohibition at the top (aa), silence plus a
+reservation at the bottom (v) — which is the full span.
+
+### (ad) — a 200, a business-registration number, and opening hours, served by a Wayback mirror
+
+`www.hadongkwan.com` is the operator's real domain (`hadongkwan.com` 301s to it), answers **HTTP 200**
+behind Cloudflare, and renders as a competent restaurant site: `<title>하동관</title>`,
+**사업자등록번호 202-08-67525**, **영업시간 : 오전 7:00 ~ 오후 4:00**, a second branch block at
+**오전 9:00 ~ 오후 8:00**, a 오시는 길 section and a photo gallery. Every instinct reads it as the
+first-party source §2 wants. It is a **re-hosted Wayback Machine snapshot**:
+
+- it loads `web-static.archive.org/_static/js/bundle-playback-8f3d971ae9.js`,
+  `.../js/wombat-f391c9af1a.js`, `.../js/ruffle/ruffle.js`, `.../css/iconochive-b84f785b1c.css` and
+  `.../css/banner-styles.css` — the Wayback **playback** bundle, not anything a live WordPress site
+  loads;
+- every asset resolves under `/assets/www.hadongkwan.com/wp-content/themes/atlantica/…` and
+  `/assets/web-static.archive.org/_static/…`, i.e. a crawl dump served from disk;
+- it links `web.archive.org/web`;
+- the newest date anywhere in the content is **2014년 11월** (then 2013년 11월, 2012-04-26, 2010년 2월),
+  while the HTTP `last-modified` is **Sat, 08 Aug 2026** — the *mirror* is recent, the *site* is twelve
+  years old.
+
+Hence criterion **(ad)**: *an operator domain can return 200 and look first-party while serving an
+archived crawl of a long-dead site. **Grep the HTML for `web-static.archive.org`, `bundle-playback`,
+`wombat` and `/assets/<own-domain>/` before reading an operator page as evidence of current operation —
+or as evidence of the operator's current rights posture.*** Both readings would have been wrong today:
+the hours are 2014 hours, and "All rights reserved" is a 2014 reservation by a web agency
+(`webactually`) that may no longer act for the venue. This is **(x)**'s lesson — a promising path is not
+a grant until it is read — extended one step: *a page that has been read is not current until its
+freshness is checked.* It is also the first time in this ledger that a source failed on **authenticity**
+rather than on reachability or licence.
+
+### §4 — render chain re-measured this run, MP4 included
+
+Verified rather than assumed, against an existing content file into a scratch directory. **No post was
+fabricated to exercise the renderer**, and nothing was written to `out/`:
+
+- `python3 -c "import PIL"` → **pillow 13.0.0**.
+- `python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json /tmp/rendercheck` →
+  **7 slides, exit 0, no warnings**, each measured **1080 × 1350**.
+- **`ffmpeg` absent again** (`which ffmpeg` → nothing); `sudo apt-get install -y ffmpeg` succeeded
+  (**8.0.1-3ubuntu2**) and `python3 scripts/reel.py … /tmp/rendercheck` then produced
+  `…_reel.mp4`, `ffprobe`-confirmed **1080 × 1920, 30 fps, 666 frames, 22.20 s, 7,170,431 bytes** —
+  9:16, and inside CONTENT.md's 15–30 s window. Audio was synthesised because `assets/music/*.mp3` is
+  gitignored (`! local: tracks.json 에 등록됐지만 파일이 없습니다`).
+- So **the full Reel path works today, cards and video both.** The only missing input is a licensed
+  photograph. Five runs have now confirmed this; the renderer has never been the blocker.
+- `.github/workflows/daily-content.yml:51` is still only `pip install --quiet pillow` with no ffmpeg
+  step, and `--max-turns 60` at line 80 is **still unraised** (standing **ask 1**).
+- **WebSearch and WebFetch both work** from this runner, standard and extended modes. New today: on
+  `www.kh.or.kr` (국가유산진흥원) the two tools **agree and both fail** — `HEAD` returns 302→200 but
+  every `GET` returns `HTTP 000` to curl across default/TLS1.2/HTTP1.1, and `ECONNRESET` to `WebFetch`.
+  That killed a fourth route worth naming: **a restaurant whose operator *is* a public body**
+  (한국의집, run by 국가유산진흥원) would collapse **(o)**'s "promotes rather than operates" and
+  **(aa)**'s private-terms objections at a stroke, and it is the most promising untested shape left.
+  `koreahouse.or.kr` itself never completes TCP from here. **Worth retrying on a future Monday** — the
+  idea is sound and only the transport failed.
+
+### Standing human asks — ask 5 has been promoted; it is now the cheapest unblock
+
+1. **Raise `--max-turns` in `daily-content.yml:80`** (an agent cannot push to `.github/workflows/`).
+   **Six** consecutive Carousel days lost, and as of 12-25/12-27 the fault now eats **Reel** days too,
+   which it never did before. Still the only ask whose receipt worsens weekly.
+2. **Re-authorise `IG_ACCESS_TOKEN`.** Nine consecutive code-190 holds; last successful publish
+   **2026-10-07** (**82 days**). Until this is done even a perfect Reel is `held` on arrival.
+3. **Drop original stills into `assets/photos/` *plus* the three §4 rights fields**
+   (`asset_source: original`, `rights_confirmed: true`, `rights_note`). Stills, not footage —
+   `reel.py` has no video input path (12-07), and §4 was re-confirmed today to need nothing more.
+   Without the rights fields the drop unblocks nothing — 12-13's criterion **(r)**.
+4. **Decide §3 option 2.** Unchanged from 12-24, and today's (ac)/(ae)/(y)-on-Commons findings all push
+   the same way: **no amount of venue, channel or platform selection produces a usable operator grant.**
+   Seven directions now agree. The two sub-questions from 12-24 stand — whether an @-handle account's
+   editorial post is 영리 목적 (NC), and whether a **non-derivative render path** should be built to
+   satisfy 변경금지 (ND). Also unchanged: **the format×source gate exists only in prose.**
+   `validate_rights()` in `scripts/publish.py:78` checks that `asset_source` is one of three values and
+   that `rights_confirmed` is true — it does **not** check format against source, so nothing in code
+   stops a `licensed_stock` Reel. Re-verified this run. It should be mirrored in code before drift does
+   it accidentally, and that is the cheap half of ask 4.
+5. **A `data.go.kr` service key — promoted from convenience to the cheapest available unblock.** Per
+   **(ac)**, 한국관광공사's 포토코리아 bank is licensed **공공누리 제1유형** (출처표시 only; commercial
+   **and** derivative use permitted — the only tier this ledger has found that `cardnews.py` can use
+   without an ND or SA problem), it holds roughly 100,000 frames **of named Korean venues**, and since
+   the `phoko` host was folded into a login-walled workspace the API is now the **only** way in. One free
+   registration on `data.go.kr` for dataset **15101914** plausibly converts the Reel format from blocked
+   to shippable, and it needs no policy decision, no code change and no re-authorisation — which none of
+   asks 1–4 can say. **If one thing gets done this week, make it this.**
+
+### Publishing state
+
+Unchanged and not touched by this run. `IG_ACCESS_TOKEN` is **untested since 2026-12-05 (23 days)**. Last
+successful publish is still **2026-10-07** (`2026-10-07-seoul-cafe-churn-en`), **82 days** ago, and the
+standing fault on every held item since is OAuthException **code 190**, which only a human
+re-authorisation can clear. Next scheduled Carousel day, and therefore the next possible token test, is
+**Wed 2026-12-30** — and on the last six attempts that day produced nothing at all.
 
 ---
 
