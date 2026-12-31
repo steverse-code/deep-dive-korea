@@ -4,20 +4,92 @@ The media-rights blocker below stops every **Reel** day (Mon/Tue/Thu/Fri/Sun). I
 does **not** stop Wed/Sat, which are Carousels: PIPELINE.md §3 option 3 allows
 licensed stock on a non-venue-specific editorial Carousel. Each entry below
 records one skipped run. Stopped under PIPELINE.md §0 ("If rights ... cannot be
-verified, stop without adding a queue item"). As of 2026-12-28 that is **seventy-two
-consecutive *recorded* Reel-day skips** — "recorded" because 2026-12-25 and 2026-12-27 were
-Reel days on which the workflow did not run at all, so no skip was written down (see the
-2026-12-28 entry) — and with the action block withdrawn it is the main
-thing standing between the account and a daily *authoring* schedule — publishing is
-separately dead on the token below. Re-measured again 2026-12-28: **no file in `content/`
+verified, stop without adding a queue item"). As of 2026-12-31 that is **seventy-three
+consecutive *recorded* Reel-day skips** — "recorded" because 2026-12-25, 2026-12-27 and
+2026-12-29 were Reel days on which the workflow did not run at all, so no skip was written
+down (see the 2026-12-28 and 2026-12-31 entries) — and with the action block withdrawn it is
+the main thing standing between the account and a daily *authoring* schedule — publishing is
+separately dead on the token below. Re-measured again 2026-12-31: **no file in `content/`
 has ever carried `asset_source: original` or `partner_licensed`** (15 of 55 files
 are policy-v2 and all 15 are `licensed_stock`, all `format: carousel`), so the gate
 has never once been cleared, and **all 15** photos added since the policy rewrite are
 pipeline-fetched Carousel stock. New on 2026-11-19: the repo contains **no video or
-audio file at all** — re-checked 2026-12-28, still zero. Corrected 2026-12-13: of the
+audio file at all** — re-checked 2026-12-31, still zero. Corrected 2026-12-13: of the
 **56** files in `assets/photos/`, **55** were added by `claude[bot]` and **1** by a
 human — see criterion **(r)** below, which is why that one does not clear the gate
 either.
+
+**NEW 2026-12-31 — the private route's last untested shape: a *global* operator does run a first-party
+press image library of its own hotels, and it is password-gated with no licence text of any kind.** Every
+option-2 measurement to date has been taken on a *Korean* rights holder. Thursday's bar pillar sat inside a
+Marriott-brand hotel, so the parent is **Marriott International** — a non-Korean operator large enough to
+run global press infrastructure — and it fails in a shape this ledger has not recorded. Two findings:
+
+1. **`marriott-international.pressarea.com/en/imagelibrary` is real, first-party and gated.** It is an
+   image bank of Marriott's own properties (entries read today include *"The Ald Hotel The Hague
+   anticipated to join Tribute Portfolio"*, *"Signing Ceremony between Blacksand and Marriott
+   International 1"*, *"Moxy Budapest Dowtown Opening May 2026 002"*), filterable by brand
+   (Ritz-Carlton, Sheraton, W) and by theme (Luxury, Family, **Foodie**). Downloading raises a
+   **Password Protected** dialog: *"To download this content you require a password,"* pointing at
+   `pressoffice@marriott.com`. **Nowhere on it is there an editorial-use, commercial-use, attribution or
+   modification term — not a restrictive one, not any one.**
+2. **The newsroom that would carry those terms cannot be read at all.** `news.marriott.com` returns
+   **HTTP 200 and the identical 2,544-byte HTML shell on every path** — `/`, `/terms-of-use`,
+   `/sitemap.xml` all serve `<title>Marriott News Center</title>` and nothing else; it is a
+   client-rendered SPA, so `WebFetch` sees only the title and curl only the shell. Its `robots.txt` is two
+   rules, and the first one is **`Disallow: /static-assets/*`** — the publisher's own crawl policy
+   excludes the asset path.
+
+Hence criterion **(af)**: *a global operator's press image library is a **distribution control, not a
+licence**. A press-office password tells this pipeline nothing about what it may do with the file, and the
+site states no terms to find out; the newsroom that would state them is a JS application serving one empty
+shell on every route, with its asset directory robots-excluded.* Set beside the three shapes already
+measured, the private/public routes now cover the whole grid, and **not one cell yields a usable grant**:
+
+| route | asset | licence text |
+|---|---|---|
+| Korean operator 이용약관 (12-24, **(aa)**) | — | **express prohibition** of commercial reuse without 사전 승낙 |
+| Korean parent newsroom (12-24, **(ab)**) | downloadable | **CC BY-NC-ND** — readable, two clauses unusable |
+| Korean public photo bank (12-28, **(ac)**) | **login-walled** | 공공누리 **제1유형** — quotable, perfect, unfetchable |
+| **Global operator press library (today, (af))** | **password-walled** | **none published at all** |
+
+Read together with (ac) the pattern is sharp: **where the licence is good the asset is gated, and where the
+asset is gated the licence is silent.** Two of the four cells are credential walls, which is why ask 5 —
+one free registration — remains the cheapest thing on the list.
+
+**NEW 2026-12-31 — a correction that matters to ask 5: the `data.go.kr` API gateway is alive. It is
+KTO's *own* API host that has been swallowed by the login wall.** 12-28 reported 포토코리아's
+`phoko.visitkorea.or.kr` → 301 → `conlab.visitkorea.or.kr/TAP/` → 404 and named the `data.go.kr` API as
+"the sole access path". Re-measured today, the withdrawal has spread one host further and the access path
+has survived:
+
+| host | 12-28 | today |
+|---|---|---|
+| `phoko.visitkorea.or.kr` | **301** → CONLAB | **HTTP 000** — degraded further, no response at all |
+| **`api.visitkorea.or.kr`** (TourAPI's own host) | not measured | **301 → `https://conlab.visitkorea.or.kr/TAP/`** — *new*, the KTO API host is now inside the same wall |
+| **`apis.data.go.kr`** (the portal gateway) | not measured | **alive** — answers with a well-formed `<OpenAPI_ServiceResponse>` / `NO_OPENAPI_SERVICE_ERROR` ("해당 오픈API 서비스가 없거나 폐기됨"), i.e. a live gateway correctly rejecting a pathless request |
+| `www.data.go.kr` | 200 | **200** — unchanged |
+
+So the thing a service key buys is **still there**: the 제1유형 photographs are published through the
+**공공데이터포털 gateway**, not through `api.visitkorea.or.kr`, and that gateway is answering. Anyone
+reading the 12-28 entry alone might conclude KTO's API had gone the way of its web front end and that
+ask 5 was now pointless. It is not — but the margin is thinning by the week, and it is now the *only*
+route in the table above whose asset wall a human can clear for free.
+
+**NEW 2026-12-31 — a cheap substitute for the (ad) Wayback-mirror grep, found by accident.** (ad) (12-28)
+says to grep an operator page for `web-static.archive.org` / `bundle-playback` / `wombat` before reading it
+as evidence of current operation. That grep could not be run today: `marriott.com` serves **HTTP 403
+(`server: AkamaiGHost`)** to curl while `WebFetch` reads it normally, so there is no raw HTML to grep.
+But the 403 *is* the evidence — it arrives with `canary_intv`, `akmCC`/`akmSC` edge cookies, a
+`device-characteristics=brand_name=cURL` fingerprint and `retry-after: 28800`, which is a live
+bot-management stack making a decision about this request. **A re-hosted crawl dump cannot do that.** So:
+*where the (ad) grep is impossible because the host blocks raw fetches, a live bot-management 403 — edge
+cookies, UA fingerprinting, per-request headers — is itself positive evidence of a live origin.* Recorded
+with its own caveat: it proves the **origin** is live, not that the **page** is current, so it replaces
+only the mirror half of (ad), never the content-freshness half. (Method note worth keeping: **do not
+`curl -I` an Akamai-fronted host you need `WebFetch` to read.** The `retry-after: 28800` that came back
+from `/about/terms-of-use.mi` immediately after the HEAD probe is consistent with the probe having cost
+this egress IP its read access to that path for eight hours.)
 
 **NEW 2026-12-28 — the best licence this ledger has ever found over *named-venue* photography exists,
 in writing, from the rights holder — and the bank it licenses has been taken off the public web. The one
@@ -1222,6 +1294,202 @@ valid 1080×1920 / 22.2s MP4. A run that needs the Reel path can install it itse
 so it is a per-run setup step, not a blocker. Adding it to `daily-content.yml`
 would still save the install on every run — see the 2026-09-15 entry for why an
 agent cannot push that change. **Only the media blocker stops Reel days.**
+
+---
+
+## 2026-12-31 (Thu), reel / bar — SKIPPED
+
+Seventy-third recorded Reel-day skip, and the last run of 2026. No content JSON, no rendered output, no
+change to `queue.json`. Stopped under §0 ("If rights, venue existence, or current operation cannot be
+verified, stop without adding a queue item") — §3 on media rights, as on every Reel day since
+2026-10-08. **§2 did *not* fail today**: for the first time since 12-24 the subject verified cleanly on
+identity *and* current operation, from the operator's own listing in two language editions. One new
+criterion — **(af)**, a global operator's press image library is a password wall with no licence text at
+all — plus a correction to 12-28 that keeps standing ask 5 alive, and a cheap substitute for the (ad)
+grep. The §4 chain was verified end to end **including the MP4**.
+
+### §0 and §1 — gates clear, so the slot was genuinely available
+
+- `TZ=Asia/Seoul date` → **Thu 2026-12-31 13:12 KST**, `+%u` → **4** → §1 row 4: **reel / bar / Collab
+  optional**. The task prompt independently specified `reel`; the two agree. (Runner clock is UTC:
+  2026-12-31 04:12.)
+- No same-day `pending` or `published` item: `queue.json` holds **55** entries, **0** dated
+  `2026-12-31`, and **0 pending** anywhere (**42 held, 13 published**) — unchanged since 12-05.
+- **No ramp flag** anywhere in `queue.json` or any `.yml`; `grep -rn ramp` outside this ledger still
+  hits only the prose of PIPELINE.md §1 and CONTENT.md.
+- Thursday's Collab is **optional**, so 12-08's criterion **(l)** did not bind.
+- The DRY-RUN field in the task prompt was **empty**, so this was a live run; it is the §0 gate, not a
+  dry-run flag, that produced the skip.
+
+### Two more days vanished, and the Carousel streak reaches seven
+
+`git log` tip on arrival was **01d6b75**, the 12-28 skip, timestamped `2026-12-28 13:02:04 +0900`. So
+**2026-12-29 (Tue, reel/local)** and **2026-12-30 (Wed, carousel/cafe)** each produced **no commit, no
+queue entry, no content file and no line in this ledger**.
+
+1. With 12-09, 12-12, 12-16, 12-19, 12-23 and 12-26 the Wednesday loss makes **seven consecutive Carousel
+   days** lost silently. **Every Carousel day since 12-05 has produced nothing** — that is the format that
+   can actually ship, and it has now been dark for four weeks.
+2. 12-29 is the **third** Reel day to vanish outright (after 12-25 and 12-27), which is why the counter
+   in the preamble says *recorded*. The 12-28 reading holds: the `daily-content.yml` fault is not specific
+   to the longer Carousel path.
+3. **Ask 1 is unchanged in priority and worse in receipt for the seventh week running.**
+
+### §2 — researched and verified, on identity *and* current operation
+
+**The Griffin / 더 그리핀**, the 11th-floor rooftop bar of **JW Marriott Dongdaemun Square Seoul (JW
+메리어트 동대문 스퀘어 서울)** — new for this pillar. Prior bar subjects are Zest, Ahn Makgeolli, Bar Cham,
+MMS, Charles H., Alice Cheongdam, Soko Hannam, Le Chamber, Gong Gan, 전통주갤러리 (11-26 인사동, 12-17
+두타몰점) and 1914 Lounge & Bar (12-24). No dedup conflict. It is the second Marriott-family hotel bar in a
+row after 1914 — deliberate, because 12-24 established that `marriott.com` is one of the few operator hosts
+readable from this runner, and §2 is where two of the last three runs died. As-of date **2026-12-31**.
+
+**Note on subject selection, because it closes a route rather than just picking a venue.** The obvious
+shortlist for this pillar is Asia's 50 Best Bars, and it is now **exhausted**: all eight Seoul bars in the
+2026 top 100 — Zest (2), Alice (13), Bar Cham (33), M+MS (42), Gonggan (74), Charles H (87), Le Chambre
+(88), Soko (89) — have already been used as subjects here. Future bar days need a different sampling
+frame (hotel bars, brewpubs, 전통주 venues, 노포 호프), and this is the first.
+
+**Verified, operator's own listing, both language editions, fetched today and agreeing line for line**
+(`marriott.com/en-us/hotels/seldp-jw-marriott-dongdaemun-square-seoul/dining/` and
+`marriott.com/ko/hotels/…/dining/`):
+
+| field | en-US | ko-KR |
+|---|---|---|
+| name | **The Griffin** (*not* "The Griffin Bar") | **더 그리핀** |
+| type | "A stylish rooftop bar offering signature cocktails and premium spirits" | "호텔 최상층에 위치한 루프탑 바" |
+| hours | **Everyday 6:00 PM–1:00 AM** | **매일 오후6:00 ~ 오전1:00** |
+| phone | **+82 2-2276 3344** | **+82 2-2276 3344** |
+| view | "views of Heunginjimun Gate and the city skyline" | "흥인지문과 청계천 전망" |
+| dress code | Casual | 캐주얼 |
+| hotel address | **279, Cheonggyecheon-ro, Jongno-gu, Seoul, 03198** | **서울특별시 종로구 청계천로 279** |
+
+The ko edition adds two facts the en edition omits: a **전용 시가 라운지** (private cigar lounge) and
+**라이브 재즈 공연** on certain evenings. Independent listings place it on the **11th floor**, **19+**, with
+the jazz sets **Wed–Sat** — consistent with, and more specific than, the operator page; the floor and age
+limit are *not* on the operator page, so they are recorded as corroborated-but-secondary and would not
+have gone into copy as operator-stated fact.
+
+**Current operation — confirmed, and this is the part that failed on 12-28.** §2 accepts "an official
+listing", and the operator's own live dining page carries **current, outlet-specific hours and a direct
+outlet phone line** in both editions, under a `© 1996 – 2026` line. The (ad) Wayback-mirror check was run
+in the only form available on this host and passed — see the third preamble block: `marriott.com` returns a
+live Akamai bot-management 403 to curl (edge cookies, cURL UA fingerprint, `retry-after`), which a
+re-hosted crawl dump cannot do. What is **not** confirmed, and so would not have been written: the most
+recent dated promotion traceable to the venue is the Pantone collaboration that ran **6 Dec 2025 → 31 Mar
+2026**, and no 2026 year-end programme could be found, so no festive menu, price or event would have
+appeared in copy. Hours would have been attributed to the operator listing with the as-of date.
+
+What the post would have been, for the record: a 15–30 s Reel on *the rooftop bar that looks down on a
+600-year-old city gate* — Heunginjimun and the Seoul Fortress Wall from the 11th floor, daily 18:00–01:00,
+19+, jazz on weekend evenings, English search phrase **"rooftop bar Dongdaemun Seoul"**. It was not
+written, because §3 stops the run before §4 and **writing copy for a post that cannot be made is how a
+skip turns into a draft that later looks publishable.**
+
+### §3 — where the run stops, measured on the one rights-holder shape never tested here
+
+Repo state re-measured this run, unchanged: **55** content files, **15** policy-v2, and all 15 are
+`('licensed_stock', 'carousel')` — **no file has ever carried `original` or `partner_licensed`**. **Zero**
+video or audio files in `assets/`. **56** photos, **55** added by `claude[bot]` and **1** by a human
+(criterion **(r)**).
+
+1. **original** — nothing to use. No footage, no stills, no audio; `reel.py` has no video input path
+   anyway (12-07), so even owner-supplied footage would need stills.
+2. **partner_licensed** — today's measurement, and the new part. Every prior option-2 test in this ledger
+   was run against a **Korean** rights holder. This subject's parent is **Marriott International**, so the
+   question became: does a *global* operator, with real press infrastructure, do better than
+   신세계's BY-NC-ND (12-24, **(ab)**)? It does not — it does something new. Its press image library at
+   `marriott-international.pressarea.com/en/imagelibrary` is genuinely first-party, genuinely an image bank
+   of its own properties, filterable by brand and by **Foodie** theme — and **password-gated**
+   (*"To download this content you require a password"*, `pressoffice@marriott.com`) with **no usage terms
+   published anywhere on it**. Meanwhile `news.marriott.com`, which is where such terms would live, serves
+   the **same 2,544-byte empty SPA shell on every path** (`/`, `/terms-of-use`, `/sitemap.xml` — all
+   `<title>Marriott News Center</title>` and nothing else), and its `robots.txt` leads with
+   **`Disallow: /static-assets/*`**. Hence criterion **(af)**, stated in full in the preamble: *a press
+   password is a distribution control, not a licence.* Even a human who emailed for the password would
+   hold a file and no statement of rights — which is **worse** than 12-24's BY-NC-ND, where at least the
+   refusal was legible. (`marriott.com/about/terms-of-use.mi`, which might have governed it, returned
+   **403 + `retry-after: 28800`** after the curl HEAD probe; see the method note in the third preamble
+   block. Not pursued further — the terms of a *website* would not in any case license a *press-area
+   download*, and the pressarea states its own.)
+3. **licensed_stock** — barred for a venue-specific Reel by §3 and by CONTENT.md ("Generic stock must never
+   be presented as the actual venue"). A duotoned mood shot of any rooftop is exactly the substitution that
+   rule exists to forbid, and this venue's whole point is a *specific* view of a *specific* gate.
+
+**On the public route, one correction and it runs the other way for once.** Re-measuring 12-28's (ac):
+`phoko.visitkorea.or.kr` has degraded from 301 to **HTTP 000**, and **`api.visitkorea.or.kr` — TourAPI's
+own host, not measured on 12-28 — now 301s into the same `conlab.visitkorea.or.kr/TAP/` login workspace**.
+But **`apis.data.go.kr` is alive**, answering a pathless request with a well-formed
+`NO_OPENAPI_SERVICE_ERROR`, which is what a working gateway does. The 제1유형 photographs are served
+through the 공공데이터포털 gateway, **not** through the KTO host now behind the wall, so **ask 5 still
+works** — see the second preamble block. This is the one piece of good news in four weeks and it is
+fragile: it is a correction to an entry three days old.
+
+### §4 — render chain re-measured this run, MP4 included
+
+Verified rather than assumed, against an existing content file into a scratch directory. **No post was
+fabricated to exercise the renderer**, and nothing was written to `out/`:
+
+- `python3 -c "import PIL"` → **pillow 13.0.0**.
+- `python3 scripts/cardnews.py content/2026-12-05-korea-street-food-carts-en.json /tmp/rendercheck` →
+  **7 slides, exit 0, no warnings**, each measured **1080 × 1350**.
+- **`ffmpeg` absent again** (`which ffmpeg` → nothing); `sudo apt-get install -y ffmpeg` succeeded
+  (**8.0.1-3ubuntu2**) and `python3 scripts/reel.py … /tmp/rendercheck` then produced
+  `…_reel.mp4`, `ffprobe`-confirmed **1080 × 1920, 30 fps, 666 frames, 22.20 s, 7,172,594 bytes** —
+  9:16, and inside CONTENT.md's 15–30 s window. Audio was synthesised because `assets/music/*.mp3` is
+  gitignored (`! local: tracks.json 에 등록됐지만 파일이 없습니다`).
+- So **the full Reel path works today, cards and video both.** Six runs have now confirmed this; the
+  renderer has never been the blocker. The only missing input is a licensed photograph.
+- `.github/workflows/daily-content.yml:51` is still only `pip install --quiet pillow` with no ffmpeg
+  step, and `--max-turns 60` at line 80 is **still unraised** (standing **ask 1**).
+- **WebSearch and WebFetch both work** from this runner, standard and extended modes. New transport
+  notes today: `WebFetch` reads `marriott.com` normally while **curl gets 403 from AkamaiGHost** — the
+  reverse of 12-24's `gongu.copyright.or.kr`, where curl was blocked and `WebFetch` was not, so the rule
+  generalises to **try both, in both directions, before calling a host unreachable**. Dead to both tools
+  today: `thesool.com`, `photo.seoul.go.kr`, `www.kogl.or.kr`, `www.koreahouse.or.kr`,
+  `gongu.copyright.or.kr` (**regressed** — curl 000 *and* WebFetch timeout, where 12-24 had WebFetch
+  working), and every small-operator Korean host probed (`neurinmaeul`, `soojj`, `jejubeer`, `thebooth`,
+  `wolhyang`, `sool-gallery.or.kr`) — all **HTTP 000**. `hyatt.com` 403s to `WebFetch`, which is what
+  removed Park Hyatt's The Timber House as today's subject before The Griffin was chosen.
+
+### Standing human asks — unchanged in substance; ask 5 survived a scare
+
+1. **Raise `--max-turns` in `daily-content.yml:80`** (an agent cannot push to `.github/workflows/`).
+   **Seven** consecutive Carousel days lost — every one since 12-05 — and three Reel days (12-25, 12-27,
+   12-29) that never ran. Still the only ask whose receipt worsens weekly.
+2. **Re-authorise `IG_ACCESS_TOKEN`.** Nine consecutive code-190 holds; last successful publish
+   **2026-10-07** (**85 days**). Until this is done even a perfect Reel is `held` on arrival.
+3. **Drop original stills into `assets/photos/` *plus* the three §4 rights fields**
+   (`asset_source: original`, `rights_confirmed: true`, `rights_note`). Stills, not footage —
+   `reel.py` has no video input path (12-07). Without the rights fields the drop unblocks nothing —
+   criterion **(r)**.
+4. **Decide §3 option 2.** Today's **(af)** closes the last untested rights-holder shape — a *global*
+   operator — and the four-cell table in the first preamble block is now complete: **Korean terms page
+   forbids, Korean newsroom grants NC+ND, public bank is login-walled, global press library is
+   password-walled with no terms at all.** Eight directions agree. The two sub-questions from 12-24 stand
+   (whether an @-handle editorial post is 영리 목적; whether to build a **non-derivative render path** to
+   satisfy 변경금지). Also unchanged: **the format×source gate exists only in prose.**
+   `validate_rights()` in `scripts/publish.py:78` checks `asset_source` membership and
+   `rights_confirmed is True` and **does not check format against source**, so nothing in code stops a
+   `licensed_stock` Reel. Re-verified this run. Mirroring it in code is the cheap half of ask 4.
+5. **A `data.go.kr` service key — still the cheapest available unblock, and today it nearly wasn't.**
+   `api.visitkorea.or.kr` joined `phoko` behind the CONLAB login wall this week, but **`apis.data.go.kr`
+   answers**, so dataset **15101914** (한국관광공사_관광사진 정보, 공공누리 **제1유형**: 출처표시 only,
+   commercial **and** derivative use permitted — the only tier `cardnews.py` can use without an ND or SA
+   problem, ~100,000 frames **of named Korean venues**) is still reachable with a free key. Per the table
+   in the first preamble block, **two of the four known routes are credential walls and this is the only
+   one a human can clear for free, today, with no policy decision, no code change and no
+   re-authorisation.** **If one thing gets done this week, make it this.**
+
+### Publishing state
+
+Unchanged and not touched by this run. `IG_ACCESS_TOKEN` is **untested since 2026-12-05 (26 days)**. Last
+successful publish is still **2026-10-07** (`2026-10-07-seoul-cafe-churn-en`), **85 days** ago, and the
+standing fault on every held item since is OAuthException **code 190**, which only a human
+re-authorisation can clear. There is nothing `pending`, so tonight's 19:00 KST publisher run has nothing
+to select. The next scheduled Carousel day, and therefore the next possible token test, is
+**Sat 2027-01-02** — and on the last seven attempts that format produced nothing at all. (The
+intervening 2027-01-01 is a Friday, §1 row 5: reel/restaurant, and so blocked by §3 like today.)
 
 ---
 
